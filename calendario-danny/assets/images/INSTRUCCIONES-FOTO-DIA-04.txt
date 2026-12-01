@@ -1,0 +1,15 @@
+========================================================================
+PROYECTO: 15 DÍAS PARA DANNY ♡ - INSTRUCCIONES PARA LA FOTO DEL DÍA 4
+========================================================================
+
+La fotografía especial de Danny se encuentra configurada para cargarse en:
+
+1. Nombre de archivo:
+   foto-dia-04.png (también es compatible con foto-dia-4.png)
+
+2. Ubicación:
+   assets/images/foto-dia-04.png
+
+3. Características:
+   - Formato: PNG con máxima nitidez.
+   - Proporción protegida: se respeta la relación de aspecto original con object-fit: contain.

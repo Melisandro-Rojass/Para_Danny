@@ -1,0 +1,18 @@
+========================================================================
+PROYECTO: 15 DÍAS PARA DANNY ♡ - VIDEO DEL DÍA 11 (MINECRAFT)
+========================================================================
+
+Guarda aquí tu video original grabado en Minecraft con el nombre exacto:
+
+  assets/videos/video-dia-11.mp4
+
+Notas importantes:
+- Si tu video tiene otra extensión (por ejemplo .webm o .mov),
+  puedes actualizar el atributo src en dia-11.html y videoCandidate
+  en js/dia-11.js.
+- Opcionalmente, si deseas usar una imagen personalizada para la
+  portada previa al reproductor, guárdala en:
+  assets/images/portada-dia-11.jpg
+  (Si no existe, se mostrará automáticamente la ilustración nocturna
+  de Minecraft diseñada para este día).
+========================================================================

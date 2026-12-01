@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Día 11 — Un corazón bajo las estrellas ♡</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+
+  <!-- Hojas de estilo -->
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/dia-11.css">
+
+  <!-- Protección automática por fecha (11 de diciembre de 2026 - America/Managua) -->
+  <script src="js/calendar-config.js" data-protect-day="11"></script>
+</head>
+
+<body class="mc-night-body">
+
+  <!-- Lienzo nocturno estilo Minecraft: cielo estrellado, nubes cúbicas, terreno de bloques y partículas -->
+  <canvas id="minecraft-sky-canvas" aria-hidden="true"></canvas>
+
+  <!-- Resplandor ambiental suave -->
+  <div class="mc-horizon-glow" aria-hidden="true"></div>
+
+  <!-- PANTALLA 1: Un mundo bajo las estrellas -->
+  <section class="mc-intro-screen" id="intro-screen" aria-label="Bienvenida del Día 11">
+    <div class="mc-intro-card">
+      <div class="mc-pixel-heart-badge" aria-hidden="true">
+        <svg viewBox="0 0 16 14" class="pixel-heart-svg" shape-rendering="crispEdges">
+          <path fill="#f6b8cc"
+            d="M2,1 h3 v1 h1 v1 h1 v1 h2 v-1 h1 v-1 h1 v-1 h3 v1 h1 v3 h-1 v2 h-1 v1 h-1 v1 h-1 v1 h-1 v1 h-1 v1 h-1 v1 h-2 v-1 h-1 v-1 h-1 v-1 h-1 v-1 h-1 v-1 h-1 v-2 h-1 v-3 h1 z" />
+          <path fill="#fff3f7" d="M3,2 h2 v1 h-1 v1 h-1 z" />
+        </svg>
+      </div>
+
+      <span class="mc-day-badge">Día 11</span>
+      <h1 class="mc-intro-title">Un corazón bajo las estrellas ♡</h1>
+
+      <p class="mc-intro-text">
+        Danny, quiero enseñarte algo que preparé con mucho cariño. Es un pequeño detalle hecho a mi manera, dentro de un
+        mundo donde hasta los bloques pueden convertirse en algo especial. Espero que disfrutes lo que preparé para ti♡
+      </p>
+
+      <button type="button" class="mc-btn-primary" id="btn-discover-world">
+        <span>Descubrir mi pequeño mundo ♡</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- PANTALLA 2 Y 3: Presentación del video, Reproductor y Dedicatoria final -->
+  <main class="mc-main-wrapper" id="main-wrapper" hidden>
+    <article class="mc-experience-card" aria-label="Experiencia de Minecraft para Danny">
+
+      <!-- Navegación superior -->
+      <div class="mc-nav-row">
+        <a href="calendario.html" class="mc-btn-back" id="btn-back-top">
+          <span aria-hidden="true">←</span>
+          <span>Volver al calendario</span>
+        </a>
+      </div>
+
+      <!-- Cabecera -->
+      <header class="mc-section-header">
+        <span class="mc-day-badge">Día 11 · Un pequeño mundo para ti</span>
+        <h2 class="mc-section-title">Algo que construí pensando en ti ♡</h2>
+        <p class="mc-section-lead">
+          A veces no hacen falta grandes palabras para expresar algo bonito. Algunas veces basta con dedicar tiempo,
+          crear algo con nuestras propias manos y compartirlo con alguien especial. Esto es un pequeño detalle que quise
+          preparar para ti, Danny♡
+        </p>
+      </header>
+
+      <!-- Escenario 1: Portada de presentación temática Minecraft -->
+      <section class="mc-cover-stage" id="cover-stage" aria-label="Presentación previa al video">
+        <div class="mc-cover-frame">
+          <!-- Imagen opcional portada-dia-11.jpg si el usuario la coloca -->
+          <img src="assets/images/portada-dia-11.jpg" alt="Paisaje nocturno de Minecraft para Danny"
+            class="mc-cover-custom-img" id="mc-cover-custom-img" hidden>
+
+          <!-- Ilustración nocturna estilo Minecraft por defecto -->
+          <div class="mc-cover-artwork" id="mc-cover-artwork">
+            <div class="mc-art-stars" aria-hidden="true">
+              <span class="mc-star s1"></span>
+              <span class="mc-star s2"></span>
+              <span class="mc-star s3"></span>
+              <span class="mc-star s4"></span>
+              <span class="mc-star s5"></span>
+              <span class="mc-star s6"></span>
+            </div>
+
+            <!-- Nubes cúbicas sutiles -->
+            <div class="mc-art-cloud c1" aria-hidden="true"></div>
+            <div class="mc-art-cloud c2" aria-hidden="true"></div>
+
+            <!-- Silueta lejana de corazón hecho con bloques (muy sutil) -->
+            <div class="mc-distant-heart" aria-hidden="true">
+              <svg viewBox="0 0 16 14" class="distant-heart-svg" shape-rendering="crispEdges">
+                <path fill="rgba(246, 184, 204, 0.35)"
+                  d="M2,1 h3 v1 h1 v1 h1 v1 h2 v-1 h1 v-1 h1 v-1 h3 v1 h1 v3 h-1 v2 h-1 v1 h-1 v1 h-1 v1 h-1 v1 h-1 v1 h-2 v-1 h-1 v-1 h-1 v-1 h-1 v-1 h-1 v-1 h-1 v-2 h-1 v-3 h1 z" />
+              </svg>
+            </div>
+
+            <!-- Colinas cúbicas oscuras -->
+            <div class="mc-art-terrain" aria-hidden="true">
+              <div class="mc-block-hill h1"></div>
+              <div class="mc-block-hill h2"></div>
+              <div class="mc-block-hill h3"></div>
+            </div>
+
+            <div class="mc-cover-caption">
+              <span class="mc-cover-tag">UN REGALO HECHO BLOQUE A BLOQUE</span>
+              <p class="mc-cover-sub">Un corazón bajo las estrellas</p>
+            </div>
+          </div>
+
+          <!-- Aviso si el archivo de video no está disponible aún -->
+          <div class="mc-video-unavailable" id="video-unavailable-notice" hidden>
+            <span class="mc-unavailable-icon" aria-hidden="true">✨</span>
+            <p class="mc-unavailable-text">Este pequeño mundo estará disponible muy pronto ♡</p>
+          </div>
+        </div>
+
+        <button type="button" class="mc-btn-primary mc-btn-reveal" id="btn-reveal-video">
+          <span>Ver lo que preparé para ti ♡</span>
+        </button>
+      </section>
+
+      <!-- Escenario 2: Reproductor HTML5 del video original de Minecraft -->
+      <section class="mc-video-stage" id="video-stage" hidden aria-label="Reproductor del video de Minecraft">
+        <div class="mc-player-frame" id="player-frame">
+          <div class="mc-video-viewport">
+            <video id="mc-video" class="mc-video" playsinline preload="metadata"
+              aria-label="Video de Minecraft para Danny">
+              <source src="assets/videos/video-dia-11.mp4" type="video/mp4">
+            </video>
+
+            <!-- Botón central de play (desaparece al reproducir) -->
+            <button type="button" class="mc-center-play" id="btn-center-play" aria-label="Reproducir video">
+              <span class="mc-center-play-icon" aria-hidden="true">▶</span>
+            </button>
+
+            <!-- Aviso elegante si falta el archivo real -->
+            <div class="mc-video-unavailable" id="player-unavailable-notice" hidden>
+              <span class="mc-unavailable-icon" aria-hidden="true">✨</span>
+              <p class="mc-unavailable-text">Este pequeño mundo estará disponible muy pronto ♡</p>
+            </div>
+          </div>
+
+          <!-- Controles personalizados accesibles y táctiles -->
+          <div class="mc-controls-panel" id="mc-controls-panel">
+            <!-- Barra de progreso interactiva -->
+            <div class="mc-progress-wrap" id="progress-wrap" role="slider" aria-label="Progreso del video"
+              aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+              <div class="mc-progress-track">
+                <div class="mc-progress-fill" id="progress-fill"></div>
+                <div class="mc-progress-thumb" id="progress-thumb"></div>
+              </div>
+            </div>
+
+            <div class="mc-controls-bar">
+              <div class="mc-controls-left">
+                <button type="button" class="mc-ctrl-btn mc-ctrl-play" id="btn-play-pause"
+                  aria-label="Reproducir video">
+                  <span id="play-pause-icon" aria-hidden="true">▶</span>
+                </button>
+                <button type="button" class="mc-ctrl-btn" id="btn-restart" aria-label="Reiniciar video"
+                  title="Reiniciar video">
+                  <span aria-hidden="true">↺</span>
+                </button>
+                <span class="mc-time-readout" aria-live="off">
+                  <span id="current-time">0:00</span> / <span id="total-duration">0:00</span>
+                </span>
+              </div>
+
+              <div class="mc-controls-right">
+                <div class="mc-volume-group">
+                  <button type="button" class="mc-ctrl-btn" id="btn-mute" aria-label="Silenciar o activar sonido"
+                    title="Sonido">
+                    <span id="mute-icon" aria-hidden="true">🔊</span>
+                  </button>
+                  <input type="range" id="volume-slider" class="mc-volume-slider" min="0" max="1" step="0.05" value="1"
+                    aria-label="Volumen">
+                </div>
+                <button type="button" class="mc-ctrl-btn" id="btn-fullscreen" aria-label="Pantalla completa"
+                  title="Pantalla completa">
+                  <span aria-hidden="true">⛶</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Escenario 3: Dedicatoria final que aparece debajo del reproductor al terminar el video -->
+      <section class="mc-final-dedication" id="final-dedication-card" hidden aria-live="polite"
+        aria-label="Dedicatoria final">
+        <div class="mc-dedication-divider" aria-hidden="true">
+          <svg viewBox="0 0 16 14" class="pixel-heart-small" shape-rendering="crispEdges">
+            <path fill="#e48ba8"
+              d="M2,1 h3 v1 h1 v1 h1 v1 h2 v-1 h1 v-1 h1 v-1 h3 v1 h1 v3 h-1 v2 h-1 v1 h-1 v1 h-1 v1 h-1 v1 h-1 v1 h-2 v-1 h-1 v-1 h-1 v-1 h-1 v-1 h-1 v-1 h-1 v-2 h-1 v-3 h1 z" />
+          </svg>
+        </div>
+
+        <h3 class="mc-final-title">Un corazón hecho para ti ♡</h3>
+
+        <div class="mc-final-body">
+          <p>
+            Danny, este pequeño corazón puede estar hecho de bloques, pero detrás de él hay tiempo, dedicación y muchas
+            ganas de regalarte algo bonito. Quise crear este momento para ti porque, aunque sea dentro de un mundo
+            virtual, quería que tuvieras un detalle que naciera de mí y que pudiera sacarte una sonrisa.
+          </p>
+          <p>
+            Cada fuego artificial representa un poquito de la ilusión con la que preparé esto, y ese corazón iluminado
+            es una pequeña forma de mostrarte cuánto cariño quiero compartir contigo.
+          </p>
+          <p>
+            Quizás Minecraft sea solamente un mundo de bloques para muchos, pero hoy quería convertirlo en un lugar
+            donde pudiera dejarte un pedacito de lo que siento. Espero que este pequeño regalo te haya gustado, Danny♡
+          </p>
+        </div>
+
+        <div class="mc-final-footer">
+          <svg viewBox="0 0 16 14" class="pixel-heart-footer" aria-hidden="true" shape-rendering="crispEdges">
+            <path fill="#f5d282"
+              d="M2,1 h3 v1 h1 v1 h1 v1 h2 v-1 h1 v-1 h1 v-1 h3 v1 h1 v3 h-1 v2 h-1 v1 h-1 v1 h-1 v1 h-1 v1 h-1 v1 h-2 v-1 h-1 v-1 h-1 v-1 h-1 v-1 h-1 v-1 h-1 v-2 h-1 v-3 h1 z" />
+          </svg>
+          <a href="calendario.html" class="mc-btn-primary">
+            <span>Volver al calendario ♡</span>
+          </a>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+  <script src="js/dia-11.js"></script>
+</body>
+
+</html>

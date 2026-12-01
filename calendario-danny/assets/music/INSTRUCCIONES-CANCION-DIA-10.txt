@@ -1,0 +1,20 @@
+========================================================================
+PROYECTO: 15 DÍAS PARA DANNY ♡ - INSTRUCCIONES PARA LA CANCIÓN DEL DÍA 10
+Canción: For You — AZU (Naruto Shippuden Ending 12)
+========================================================================
+
+Para que Danny disfrute la canción dentro del reproductor del Día 10:
+
+1. Guarda el archivo con uno de los siguientes nombres:
+   - Si es audio MP3: cancion-dia-10.mp3
+   - Si es video MP4: cancion-dia-10.mp4
+
+2. Colócalo dentro de esta misma carpeta:
+   assets/music/cancion-dia-10.mp3
+   (o assets/music/cancion-dia-10.mp4)
+
+3. Funcionamiento automático:
+   - Si colocas un MP3: se activará el reproductor musical con la portada ilustrada, barra de progreso y halo de audio respirante.
+   - Si colocas un MP4: el marco mostrará automáticamente el videoclip con controles completos y opción de pantalla completa.
+   - No reproduce automáticamente sin permiso; solo comenzará cuando Danny pulse Play.
+   - Al terminar la canción, se abrirá con una suave transición la dedicatoria especial.

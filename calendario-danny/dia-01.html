@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Día 1 — Un comienzo para ti ♡</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Hoja de estilos centralizada -->
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/calendar-config.js" data-protect-day="1"></script>
+</head>
+<body>
+  <!-- Canvas de partículas ambientales -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- Halos decorativos de fondo -->
+  <div class="ambient-glow glow-1" aria-hidden="true"></div>
+  <div class="ambient-glow glow-2" aria-hidden="true"></div>
+  <div class="ambient-glow glow-3" aria-hidden="true"></div>
+
+  <!-- Contenedor Principal del Día 1 -->
+  <main class="page-wrapper day-page-wrapper">
+    <article class="poem-card dedicated-poem-card" aria-label="Poema del Día 1 para Danny">
+      
+      <!-- Navegación de retorno al calendario -->
+      <div class="nav-back-wrapper" style="margin-bottom: 1rem;">
+        <a href="calendario.html" class="btn-secondary" id="btn-back-calendar">
+          <span aria-hidden="true">←</span>
+          <span>Volver al calendario</span>
+        </a>
+      </div>
+
+      <!-- Adornos de esquina discretos -->
+      <div class="corner-ornament top-left" aria-hidden="true">✦</div>
+      <div class="corner-ornament top-right" aria-hidden="true">✦</div>
+      <div class="corner-ornament bottom-left" aria-hidden="true">✦</div>
+      <div class="corner-ornament bottom-right" aria-hidden="true">✦</div>
+
+      <!-- Cabecera del Día 1 -->
+      <header class="poem-header">
+        <span class="badge-day-number">Día 1</span>
+        <h1 class="poem-day-title">Día 1 — Un comienzo para ti ♡</h1>
+        <h2 class="poem-subtitle">Un pequeño comienzo</h2>
+      </header>
+
+      <!-- Poema Romántico Dedicado a Danny -->
+      <div class="poem-body" id="poem-content">
+        <!-- Estrofa 1 -->
+        <p class="poem-stanza stanza-1">
+          <span class="highlight-name">Danny</span>, hoy comienza diciembre,<br>
+          y con él, un detalle para ti,<br>
+          una pequeña forma de recordarte<br>
+          lo bonito que es hacerte sonreír.
+        </p>
+
+        <!-- Estrofa 2 -->
+        <p class="poem-stanza stanza-2">
+          No hacen falta grandes palabras<br>
+          ni promesas difíciles de explicar,<br>
+          a veces basta un pequeño gesto<br>
+          para alegrarle el día a alguien especial.
+        </p>
+
+        <!-- Estrofa 3 -->
+        <p class="poem-stanza stanza-3">
+          Que este primer día te encuentre sonriendo,<br>
+          que la dulzura te acompañe al despertar,<br>
+          y que entre tantas cosas bonitas, <span class="highlight-name">Danny</span>,<br>
+          siempre encuentres un motivo para brillar.
+        </p>
+
+        <!-- Estrofa 4 -->
+        <p class="poem-stanza stanza-4">
+          Hoy solo quiero dejarte esto:<br>
+          un poquito de cariño en forma de poesía,<br>
+          porque si algo merece este comienzo,<br>
+          es regalarte una sonrisa.
+        </p>
+
+        <!-- Separador con corazón decorativo -->
+        <div class="stanza-separator" aria-hidden="true">
+          <span class="separator-line"></span>
+          <span class="separator-heart">♡</span>
+          <span class="separator-line"></span>
+        </div>
+
+        <!-- Estrofa adicional dedicada a resaltar su belleza -->
+        <p class="poem-stanza stanza-special">
+          Y antes de terminar, <span class="highlight-name">Danny</span>, quiero decirte algo:<br>
+          hay belleza en las flores y en el cielo al despertar,<br>
+          pero ninguna tiene esa forma tan bonita<br>
+          en la que tú consigues iluminar. ♡
+        </p>
+      </div>
+
+      <!-- Pie del poema y botón de retorno -->
+      <footer class="poem-footer">
+        <p class="poem-closing-note">
+          Un pequeño detalle para comenzar estos días con una sonrisa. ♡
+        </p>
+        <a href="calendario.html" class="btn-primary" id="btn-return-calendar">
+          <span class="btn-text">Volver al calendario ♡</span>
+          <span class="btn-reflection" aria-hidden="true"></span>
+        </a>
+      </footer>
+
+    </article>
+  </main>
+
+  <!-- Scripts -->
+  <script src="js/script.js"></script>
+  <script src="js/dia-01.js"></script>
+</body>
+</html>

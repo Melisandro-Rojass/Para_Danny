@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calendario - 15 días para ti ♡</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+
+  <!-- Hoja de estilos centralizada -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+  <!-- Canvas de partículas ambientales -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- Halos decorativos de fondo -->
+  <div class="ambient-glow glow-1" aria-hidden="true"></div>
+  <div class="ambient-glow glow-2" aria-hidden="true"></div>
+  <div class="ambient-glow glow-3" aria-hidden="true"></div>
+
+  <!-- Contenedor Principal del Calendario -->
+  <main class="page-wrapper calendar-wrapper" id="main-content">
+    <section class="card-container" aria-label="Calendario de 15 días para Danny">
+
+      <!-- Navegación de retorno al inicio -->
+      <div class="nav-back-wrapper">
+        <a href="index.html" class="btn-secondary" id="btn-back">
+          <span aria-hidden="true">←</span>
+          <span>Volver al inicio</span>
+        </a>
+      </div>
+
+      <!-- Encabezado del Calendario -->
+      <header class="card-header">
+        <span class="badge-recipient" role="doc-subtitle">
+          <span class="sparkle-icon" aria-hidden="true">✦</span>
+          Para Danny ♡
+          <span class="sparkle-icon" aria-hidden="true">✦</span>
+        </span>
+        <h1 class="main-title">Nuestros 15 días</h1>
+        <p class="date-range">Cada día guarda su propio momento especial</p>
+      </header>
+
+      <!-- Cuadrícula de 15 días -->
+      <section class="calendar-grid" id="calendar-grid" aria-label="Días del calendario">
+
+        <!-- Día 1: Activo y disponible -->
+          <a href="dia-01.html" class="day-card day-active" data-day="1" id="card-day-1"
+            aria-label="Día 1: Un comienzo para ti. Disponible.">
+            <span class="day-badge-unlocked">Hoy ♡</span>
+            <span class="day-label">Día</span>
+            <span class="day-number">01</span>
+            <span class="day-status">Abrir detalle ♡</span>
+        </a>
+
+        <!-- Día 2: Activo y disponible -->
+        <a href="dia-02.html" class="day-card day-active" data-day="2" id="card-day-2"
+          aria-label="Día 2: Una melodía para ti. Disponible.">
+          <span class="day-badge-unlocked">Nuevo ♡</span>
+          <span class="day-label">Día</span>
+          <span class="day-number">02</span>
+          <span class="day-status">Escuchar canción ♡</span>
+        </a>
+        <!-- Día 3: Activo y disponible -->
+        <a href="dia-03.html" class="day-card day-active" data-day="3" id="card-day-3"
+          aria-label="Día 3: Una flor para ti. Disponible.">
+          <span class="day-label">Día</span>
+          <span class="day-number">03</span>
+          <span class="day-status">Ver flor ♡</span>
+        </a>
+        <!-- Día 4: Activo y disponible -->
+        <a href="dia-04.html" class="day-card day-active" data-day="4" id="card-day-4"
+          aria-label="Día 4: La belleza de mi universo. Disponible.">
+          <span class="day-label">Día</span>
+          <span class="day-number">04</span>
+          <span class="day-status">Ver retrato ♡</span>
+        </a>
+        <!-- Día 5: Activo y disponible -->
+        <a href="dia-05.html" class="day-card day-active" data-day="5" id="card-day-5"
+          aria-label="Día 5: Un universo entero para ti. Disponible.">
+          <span class="day-label">Día</span>
+          <span class="day-number">05</span>
+          <span class="day-status">Explorar universo ♡</span>
+        </a>
+        <!-- Día 6: Activo y disponible -->
+        <a href="dia-06.html" class="day-card day-active" data-day="6" id="card-day-6"
+          aria-label="Día 6: Donde florece mi universo. Disponible.">
+          <span class="day-label">Día</span>
+          <span class="day-number">06</span>
+          <span class="day-status">Leer poema ♡</span>
+        </a>
+        <!-- Día 7: Activo y disponible -->
+        <a href="dia-07.html" class="day-card day-active" data-day="7" id="card-day-7"
+          aria-label="Día 7: El jardín que florece por ti. Disponible.">
+          <span class="day-label">Día</span>
+          <span class="day-number">07</span>
+          <span class="day-status">Ver jardín ♡</span>
+        </a>
+        <!-- Día 8: Activo y disponible -->
+        <a href="dia-08.html" class="day-card day-active" data-day="8" id="card-day-8"
+          aria-label="Día 8: La constelación que lleva tu nombre. Disponible.">
+          <span class="day-label">Día</span>
+          <span class="day-number">08</span>
+          <span class="day-status">Ver constelación ♡</span>
+        </a>
+        <!-- Día 9: Activo y disponible -->
+        <a href="dia-09.html" class="day-card day-active" data-day="9" id="card-day-9"
+          aria-label="Día 9: Un amanecer contigo. Disponible.">
+          <span class="day-label">Día</span>
+          <span class="day-number">09</span>
+          <span class="day-status">Ver amanecer ♡</span>
+        </a>
+        <!-- Día 10: Activo y disponible -->
+        <a href="dia-10.html" class="day-card day-active" data-day="10" id="card-day-10"
+          aria-label="Día 10: Una canción para ti. Disponible.">
+          <span class="day-badge-unlocked">Nuevo ♡</span>
+          <span class="day-label">Día</span>
+          <span class="day-number">10</span>
+          <span class="day-status">Escuchar canción ♡</span>
+        </a>
+        <article class="day-card day-locked" data-day="11" tabindex="0" role="button" aria-label="Día 11: Próximamente">
+          <span class="day-label">Día</span>
+          <span class="day-number">11</span>
+          <span class="day-status">✦</span>
+        </article>
+        <article class="day-card day-locked" data-day="12" tabindex="0" role="button" aria-label="Día 12: Próximamente">
+          <span class="day-label">Día</span>
+          <span class="day-number">12</span>
+          <span class="day-status">✦</span>
+        </article>
+        <article class="day-card day-locked" data-day="13" tabindex="0" role="button" aria-label="Día 13: Próximamente">
+          <span class="day-label">Día</span>
+          <span class="day-number">13</span>
+          <span class="day-status">✦</span>
+        </article>
+        <article class="day-card day-locked" data-day="14" tabindex="0" role="button" aria-label="Día 14: Próximamente">
+          <span class="day-label">Día</span>
+          <span class="day-number">14</span>
+          <span class="day-status">✦</span>
+        </article>
+        <article class="day-card day-locked" data-day="15" tabindex="0" role="button" aria-label="Día 15: Próximamente">
+          <span class="day-label">Día</span>
+          <span class="day-number">15</span>
+          <span class="day-status">✦</span>
+        </article>
+
+      </section>
+
+      <!-- Mensaje provisional confidencial -->
+      <aside class="calendar-info-banner">
+        <p>Un espacio preparado con dedicación y paciencia. Cada detalle se irá descubriendo a su debido tiempo. ♡</p>
+      </aside>
+
+      <!-- Pie de página -->
+      <footer class="card-footer" style="margin-top: 1.5rem;">
+        <p class="dedication-note">Hecho especialmente para ti.</p>
+      </footer>
+
+    </section>
+  </main>
+
+  <!-- Notificación toast para días futuros -->
+  <div class="toast-notification" id="calendar-toast" role="status" aria-live="polite" hidden>
+    <span>Este día se abrirá muy pronto con mucho cariño ♡</span>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/script.js"></script>
+  <script src="js/calendar-config.js"></script>
+  <script src="js/calendario.js"></script>
+</body>
+
+</html>

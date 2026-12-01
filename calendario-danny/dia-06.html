@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Día 6 — Donde florece mi universo ♡</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+
+  <!-- Hojas de estilos -->
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/dia-06.css">
+  <script src="js/calendar-config.js" data-protect-day="6"></script>
+</head>
+
+<body>
+  <!-- Canvas para la caída suave de pétalos de sakura -->
+  <canvas id="sakura-canvas" aria-hidden="true"></canvas>
+
+  <!-- Luna tenue japonesa de fondo -->
+  <div class="japanese-moon" aria-hidden="true"></div>
+
+  <!-- Halos suaves ambientales -->
+  <div class="ambient-glow glow-1" aria-hidden="true"></div>
+  <div class="ambient-glow glow-2" aria-hidden="true"></div>
+
+  <!-- Contenedor Principal del Día 6 -->
+  <main class="page-wrapper sakura-page-wrapper">
+    <article class="poem-card sakura-card" aria-label="Poema para Danny: Donde florece mi universo">
+
+      <!-- Navegación de retorno al calendario -->
+      <div class="nav-back-wrapper" style="margin-bottom: 0.75rem;">
+        <a href="calendario.html" class="btn-secondary" id="btn-back-calendar">
+          <span aria-hidden="true">←</span>
+          <span>Volver al calendario</span>
+        </a>
+      </div>
+
+      <!-- Sellos / Adornos tradicionales discretos -->
+      <div class="washi-seal top-left" aria-hidden="true">🌸</div>
+      <div class="washi-seal top-right" aria-hidden="true">🌸</div>
+
+      <!-- Cabecera del Día 6 -->
+      <header class="poem-header anim-entry-header">
+        <span class="badge-day-number">Día 6</span>
+        <h1 class="poem-day-title">Día 6 — Donde florece mi universo ♡</h1>
+        <h2 class="poem-subtitle">Un pequeño poema escrito desde el corazón.</h2>
+      </header>
+
+      <!-- Ilustración ornamental de rama de cerezo (Sakura) con tintes sutiles -->
+      <div class="sakura-branch-container anim-entry-branch" aria-hidden="true">
+        <svg class="sakura-branch-svg" viewBox="0 0 420 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Tallo fluido estilo pincelada sumi-e suave -->
+          <path d="M10 40 C 90 20, 160 55, 230 35 C 290 18, 350 42, 410 30" stroke="#7a554a" stroke-width="2.5"
+            stroke-linecap="round" opacity="0.65" />
+          <path d="M140 33 C 160 15, 185 20, 195 10" stroke="#7a554a" stroke-width="1.6" stroke-linecap="round"
+            opacity="0.55" />
+          <path d="M260 38 C 285 55, 310 50, 325 62" stroke="#7a554a" stroke-width="1.5" stroke-linecap="round"
+            opacity="0.55" />
+
+          <!-- Flores y capullos de cerezo con degradado rosa delicado -->
+          <defs>
+            <radialGradient id="sakuraPetalGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fff5f7" />
+              <stop offset="60%" stop-color="#fbc3d2" />
+              <stop offset="100%" stop-color="#e889a2" />
+            </radialGradient>
+          </defs>
+
+          <!-- Flor 1 -->
+          <g transform="translate(195, 10)">
+            <circle cx="0" cy="-6" r="5" fill="url(#sakuraPetalGrad)" opacity="0.9" />
+            <circle cx="6" cy="-2" r="5" fill="url(#sakuraPetalGrad)" opacity="0.9" />
+            <circle cx="4" cy="5" r="5" fill="url(#sakuraPetalGrad)" opacity="0.9" />
+            <circle cx="-4" cy="5" r="5" fill="url(#sakuraPetalGrad)" opacity="0.9" />
+            <circle cx="-6" cy="-2" r="5" fill="url(#sakuraPetalGrad)" opacity="0.9" />
+            <circle cx="0" cy="0" r="2" fill="#dfb25a" />
+          </g>
+
+          <!-- Flor 2 (Centro) -->
+          <g transform="translate(230, 35)">
+            <circle cx="0" cy="-8" r="6.5" fill="url(#sakuraPetalGrad)" opacity="0.95" />
+            <circle cx="7.5" cy="-2.5" r="6.5" fill="url(#sakuraPetalGrad)" opacity="0.95" />
+            <circle cx="5" cy="7" r="6.5" fill="url(#sakuraPetalGrad)" opacity="0.95" />
+            <circle cx="-5" cy="7" r="6.5" fill="url(#sakuraPetalGrad)" opacity="0.95" />
+            <circle cx="-7.5" cy="-2.5" r="6.5" fill="url(#sakuraPetalGrad)" opacity="0.95" />
+            <circle cx="0" cy="0" r="2.5" fill="#dfb25a" />
+          </g>
+
+          <!-- Flor 3 -->
+          <g transform="translate(325, 62)">
+            <circle cx="0" cy="-5.5" r="4.8" fill="url(#sakuraPetalGrad)" opacity="0.9" />
+            <circle cx="5.5" cy="-1.8" r="4.8" fill="url(#sakuraPetalGrad)" opacity="0.9" />
+            <circle cx="3.5" cy="4.5" r="4.8" fill="url(#sakuraPetalGrad)" opacity="0.9" />
+            <circle cx="-3.5" cy="4.5" r="4.8" fill="url(#sakuraPetalGrad)" opacity="0.9" />
+            <circle cx="-5.5" cy="-1.8" r="4.8" fill="url(#sakuraPetalGrad)" opacity="0.9" />
+            <circle cx="0" cy="0" r="1.8" fill="#dfb25a" />
+          </g>
+
+          <!-- Capullo pequeño -->
+          <circle cx="410" cy="30" r="3.5" fill="url(#sakuraPetalGrad)" opacity="0.85" />
+        </svg>
+      </div>
+
+      <!-- Título de la obra poética -->
+      <h3 class="poem-inner-title anim-entry-title">Donde florece mi universo</h3>
+
+      <!-- Contenido del Poema: Estrofas con aparición suave -->
+      <div class="poem-body sakura-poem-body" id="poem-body">
+
+        <!-- Estrofa 1 -->
+        <div class="stanza poem-stanza" data-stanza="1">
+          <p class="verse">En el silencio de la noche,</p>
+          <p class="verse">cuando la luna comienza a brillar,</p>
+          <p class="verse">hay un pensamiento que nunca duerme:</p>
+          <p class="verse">la dicha de haberte podido encontrar.</p>
+        </div>
+
+        <!-- Estrofa 2 -->
+        <div class="stanza poem-stanza" data-stanza="2">
+          <p class="verse">Eres como la flor que espera la primavera,</p>
+          <p class="verse">como la lluvia que despierta el jardín,</p>
+          <p class="verse">como el primer rayo de sol en invierno,</p>
+          <p class="verse">una belleza que no tiene fin.</p>
+        </div>
+
+        <!-- Estrofa 3 -->
+        <div class="stanza poem-stanza" data-stanza="3">
+          <p class="verse">Si el mundo fuera un inmenso océano,</p>
+          <p class="verse">tú serías mi puerto y mi tranquilidad;</p>
+          <p class="verse">si el cielo perdiera todas sus estrellas,</p>
+          <p class="verse">tus ojos aún me enseñarían a mirar.</p>
+        </div>
+
+        <!-- Estrofa 4 -->
+        <div class="stanza poem-stanza" data-stanza="4">
+          <p class="verse">No sé cuántas vidas guarda el destino,</p>
+          <p class="verse">ni cuántos caminos quedan por recorrer,</p>
+          <p class="verse">pero en cada uno de mis pensamientos</p>
+          <p class="verse">hay un lugar que lleva tu nombre, mujer.</p>
+        </div>
+
+        <!-- Estrofa 5 -->
+        <div class="stanza poem-stanza" data-stanza="5">
+          <p class="verse">No eres solamente una hermosa sonrisa,</p>
+          <p class="verse">ni unos ojos que parecen iluminar el mar;</p>
+          <p class="verse">eres esa presencia tan extraordinaria</p>
+          <p class="verse">que hace que la vida sea más bonita al pasar.</p>
+        </div>
+
+        <!-- Estrofa 6 -->
+        <div class="stanza poem-stanza" data-stanza="6">
+          <p class="verse">Y si algún día las estaciones cambian,</p>
+          <p class="verse">si el tiempo transforma todo alrededor,</p>
+          <p class="verse">quiero que recuerdes, mi querida <span class="highlight-name">Danny</span>,</p>
+          <p class="verse">que tu existencia tiene un lugar en mi corazón.</p>
+        </div>
+
+        <!-- Estrofa 7 -->
+        <div class="stanza poem-stanza" data-stanza="7">
+          <p class="verse">Porque entre millones de mundos posibles,</p>
+          <p class="verse">entre tantos destinos que pude encontrar,</p>
+          <p class="verse">coincidir contigo es uno de esos regalos</p>
+          <p class="verse">que siempre tendré motivos para valorar.</p>
+        </div>
+
+      </div>
+
+      <!-- Dedicatoria final con separador floral -->
+      <section class="sakura-final-dedication" id="sakura-final-dedication">
+
+        <!-- Separador con flor de cerezo -->
+        <div class="sakura-separator" aria-hidden="true">
+          <span class="sakura-sep-line"></span>
+          <span class="sakura-sep-flower">🌸</span>
+          <span class="sakura-sep-line"></span>
+        </div>
+
+        <!-- Caja de dedicatoria final -->
+        <div class="dedication-box sakura-dedication-box">
+          <p class="emotional-message sakura-final-text">
+            Si tuviera que escribir mil poemas para explicar lo que significas para mí, mil veces encontraría nuevas
+            palabras y aun así sentiría que ninguna sería suficiente. Porque hay personas que simplemente llegan a
+            nuestra vida y la hacen más hermosa con su existencia. Tú eres una de ellas, <span
+              class="highlight-name">Danny</span>♡
+          </p>
+        </div>
+
+        <!-- Botón para regresar al calendario -->
+        <div class="action-wrapper" style="margin-top: 1.75rem; margin-bottom: 0.5rem;">
+          <a href="calendario.html" class="btn-primary" id="btn-return-calendar-sakura">
+            <span class="btn-text">Volver al calendario ♡</span>
+            <span class="btn-reflection" aria-hidden="true"></span>
+          </a>
+        </div>
+
+      </section>
+
+      <!-- Pie de página -->
+      <footer class="card-footer" style="margin-top: 1.5rem;">
+        <p class="dedication-note">Escrito con calma, serenidad y todo mi cariño.</p>
+      </footer>
+
+    </article>
+  </main>
+
+  <!-- Scripts del proyecto -->
+  <script src="js/script.js"></script>
+  <script src="js/dia-06.js"></script>
+</body>
+
+</html>

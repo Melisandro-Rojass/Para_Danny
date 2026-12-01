@@ -1,0 +1,14 @@
+==========================================================================
+ARCHIVOS MULTIMEDIA PARA EL DÍA 2
+==========================================================================
+
+Coloca aquí el archivo de tu canción con uno de los siguientes nombres:
+
+1. Si es video con audio:
+   cancion-dia-02.mp4
+
+2. Si es solo audio:
+   cancion-dia-02.mp3
+
+El reproductor detectará automáticamente el formato y lo reproducirá
+con sus controles románticos personalizados.

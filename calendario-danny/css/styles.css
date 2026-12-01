@@ -1,0 +1,1246 @@
+/* ==========================================================================
+   PROYECTO: 15 DÍAS PARA DANNY ♡ - HOJA DE ESTILOS CENTRALIZADA
+   Estructura: css/styles.css
+   Estética: Romántica, delicada, cálida, sin temática navideña.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. VARIABLES & PALETA DE COLOR
+   -------------------------------------------------------------------------- */
+:root {
+  /* Paleta romántica */
+  --color-pink-soft: #fde8ed;
+  --color-pink-pastel: #f9c5d1;
+  --color-pink-dusty: #d4829a;
+  --color-pink-deep: #b35b75;
+  --color-lavender-soft: #eae3f7;
+  --color-lavender-dust: #cfc2e8;
+  --color-warm-white: #fffdfc;
+  --color-cream: #faf5ef;
+  --color-gold-accent: #dfb25a;
+  --color-gold-soft: #f4dca6;
+  
+  /* Textos y contrastes */
+  --text-primary: #3d2c35;
+  --text-secondary: #705864;
+  --text-muted: #9c8390;
+
+  /* Fondos y degradados */
+  --bg-gradient: radial-gradient(circle at 18% 18%, #fff0f3 0%, #faedf3 35%, #f4eaf7 70%, #faf3eb 100%);
+  --card-bg: rgba(255, 253, 252, 0.90);
+  --card-border: rgba(255, 255, 255, 0.95);
+  
+  /* Sombras suaves */
+  --shadow-subtle: 0 10px 30px -10px rgba(184, 137, 155, 0.15);
+  --shadow-card: 0 25px 50px -12px rgba(168, 115, 137, 0.18), 0 4px 16px rgba(186, 142, 160, 0.08);
+  --shadow-button: 0 10px 24px -4px rgba(212, 130, 154, 0.45);
+  --shadow-button-hover: 0 15px 30px -4px rgba(212, 130, 154, 0.6);
+
+  /* Tipografías */
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  /* Transiciones */
+  --transition-smooth: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* --------------------------------------------------------------------------
+   2. RESET & BASE
+   -------------------------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background: var(--bg-gradient);
+  background-attachment: fixed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow-x: hidden;
+  padding: clamp(1rem, 3vw, 2.5rem);
+}
+
+/* --------------------------------------------------------------------------
+   3. ELEMENTOS DECORATIVOS DE FONDO (CANVAS & HALOS)
+   -------------------------------------------------------------------------- */
+#ambient-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.ambient-glow {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.65;
+  animation: pulseGlow 14s ease-in-out infinite alternate;
+}
+
+.glow-1 {
+  width: min(500px, 80vw);
+  height: min(500px, 80vw);
+  top: -10%;
+  left: -10%;
+  background: radial-gradient(circle, rgba(249, 197, 209, 0.7) 0%, rgba(249, 197, 209, 0) 70%);
+}
+
+.glow-2 {
+  width: min(450px, 75vw);
+  height: min(450px, 75vw);
+  bottom: -10%;
+  right: -8%;
+  background: radial-gradient(circle, rgba(234, 227, 247, 0.7) 0%, rgba(234, 227, 247, 0) 70%);
+  animation-delay: -5s;
+}
+
+.glow-3 {
+  width: min(350px, 60vw);
+  height: min(350px, 60vw);
+  top: 40%;
+  right: 15%;
+  background: radial-gradient(circle, rgba(250, 245, 239, 0.8) 0%, rgba(250, 245, 239, 0) 70%);
+  animation-delay: -9s;
+}
+
+@keyframes pulseGlow {
+  0% { transform: scale(1) translate(0, 0); opacity: 0.5; }
+  50% { transform: scale(1.1) translate(20px, -15px); opacity: 0.75; }
+  100% { transform: scale(0.95) translate(-15px, 20px); opacity: 0.55; }
+}
+
+/* --------------------------------------------------------------------------
+   4. CONTENEDOR PRINCIPAL & TARJETA BASE
+   -------------------------------------------------------------------------- */
+.page-wrapper {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 580px;
+  margin: auto;
+}
+
+.card-container {
+  background: var(--card-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1.5px solid var(--card-border);
+  border-radius: clamp(24px, 5vw, 36px);
+  box-shadow: var(--shadow-card);
+  padding: clamp(2rem, 5vw, 3.25rem) clamp(1.5rem, 5vw, 2.75rem);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  animation: cardFadeIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.card-container::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.85), rgba(249, 197, 209, 0.35), rgba(223, 178, 90, 0.3));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+@keyframes cardFadeIn {
+  0% { opacity: 0; transform: translateY(22px) scale(0.98); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* --------------------------------------------------------------------------
+   5. ENCABEZADOS Y BADGES
+   -------------------------------------------------------------------------- */
+.card-header {
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.badge-recipient {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 1.15rem;
+  background: linear-gradient(135deg, rgba(253, 232, 237, 0.95), rgba(234, 227, 247, 0.85));
+  border: 1px solid rgba(249, 197, 209, 0.6);
+  border-radius: 999px;
+  font-size: clamp(0.85rem, 2vw, 0.95rem);
+  font-weight: 600;
+  color: var(--color-pink-deep);
+  letter-spacing: 0.04em;
+  box-shadow: 0 4px 12px rgba(244, 172, 183, 0.2);
+}
+
+.sparkle-icon {
+  color: var(--color-gold-accent);
+  font-size: 0.75rem;
+  animation: sparkleTwinkle 3s ease-in-out infinite;
+}
+
+@keyframes sparkleTwinkle {
+  0%, 100% { transform: scale(0.85); opacity: 0.6; }
+  50% { transform: scale(1.25); opacity: 1; }
+}
+
+.main-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 6vw, 3rem);
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin-top: 0.25rem;
+}
+
+.date-range {
+  font-size: clamp(0.9rem, 2.5vw, 1.05rem);
+  font-weight: 400;
+  color: var(--text-secondary);
+  letter-spacing: 0.03em;
+}
+
+/* --------------------------------------------------------------------------
+   6. ILUSTRACIÓN CENTRAL (BIENVENIDA)
+   -------------------------------------------------------------------------- */
+.illustration-wrapper {
+  position: relative;
+  width: clamp(180px, 40vw, 220px);
+  height: clamp(180px, 40vw, 220px);
+  margin: 1.25rem auto 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.romantic-illustration {
+  width: 100%;
+  height: 100%;
+  animation: floatIllustration 6s ease-in-out infinite;
+  filter: drop-shadow(0 12px 24px rgba(212, 130, 154, 0.2));
+}
+
+@keyframes floatIllustration {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(1deg); }
+}
+
+.illustration-halo {
+  position: absolute;
+  inset: 10%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(254, 219, 228, 0.6) 0%, rgba(244, 235, 248, 0.3) 60%, transparent 80%);
+  filter: blur(12px);
+  z-index: -1;
+}
+
+/* --------------------------------------------------------------------------
+   7. MENSAJE EMOCIONAL
+   -------------------------------------------------------------------------- */
+.message-section {
+  margin-bottom: 2rem;
+  padding: 0 0.5rem;
+}
+
+.emotional-message {
+  font-family: var(--font-serif);
+  font-size: clamp(1.15rem, 3.2vw, 1.35rem);
+  line-height: 1.65;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--text-primary);
+  max-width: 460px;
+  margin: 0 auto;
+}
+
+/* --------------------------------------------------------------------------
+   8. BOTONES REUTILIZABLES
+   -------------------------------------------------------------------------- */
+.action-wrapper {
+  margin-bottom: 1.75rem;
+  display: flex;
+  justify-content: center;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: clamp(0.9rem, 2.5vw, 1.05rem) clamp(2rem, 5vw, 2.6rem);
+  background: linear-gradient(135deg, var(--color-pink-dusty) 0%, #b8627d 100%);
+  color: var(--color-warm-white);
+  text-decoration: none;
+  font-family: var(--font-sans);
+  font-size: clamp(0.95rem, 2.5vw, 1.05rem);
+  font-weight: 600;
+  border-radius: 999px;
+  box-shadow: var(--shadow-button);
+  transition: var(--transition-smooth);
+  overflow: hidden;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: var(--shadow-button-hover);
+  background: linear-gradient(135deg, #db8fa5 0%, #be6984 100%);
+}
+
+.btn-primary:active {
+  transform: translateY(-1px) scale(0.99);
+}
+
+.btn-primary:focus-visible {
+  outline: 3px solid var(--color-gold-accent);
+  outline-offset: 3px;
+}
+
+.btn-reflection {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.35) 50%, transparent 100%);
+  transform: skewX(-25deg);
+  transition: 0.75s;
+}
+
+.btn-primary:hover .btn-reflection {
+  left: 140%;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(249, 197, 209, 0.8);
+  color: var(--color-pink-deep);
+  padding: 0.5rem 1.15rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: var(--transition-smooth);
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  background: var(--color-pink-soft);
+  transform: translateX(-3px);
+  border-color: var(--color-pink-dusty);
+}
+
+.card-footer {
+  border-top: 1px solid rgba(244, 219, 227, 0.5);
+  padding-top: 1.25rem;
+}
+
+.dedication-note {
+  font-family: var(--font-serif);
+  font-size: clamp(0.95rem, 2.5vw, 1.05rem);
+  font-style: italic;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+}
+
+/* --------------------------------------------------------------------------
+   9. VISTA DEL CALENDARIO (calendario.html)
+   -------------------------------------------------------------------------- */
+.calendar-wrapper {
+  max-width: 900px;
+}
+
+.nav-back-wrapper {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 1.5rem;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 1.1rem;
+  margin: 2rem 0;
+}
+
+.day-card {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1.5px solid rgba(249, 197, 209, 0.5);
+  border-radius: 22px;
+  padding: 1.35rem 0.85rem;
+  min-height: 146px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  transition: var(--transition-smooth);
+  position: relative;
+  box-shadow: var(--shadow-subtle);
+  user-select: none;
+  cursor: pointer;
+  outline: none;
+  text-decoration: none;
+}
+
+.day-card:focus-visible {
+  outline: 3px solid var(--color-pink-dusty);
+  outline-offset: 2px;
+}
+
+/* Día 1 Activo */
+.day-card.day-active {
+  background: linear-gradient(145deg, #fffcfd 0%, #fff0f5 100%);
+  border-color: var(--color-pink-dusty);
+  box-shadow: 0 12px 28px rgba(212, 130, 154, 0.25);
+  position: relative;
+}
+
+.day-card.day-active::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, rgba(212, 130, 154, 0.4), rgba(223, 178, 90, 0.3));
+  z-index: -1;
+  opacity: 0.7;
+  animation: pulseCardRing 3s ease-in-out infinite;
+}
+
+@keyframes pulseCardRing {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(1.02); }
+}
+
+.day-badge-unlocked {
+  position: absolute;
+  top: -9px;
+  background: linear-gradient(135deg, var(--color-pink-dusty), #b8627d);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  letter-spacing: 0.05em;
+  box-shadow: 0 2px 8px rgba(212, 130, 154, 0.4);
+}
+
+.day-card.day-active:hover {
+  transform: translateY(-5px) scale(1.03);
+  box-shadow: 0 16px 36px rgba(212, 130, 154, 0.3);
+}
+
+.day-card.day-active .day-number {
+  color: var(--color-pink-deep);
+}
+
+.day-card.day-active .day-status {
+  color: var(--color-pink-deep);
+  font-weight: 600;
+  font-size: 0.78rem;
+}
+
+/* Días Bloqueados (aún no llega su fecha) */
+.day-card.day-locked {
+  opacity: 0.76;
+  background: rgba(252, 246, 249, 0.72);
+  border-color: rgba(212, 175, 190, 0.45);
+  cursor: not-allowed;
+}
+
+.day-card.day-locked:hover {
+  transform: translateY(-2px);
+  opacity: 0.88;
+  background: rgba(255, 250, 252, 0.88);
+  border-color: rgba(212, 130, 154, 0.45);
+}
+
+/* Días con Contenido en Preparación (llegó la fecha, contenido pendiente) */
+.day-card.day-preparing {
+  background: linear-gradient(145deg, rgba(252, 248, 255, 0.92) 0%, rgba(254, 244, 248, 0.92) 100%);
+  border: 1.5px dashed rgba(190, 145, 195, 0.65);
+  opacity: 0.96;
+  cursor: default;
+}
+
+.day-card.day-preparing:hover {
+  transform: translateY(-2px);
+  border-color: rgba(180, 130, 185, 0.85);
+  box-shadow: 0 10px 24px rgba(180, 140, 185, 0.16);
+}
+
+.day-card.day-preparing .day-status {
+  color: #8c5a8e;
+  font-weight: 500;
+  font-size: 0.74rem;
+}
+
+/* Animación delicada al desbloquearse a medianoche */
+.day-card.day-just-unlocked {
+  animation: gentleUnlockGlow 2.4s ease-out;
+}
+
+@keyframes gentleUnlockGlow {
+  0% {
+    transform: scale(0.97);
+    box-shadow: 0 0 0 0 rgba(223, 178, 90, 0.55), 0 12px 28px rgba(212, 130, 154, 0.25);
+  }
+  45% {
+    transform: scale(1.03);
+    box-shadow: 0 0 24px 6px rgba(223, 178, 90, 0.45), 0 16px 36px rgba(212, 130, 154, 0.35);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 12px 28px rgba(212, 130, 154, 0.25);
+  }
+}
+
+.day-lock-icon {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.75rem;
+  font-size: 0.78rem;
+  opacity: 0.75;
+  line-height: 1;
+}
+
+.day-number {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.day-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.day-title {
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  line-height: 1.25;
+  max-width: 100%;
+  min-height: 1.9em;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.day-status {
+  font-size: 0.78rem;
+  color: var(--color-gold-accent);
+  line-height: 1.25;
+}
+
+.day-card.day-locked .day-status {
+  color: var(--text-muted);
+  font-size: 0.73rem;
+}
+
+.day-countdown {
+  font-size: 0.71rem;
+  font-weight: 500;
+  color: #9b5c72;
+  background: rgba(249, 197, 209, 0.25);
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+  min-height: 1.45rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.calendar-info-banner {
+  background: linear-gradient(135deg, rgba(253, 232, 237, 0.7), rgba(234, 227, 247, 0.7));
+  border: 1px dashed rgba(212, 130, 154, 0.4);
+  border-radius: 18px;
+  padding: 1.25rem;
+  margin-top: 1rem;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* --------------------------------------------------------------------------
+   10. PÁGINA DEL DÍA 1 (dia-01.html)
+   -------------------------------------------------------------------------- */
+.day-page-wrapper {
+  max-width: 640px;
+}
+
+.dedicated-poem-card {
+  background: linear-gradient(145deg, rgba(255, 253, 252, 0.96) 0%, rgba(254, 243, 246, 0.95) 50%, rgba(248, 243, 253, 0.95) 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  border-radius: clamp(24px, 4vw, 36px);
+  box-shadow: 0 30px 60px -15px rgba(110, 60, 80, 0.28), 0 0 0 1px rgba(249, 197, 209, 0.3);
+  padding: clamp(2rem, 5vw, 3.25rem) clamp(1.5rem, 5vw, 2.75rem);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  animation: cardFadeIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Adornos en esquinas */
+.corner-ornament {
+  position: absolute;
+  color: var(--color-gold-accent);
+  font-size: 0.85rem;
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.corner-ornament.top-left { top: 1.25rem; left: 1.25rem; }
+.corner-ornament.top-right { top: 1.25rem; right: 1.25rem; }
+.corner-ornament.bottom-left { bottom: 1.25rem; left: 1.25rem; }
+.corner-ornament.bottom-right { bottom: 1.25rem; right: 1.25rem; }
+
+.poem-header {
+  margin-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.badge-day-number {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-pink-deep);
+  background: rgba(249, 197, 209, 0.45);
+  padding: 0.25rem 0.85rem;
+  border-radius: 999px;
+}
+
+.poem-day-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 4.5vw, 2.5rem);
+  color: var(--text-primary);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.poem-subtitle {
+  font-family: var(--font-serif);
+  font-size: clamp(1.15rem, 3vw, 1.4rem);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--color-pink-dusty);
+}
+
+.poem-body {
+  margin: 1.75rem 0 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.poem-stanza {
+  font-family: var(--font-serif);
+  font-size: clamp(1.18rem, 3.2vw, 1.38rem);
+  line-height: 1.8;
+  color: var(--text-primary);
+  max-width: 480px;
+  margin: 0 auto;
+  opacity: 0;
+  transform: translateY(14px);
+  animation: stanzaReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.stanza-1 { animation-delay: 0.25s; }
+.stanza-2 { animation-delay: 0.55s; }
+.stanza-3 { animation-delay: 0.85s; }
+.stanza-4 { animation-delay: 1.15s; }
+
+/* Separador con corazón decorativo */
+.stanza-separator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 0.5rem auto;
+  max-width: 320px;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: stanzaReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: 1.35s;
+}
+
+.separator-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212, 130, 154, 0.4), transparent);
+}
+
+.separator-heart {
+  color: var(--color-pink-dusty);
+  font-size: 1.15rem;
+  display: inline-block;
+  animation: gentleBeat 3s ease-in-out infinite;
+  animation-delay: 1.6s;
+}
+
+@keyframes gentleBeat {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.22); opacity: 1; color: var(--color-pink-deep); }
+}
+
+/* Estrofa especial final */
+.stanza-special {
+  font-style: italic;
+  font-size: clamp(1.2rem, 3.3vw, 1.42rem);
+  color: var(--text-primary);
+  line-height: 1.85;
+  animation-delay: 1.65s;
+  padding: 0.5rem 0.75rem;
+  background: radial-gradient(circle, rgba(253, 232, 237, 0.4) 0%, transparent 80%);
+  border-radius: 18px;
+}
+
+@keyframes stanzaReveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.highlight-name {
+  color: var(--color-pink-deep);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  position: relative;
+  display: inline-block;
+}
+
+.highlight-name::after {
+  content: '';
+  position: absolute;
+  bottom: 0px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(223, 178, 90, 0.6), rgba(212, 130, 154, 0.6));
+  border-radius: 2px;
+}
+
+.poem-footer {
+  border-top: 1px solid rgba(244, 219, 227, 0.6);
+  padding-top: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.poem-closing-note {
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 2.5vw, 1.15rem);
+  font-style: italic;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* --------------------------------------------------------------------------
+   14. REPRODUCTOR MULTIMEDIA ROMÁNTICO (DÍA 2)
+   -------------------------------------------------------------------------- */
+.player-page-wrapper {
+  max-width: 680px;
+}
+
+.dedicated-player-card {
+  background: linear-gradient(145deg, rgba(255, 253, 252, 0.96) 0%, rgba(254, 243, 246, 0.95) 50%, rgba(248, 243, 253, 0.95) 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  border-radius: clamp(24px, 4vw, 36px);
+  box-shadow: 0 30px 60px -15px rgba(110, 60, 80, 0.28), 0 0 0 1px rgba(249, 197, 209, 0.3);
+  padding: clamp(2rem, 5vw, 3.25rem) clamp(1.5rem, 5vw, 2.75rem);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  animation: cardFadeIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.dedication-box {
+  margin: 1.5rem auto 2rem;
+  max-width: 520px;
+  padding: 1.15rem 1.35rem;
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(249, 197, 209, 0.6);
+  border-radius: 20px;
+  box-shadow: 0 4px 16px rgba(212, 130, 154, 0.08);
+  animation: stanzaReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: 0.2s;
+}
+
+.dedication-text {
+  font-family: var(--font-serif);
+  font-size: clamp(1.15rem, 3.2vw, 1.35rem);
+  line-height: 1.75;
+  color: var(--text-primary);
+  font-style: italic;
+  margin: 0;
+}
+
+/* Contenedor del Reproductor */
+.romantic-player-container {
+  background: #ffffff;
+  border: 1.5px solid rgba(249, 197, 209, 0.7);
+  border-radius: clamp(20px, 3.5vw, 28px);
+  box-shadow: 0 20px 45px -10px rgba(184, 137, 155, 0.22);
+  overflow: hidden;
+  margin: 2rem auto;
+  max-width: 560px;
+  transition: var(--transition-smooth);
+}
+
+.romantic-player-container:hover {
+  box-shadow: 0 24px 50px -8px rgba(212, 130, 154, 0.28);
+}
+
+/* Pantalla del Reproductor */
+.player-screen {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 240px;
+  max-height: 340px;
+  background: linear-gradient(135deg, #2b1f26 0%, #4a343e 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.player-screen:fullscreen,
+.player-screen:-webkit-full-screen {
+  width: 100vw;
+  height: 100vh;
+  max-height: 100vh;
+  background: #000;
+}
+
+.player-video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: none;
+  background: #000;
+}
+
+/* Capa de Portada */
+.poster-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(253, 232, 237, 0.95), rgba(234, 227, 247, 0.95));
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.poster-overlay.poster-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.player-poster-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.92);
+}
+
+/* Contenedor del Hilo Rojo del Destino */
+.red-thread-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 45%, #fffdfd 0%, #fff0f3 40%, #faedf3 75%, #f4eaf7 100%);
+  overflow: hidden;
+  transition: var(--transition-smooth);
+}
+
+.red-thread-container.has-custom-bg {
+  background: rgba(255, 250, 252, 0.45);
+  backdrop-filter: blur(2px);
+}
+
+.red-thread-svg {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Efecto suave del hilo rojo */
+.heart-thread, .thread-strand {
+  transition: filter 0.4s ease;
+  animation: threadBreathe 4s ease-in-out infinite alternate;
+}
+
+@keyframes threadBreathe {
+  0% { opacity: 0.88; filter: drop-shadow(0 0 4px rgba(229, 57, 53, 0.5)); }
+  100% { opacity: 1; filter: drop-shadow(0 0 10px rgba(229, 57, 53, 0.85)); }
+}
+
+/* Botón central de reproducción en el corazón */
+.btn-central-play {
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 20;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #e63946 0%, #b8627d 100%);
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(230, 57, 70, 0.45), 0 0 16px rgba(230, 57, 70, 0.35);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+}
+
+.btn-central-play:hover {
+  transform: translate(-50%, -50%) scale(1.1);
+  box-shadow: 0 14px 34px rgba(230, 57, 70, 0.65), 0 0 24px rgba(230, 57, 70, 0.5);
+}
+
+.btn-central-play .play-icon {
+  font-size: 1.5rem;
+  margin-left: 4px;
+}
+
+.pulse-ring {
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 2px solid rgba(230, 57, 70, 0.6);
+  animation: pulseRing 2.4s ease-out infinite;
+}
+
+@keyframes pulseRing {
+  0% { transform: scale(0.9); opacity: 0.9; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+
+/* Texto de la portada */
+.poster-text-wrapper {
+  position: absolute;
+  bottom: 1.15rem;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.poster-song-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.05rem, 2.5vw, 1.25rem);
+  font-style: italic;
+  font-weight: 600;
+  color: var(--color-pink-deep);
+  margin-bottom: 0.2rem;
+  letter-spacing: 0.02em;
+}
+
+.poster-song-meta {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* Barra de controles */
+.player-controls {
+  padding: 0.9rem 1.35rem 1.15rem;
+  background: #ffffff;
+}
+
+.progress-bar-wrapper {
+  padding: 0.4rem 0;
+  cursor: pointer;
+  outline: none;
+}
+
+.progress-track {
+  width: 100%;
+  height: 6px;
+  background: rgba(249, 197, 209, 0.45);
+  border-radius: 999px;
+  position: relative;
+  overflow: visible;
+}
+
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-pink-dusty), var(--color-gold-accent));
+  border-radius: 999px;
+  position: relative;
+  transition: width 0.1s linear;
+}
+
+.progress-handle {
+  position: absolute;
+  right: -5px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2.5px solid var(--color-pink-deep);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.progress-bar-wrapper:hover .progress-handle {
+  opacity: 1;
+}
+
+.controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.5rem;
+}
+
+.controls-left, .controls-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ctrl-btn {
+  background: transparent;
+  border: none;
+  color: var(--color-pink-deep);
+  font-size: 1.15rem;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.ctrl-btn:hover {
+  background: var(--color-pink-soft);
+  color: var(--text-primary);
+  transform: scale(1.08);
+}
+
+.time-display {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  display: flex;
+  gap: 0.3rem;
+}
+
+.time-divider {
+  opacity: 0.5;
+}
+
+.volume-slider {
+  width: 75px;
+  accent-color: var(--color-pink-dusty);
+  cursor: pointer;
+}
+
+.media-hint-box {
+  padding: 0.85rem 1.25rem;
+  background: rgba(253, 232, 237, 0.65);
+  border-top: 1px dashed rgba(249, 197, 209, 0.7);
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  text-align: center;
+}
+
+.pending-text {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-style: italic;
+  color: var(--color-pink-deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+/* Sección de Finalización */
+.completion-section {
+  animation: stanzaReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  margin-top: 1.5rem;
+}
+
+.completion-message {
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 3.4vw, 1.45rem);
+  font-style: italic;
+  color: var(--text-primary);
+  line-height: 1.7;
+  max-width: 480px;
+  margin: 1rem auto;
+}
+
+/* --------------------------------------------------------------------------
+   11. TOAST NOTIFICACIÓN SUTIL
+   -------------------------------------------------------------------------- */
+.toast-notification {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(249, 197, 209, 0.8);
+  color: var(--color-pink-deep);
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  box-shadow: 0 10px 25px rgba(212, 130, 154, 0.25);
+  z-index: 90;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.35s ease;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.toast-notification.toast-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* --------------------------------------------------------------------------
+   12. RESPONSIVE DESIGN
+   -------------------------------------------------------------------------- */
+@media (max-width: 480px) {
+  body {
+    padding: 0.75rem;
+  }
+
+  .card-container, .dedicated-poem-card {
+    padding: 1.75rem 1.15rem;
+    border-radius: 24px;
+  }
+
+  .calendar-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.65rem;
+  }
+
+  .day-card {
+    padding: 0.9rem 0.45rem;
+    border-radius: 16px;
+    min-height: 132px;
+  }
+
+  .day-number {
+    font-size: 1.45rem;
+  }
+
+  .day-title {
+    font-size: 0.68rem;
+  }
+
+  .day-countdown {
+    font-size: 0.63rem;
+    white-space: normal;
+    text-align: center;
+    padding: 0.18rem 0.4rem;
+    min-height: 2em;
+  }
+
+  .poem-body {
+    gap: 1.35rem;
+  }
+
+  .toast-notification {
+    white-space: normal;
+    text-align: center;
+    width: 90%;
+    bottom: 1.25rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   13. PREFERS-REDUCED-MOTION
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  #ambient-canvas {
+    display: none;
+  }
+  .poem-stanza, .stanza-separator {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

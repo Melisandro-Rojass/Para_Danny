@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Día 7 — El jardín que florece por ti ♡</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+
+  <!-- Hojas de estilos -->
+  <link rel="stylesheet" href="css/dia-07.css">
+  <script src="js/calendar-config.js" data-protect-day="7"></script>
+</head>
+
+<body>
+
+  <!-- Pantalla de presentación cinematográfica inicial -->
+  <div class="garden-intro-screen" id="garden-intro-screen">
+    <div class="intro-card">
+      <span class="intro-badge">Día 7</span>
+      <h1 class="intro-title">El jardín que florece por ti ♡</h1>
+      <div class="intro-separator" aria-hidden="true">
+        <span class="sep-line"></span>
+        <span class="sep-flower">🌸</span>
+        <span class="sep-line"></span>
+      </div>
+      <p class="intro-text">
+        Dicen que los jardines florecen con la luz del sol y la lluvia, pero yo creo que algunos lugares necesitan algo
+        mucho más especial para llenarse de belleza. Hoy quiero regalarte un pequeño jardín, <span
+          class="highlight-name">Danny</span>, donde cada flor guarda un poquito de lo que me haces sentir♡
+      </p>
+      <button class="btn-enter-garden" id="btn-enter-garden">
+        <span class="btn-text">Entrar al jardín ♡</span>
+        <span class="btn-reflection" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Canvas principal interactivo del jardín -->
+  <canvas id="garden-canvas"></canvas>
+
+  <!-- HUD Superior (Navegación y Título) -->
+  <header class="garden-hud-top" id="garden-hud-top">
+    <a href="calendario.html" class="garden-nav-back" id="btn-back-calendar" aria-label="Volver al calendario">
+      <span aria-hidden="true">←</span>
+      <span>Volver al calendario</span>
+    </a>
+    <div class="garden-title-badge">
+      <span class="badge-mini">Día 7</span>
+      <h2 class="garden-main-title">El jardín que florece por ti ♡</h2>
+    </div>
+  </header>
+
+  <!-- Indicador sutil de exploración inferior -->
+  <div class="garden-explore-hint" id="garden-explore-hint" aria-hidden="true">
+    <span class="hint-icon">✦</span>
+    <span class="hint-text">Toca las flores o el árbol central para descubrir sus mensajes ♡</span>
+  </div>
+
+  <!-- Tarjeta Modal para el mensaje de la flor o el árbol seleccionado -->
+  <div class="flower-modal-backdrop" id="flower-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="flower-modal-card">
+      <button class="modal-close-btn" id="modal-close-btn" aria-label="Cerrar dedicatoria">✕</button>
+
+      <div class="modal-flower-icon" id="modal-flower-icon" aria-hidden="true">🌸</div>
+      <span class="modal-flower-tag" id="modal-flower-tag">Tu belleza</span>
+      <h3 class="modal-flower-title" id="modal-flower-title">Rosa rosada</h3>
+
+      <div class="modal-separator" aria-hidden="true">
+        <span class="sep-line"></span>
+        <span class="sep-heart">♡</span>
+        <span class="sep-line"></span>
+      </div>
+
+      <p class="modal-flower-text" id="modal-flower-text">
+        Si cada rosa representara una parte de tu belleza, necesitaría un jardín infinito para intentar describirla. Y
+        aun así, ninguna sería tan especial como tú, Danny♡
+      </p>
+
+      <button class="btn-return-garden" id="btn-return-garden">
+        <span class="btn-text">Volver al jardín ♡</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Script del Día 7 -->
+  <script src="js/dia-07.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,371 @@
+/* ==========================================================================
+   PROYECTO: 15 DÍAS PARA DANNY ♡ - ESTILOS DÍA 4
+   El Retrato Más Hermoso de Mi Universo
+   ========================================================================== */
+
+/* Contenedor general */
+.portrait-page-wrapper {
+  max-width: 720px;
+}
+
+.portrait-card {
+  background: linear-gradient(145deg, rgba(255, 253, 252, 0.97) 0%, rgba(254, 244, 247, 0.96) 50%, rgba(248, 243, 253, 0.96) 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  border-radius: clamp(24px, 4vw, 36px);
+  box-shadow: 0 30px 60px -15px rgba(110, 60, 80, 0.26), 0 0 0 1px rgba(249, 197, 209, 0.3);
+  padding: clamp(1.75rem, 4vw, 3rem) clamp(1.25rem, 4vw, 2.5rem);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  animation: cardFadeIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ==========================================================================
+   Animaciones Escalonadas de Entrada
+   ========================================================================== */
+.anim-entry-title {
+  animation: cardFadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.anim-entry-frame {
+  animation: frameSlideUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+}
+
+.anim-entry-dedication {
+  animation: cardFadeIn 1s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both;
+}
+
+.anim-entry-action {
+  animation: cardFadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.75s both;
+}
+
+@keyframes frameSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ==========================================================================
+   Escenario del Retrato y Marco de Lujo
+   ========================================================================== */
+.portrait-showcase {
+  margin: 1.25rem 0 1.75rem;
+  width: 100%;
+}
+
+.portrait-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  perspective: 1200px;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+
+.portrait-stage:active {
+  cursor: grabbing;
+}
+
+/* Marco Exterior Dorado y Rosa Empolvado */
+.portrait-frame-outer {
+  position: relative;
+  width: auto;
+  max-width: 95%;
+  background: linear-gradient(135deg, #f7ebd4 0%, #dfb25a 25%, #fcedd0 50%, #c9933b 75%, #fbf1de 100%);
+  padding: clamp(10px, 2.5vw, 16px);
+  border-radius: clamp(18px, 3.2vw, 26px);
+  box-shadow: 
+    0 24px 50px -10px rgba(95, 45, 65, 0.3),
+    0 10px 24px -5px rgba(223, 178, 90, 0.28),
+    inset 0 2px 4px rgba(255, 255, 255, 0.9),
+    inset 0 -2px 4px rgba(120, 60, 20, 0.35);
+  transform-style: preserve-3d;
+  will-change: transform;
+  animation: portraitGentleFloat 7.5s ease-in-out infinite alternate;
+  transition: box-shadow 0.3s ease;
+}
+
+.portrait-frame-outer:hover {
+  box-shadow: 
+    0 28px 58px -10px rgba(95, 45, 65, 0.35),
+    0 12px 28px -4px rgba(223, 178, 90, 0.35),
+    inset 0 2px 4px rgba(255, 255, 255, 0.95),
+    inset 0 -2px 4px rgba(120, 60, 20, 0.35);
+}
+
+/* Adornos de las 4 esquinas del marco */
+.frame-corner {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.frame-corner .corner-gem {
+  font-size: 0.95rem;
+  color: #79480d;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8), 0 0 6px rgba(223, 178, 90, 0.6);
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.2));
+}
+
+.corner-tl { top: 6px; left: 8px; }
+.corner-tr { top: 6px; right: 8px; }
+.corner-bl { bottom: 6px; left: 8px; }
+.corner-br { bottom: 6px; right: 8px; }
+
+/* Moldura Intermedia con relieve sutil */
+.frame-fillet {
+  padding: 4px;
+  background: linear-gradient(145deg, #a87326 0%, #fae6b8 50%, #7d4d12 100%);
+  border-radius: clamp(12px, 2.5vw, 18px);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+/* Paspartú interior (matting en blanco cálido y crema) */
+.frame-passepartout {
+  background: radial-gradient(circle at 50% 35%, #fffdfc 0%, #fbf5ef 60%, #f4eae0 100%);
+  padding: clamp(12px, 3vw, 24px);
+  border-radius: clamp(10px, 2vw, 14px);
+  box-shadow: 
+    inset 0 3px 12px rgba(80, 40, 50, 0.16),
+    inset 0 0 0 1px rgba(223, 178, 90, 0.35);
+}
+
+/* Ventana interna donde reposa la fotografía */
+.portrait-inner-window {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  border: 1.5px solid rgba(223, 178, 90, 0.5);
+  background: #faf4ef;
+  box-shadow: 
+    0 6px 18px rgba(60, 20, 35, 0.14),
+    inset 0 0 12px rgba(0, 0, 0, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(260px, 46vh, 420px);
+}
+
+/* Fotografía principal de Danny */
+.portrait-photo {
+  max-width: 100%;
+  max-height: clamp(260px, 50vh, 460px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  border-radius: 6px;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+.portrait-photo.is-hidden {
+  display: none;
+}
+
+/* Brillo sutil de cristal reflectante */
+.frame-glass-sheen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(130deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.07) 30%, transparent 45%);
+  pointer-events: none;
+  border-radius: 6px;
+}
+
+/* Sombra ambiental proyectada debajo del marco */
+.frame-shadow-ambient {
+  width: 70%;
+  height: 22px;
+  background: radial-gradient(ellipse at center, rgba(120, 40, 65, 0.25) 0%, rgba(180, 70, 95, 0.08) 50%, transparent 75%);
+  filter: blur(10px);
+  margin: -8px auto 0;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: portraitShadowPulse 7.5s ease-in-out infinite alternate;
+}
+
+/* Animaciones de Flotación y Pulso */
+@keyframes portraitGentleFloat {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+@keyframes portraitShadowPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(0.92);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+}
+
+/* ==========================================================================
+   Espacio Provisional Elegante (Placeholder si no hay foto aún)
+   ========================================================================== */
+.portrait-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2.25rem 1.75rem;
+  text-align: center;
+  max-width: 420px;
+}
+
+.portrait-placeholder.is-hidden {
+  display: none;
+}
+
+.placeholder-icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.85rem;
+}
+
+.placeholder-heart {
+  font-size: 2rem;
+  color: var(--color-pink-deep);
+  animation: gentlePulse 3s ease-in-out infinite;
+}
+
+.placeholder-sparkle {
+  font-size: 1.1rem;
+  color: var(--color-gold-accent);
+}
+
+.placeholder-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 3.2vw, 1.45rem);
+  color: var(--text-primary);
+  margin: 0 0 0.6rem;
+  font-weight: 600;
+}
+
+.placeholder-subtext {
+  font-size: clamp(0.85rem, 2.2vw, 0.92rem);
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin: 0 0 1rem;
+}
+
+.placeholder-code {
+  display: inline-block;
+  margin-top: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  background: rgba(249, 197, 209, 0.35);
+  border: 1px solid rgba(212, 130, 154, 0.4);
+  border-radius: 6px;
+  font-family: monospace;
+  font-size: 0.82rem;
+  color: var(--color-pink-deep);
+}
+
+.placeholder-tag {
+  display: inline-block;
+  padding: 0.35rem 0.95rem;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(223, 178, 90, 0.5);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  color: var(--color-gold-accent);
+  box-shadow: 0 2px 8px rgba(223, 178, 90, 0.15);
+}
+
+/* ==========================================================================
+   Dedicatoria Romántica
+   ========================================================================== */
+.portrait-dedication-section {
+  width: 100%;
+}
+
+.portrait-dedication-box {
+  margin: 1.25rem auto 1.5rem;
+  max-width: 600px;
+  padding: clamp(1.4rem, 3vw, 1.85rem) clamp(1.25rem, 3.5vw, 2rem);
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(249, 197, 209, 0.7);
+  border-radius: 24px;
+  box-shadow: 0 8px 24px rgba(212, 130, 154, 0.12);
+}
+
+.portrait-message-text {
+  font-family: var(--font-serif);
+  font-size: clamp(1.15rem, 3.1vw, 1.35rem);
+  line-height: 1.85;
+  font-style: italic;
+  color: var(--text-primary);
+  margin: 0;
+  text-align: center;
+}
+
+/* ==========================================================================
+   Adaptaciones de Accesibilidad y Responsividad
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .portrait-card,
+  .anim-entry-title,
+  .anim-entry-frame,
+  .anim-entry-dedication,
+  .anim-entry-action,
+  .portrait-frame-outer,
+  .frame-shadow-ambient,
+  .placeholder-heart {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .portrait-inner-window {
+    min-height: clamp(220px, 40vh, 320px);
+  }
+
+  .portrait-photo {
+    max-height: clamp(220px, 44vh, 340px);
+  }
+
+  .portrait-frame-outer {
+    padding: 10px;
+  }
+
+  .frame-passepartout {
+    padding: 12px;
+  }
+
+  .portrait-dedication-box {
+    padding: 1.25rem 1.15rem;
+  }
+}

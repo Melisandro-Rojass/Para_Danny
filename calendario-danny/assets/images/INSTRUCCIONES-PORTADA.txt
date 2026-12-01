@@ -1,0 +1,10 @@
+==========================================================================
+PORTADA PARA EL DÍA 2
+==========================================================================
+
+Coloca aquí la imagen que deseas mostrar antes de reproducir la canción:
+
+portada-dia-02.jpg
+
+(Si aún no tienes la foto, el reproductor mostrará automáticamente
+un delicado disco de vinilo con corazón mientras tanto).

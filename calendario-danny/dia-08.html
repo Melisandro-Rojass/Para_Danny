@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Día 8 — La constelación que lleva tu nombre ♡</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+
+  <!-- Hojas de estilos -->
+  <link rel="stylesheet" href="css/dia-08.css">
+  <script src="js/calendar-config.js" data-protect-day="8"></script>
+</head>
+
+<body>
+
+  <!-- Pantalla inicial de bienvenida a la noche estrellada -->
+  <div class="cosmos-intro-screen" id="cosmos-intro-screen">
+    <div class="intro-glass-card">
+      <span class="intro-badge">Día 8</span>
+      <h1 class="intro-title">La constelación que lleva tu nombre</h1>
+      <div class="intro-separator" aria-hidden="true">
+        <span class="sep-line"></span>
+        <span class="sep-star">✨</span>
+        <span class="sep-line"></span>
+      </div>
+      <p class="intro-text">
+        Dicen que en el cielo existen millones de estrellas, cada una con su propia luz y su propia historia. Pero si
+        pudiera elegir una para reconocerla entre todas, no necesitaría buscar demasiado. Porque hay una luz que tiene
+        nombre propio, y para mí, esa luz eres tú, <span class="highlight-name">Danny</span>♡
+      </p>
+      <button class="btn-discover-constellation" id="btn-discover-constellation">
+        <span class="btn-text">Descubrir mi constelación ✨</span>
+        <span class="btn-reflection" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Canvas principal del cielo nocturno y la constelación -->
+  <canvas id="cosmos-canvas"></canvas>
+
+  <!-- HUD Superior de navegación y título -->
+  <header class="cosmos-hud-top" id="cosmos-hud-top">
+    <a href="calendario.html" class="cosmos-nav-back" id="btn-back-calendar" aria-label="Volver al calendario">
+      <span aria-hidden="true">←</span>
+      <span>Volver al calendario</span>
+    </a>
+    <div class="cosmos-title-badge">
+      <span class="badge-mini">Día 8</span>
+      <h2 class="cosmos-main-title">La constelación que lleva tu nombre ♡</h2>
+    </div>
+  </header>
+
+  <!-- Retrato enmarcado cósmico de Danny -->
+  <div class="cosmos-portrait-container" id="cosmos-portrait-container">
+    <div class="portrait-celestial-glow" aria-hidden="true"></div>
+    <div class="portrait-celestial-ring" aria-hidden="true">
+      <span class="ring-star r-star-1">✦</span>
+      <span class="ring-star r-star-2">★</span>
+      <span class="ring-star r-star-3">✦</span>
+      <span class="ring-star r-star-4">★</span>
+    </div>
+    <div class="portrait-celestial-frame">
+      <img src="assets/images/foto-dia-08.jpg" alt="Danny, la luz más hermosa de mi universo" class="portrait-img"
+        id="portrait-img">
+    </div>
+  </div>
+
+  <!-- Contenedor del letrero de la constelación una vez completada -->
+  <div class="constellation-caption" id="constellation-caption" aria-live="polite">
+    <p class="caption-text">
+      Hay millones de estrellas en el universo, pero ninguna lleva un nombre tan especial para mí como el tuyo♡
+    </p>
+  </div>
+
+  <!-- Tarjeta flotante para el mensaje de las estrellas fugaces -->
+  <div class="shooting-star-card" id="shooting-star-card" role="status" aria-live="polite">
+    <div class="star-card-header">
+      <span class="star-badge-icon">🌠</span>
+      <span class="star-badge-label">Deseo de estrella fugaz</span>
+    </div>
+    <p class="star-message-text" id="star-message-text">
+      Si pudiera pedirle un deseo al universo, sería seguir encontrando motivos para verte sonreír♡
+    </p>
+    <button class="star-card-close" id="star-card-close" aria-label="Cerrar mensaje">✕</button>
+  </div>
+
+  <!-- Barra de acción inferior con botón de dedicatoria final -->
+  <div class="cosmos-bottom-bar" id="cosmos-bottom-bar">
+    <button class="btn-final-message" id="btn-final-message">
+      <span class="btn-star-icon">✦</span>
+      <span>Un último mensaje para ti ♡</span>
+    </button>
+  </div>
+
+  <!-- Tarjeta Modal con la dedicatoria final completa -->
+  <div class="cosmos-modal-backdrop" id="cosmos-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="cosmos-modal-card">
+      <button class="modal-close-btn" id="modal-close-btn" aria-label="Cerrar dedicatoria">✕</button>
+
+      <div class="modal-cosmic-icon" aria-hidden="true">✨</div>
+      <span class="modal-cosmic-tag">Para la estrella de mi vida</span>
+      <h3 class="modal-cosmic-title">Entre todas las luces del universo</h3>
+
+      <div class="modal-separator" aria-hidden="true">
+        <span class="sep-line"></span>
+        <span class="sep-star">♡</span>
+        <span class="sep-line"></span>
+      </div>
+
+      <p class="modal-cosmic-text">
+        <span class="highlight-name">Danny</span>, si alguna vez miras el cielo y te preguntas cuántas estrellas
+        existen, recuerda que ninguna distancia podría hacer que una dejara de brillar de una manera especial para
+        alguien. El universo está lleno de maravillas, de luces que nacen y desaparecen, de historias que jamás
+        conoceremos. Pero entre toda esa inmensidad, yo encontré algo que considero extraordinario: haberte conocido. Si
+        pudiera poner tu nombre entre las estrellas, no sería para que el universo supiera quién eres, sino para que
+        nunca olvides que, para mí, eres alguien verdaderamente especial. Y aunque existieran infinitos cielos, siempre
+        encontraría una forma de reconocer tu luz♡
+      </p>
+
+      <button class="btn-close-modal" id="btn-close-modal">
+        <span>Volver a contemplar el cielo ♡</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Script del Día 8 -->
+  <script src="js/dia-08.js"></script>
+</body>
+
+</html>

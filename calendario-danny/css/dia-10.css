@@ -1,0 +1,858 @@
+/* ==========================================================================
+   PROYECTO: 15 DÍAS PARA DANNY ♡ - ESTILOS DÍA 10
+   Una Canción Para Ti: For You — AZU (Naruto Shippuden)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. RESET Y BASE
+   -------------------------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  color: var(--text-primary);
+  background: radial-gradient(circle at 50% 30%, #362244 0%, #221630 50%, #120b1c 100%);
+  background-attachment: fixed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow-x: hidden;
+  padding: clamp(1rem, 3vw, 2.5rem);
+}
+
+/* --------------------------------------------------------------------------
+   2. PANTALLA INICIAL: DEDICATORIA PREVIA
+   -------------------------------------------------------------------------- */
+.music-intro-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 45%, rgba(55, 30, 60, 0.94) 0%, rgba(25, 15, 35, 0.97) 70%, #0e0716 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  padding: clamp(1rem, 4vw, 2.5rem);
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), visibility 1.2s ease;
+}
+
+.music-intro-screen.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.intro-glass-card {
+  max-width: 580px;
+  width: 100%;
+  background: rgba(36, 24, 48, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1.5px solid rgba(249, 197, 209, 0.4);
+  border-radius: clamp(24px, 4vw, 36px);
+  box-shadow: 0 30px 70px -15px rgba(0, 0, 0, 0.8), 0 0 50px rgba(212, 130, 154, 0.25);
+  padding: clamp(2rem, 5vw, 3.25rem) clamp(1.5rem, 5vw, 2.75rem);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  animation: cardFadeIn 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.intro-badge {
+  display: inline-block;
+  padding: 0.3rem 1.1rem;
+  background: rgba(223, 178, 90, 0.2);
+  border: 1px solid rgba(223, 178, 90, 0.5);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #fcedd0;
+  margin-bottom: 0.75rem;
+}
+
+.intro-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.75rem, 4.5vw, 2.35rem);
+  font-weight: 600;
+  font-style: italic;
+  color: #fffaf5;
+  line-height: 1.25;
+  margin-bottom: 0.35rem;
+  text-shadow: 0 2px 14px rgba(249, 197, 209, 0.35);
+}
+
+.intro-subtitle {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.1rem, 2.8vw, 1.35rem);
+  font-style: italic;
+  color: #fca993;
+  margin-bottom: 0.65rem;
+}
+
+.intro-separator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  margin: 1rem auto 1.35rem;
+  max-width: 260px;
+}
+
+.sep-symbol {
+  font-size: 1.25rem;
+  color: #dfb25a;
+  animation: leafFloat 4s ease-in-out infinite;
+}
+
+@keyframes leafFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-4px) rotate(8deg); }
+}
+
+.intro-text {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.15rem, 3.2vw, 1.35rem);
+  font-style: italic;
+  line-height: 1.85;
+  color: #f4ecf8;
+}
+
+.highlight-name {
+  color: #fcedd0;
+  font-weight: 600;
+  font-style: normal;
+  text-shadow: 0 0 10px rgba(223, 178, 90, 0.5);
+}
+
+.btn-start-music {
+  margin-top: 1.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 0.85rem 2.25rem;
+  background: linear-gradient(135deg, rgba(249, 160, 130, 0.95) 0%, rgba(212, 130, 154, 0.95) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 999px;
+  color: #ffffff;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: clamp(0.9rem, 2.2vw, 1.02rem);
+  font-weight: 500;
+  text-shadow: 0 1px 3px rgba(60, 20, 30, 0.45);
+  box-shadow: 0 10px 28px -4px rgba(230, 120, 110, 0.6);
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+}
+
+.btn-start-music:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 14px 34px -4px rgba(249, 160, 130, 0.75);
+}
+
+/* --------------------------------------------------------------------------
+   3. TARJETA PRINCIPAL DEL REPRODUCTOR
+   -------------------------------------------------------------------------- */
+.music-page-wrapper {
+  max-width: clamp(380px, 94vw, 860px);
+  width: 100%;
+}
+
+.music-card {
+  background: linear-gradient(155deg, rgba(255, 253, 252, 0.96) 0%, rgba(254, 243, 246, 0.95) 50%, rgba(248, 240, 252, 0.95) 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  border-radius: clamp(24px, 4vw, 36px);
+  box-shadow: 0 30px 65px -15px rgba(70, 30, 55, 0.35), 0 0 0 1px rgba(249, 197, 209, 0.35);
+  padding: clamp(1.75rem, 4.5vw, 3rem) clamp(1.25rem, 4.5vw, 2.75rem);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  animation: cardFadeIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.leaf-seal {
+  position: absolute;
+  font-size: 1.15rem;
+  opacity: 0.75;
+  filter: drop-shadow(0 2px 4px rgba(212, 130, 154, 0.3));
+  user-select: none;
+}
+
+.leaf-seal.top-left {
+  top: 1.25rem;
+  left: 1.25rem;
+}
+
+.leaf-seal.top-right {
+  top: 1.25rem;
+  right: 1.25rem;
+}
+
+/* --------------------------------------------------------------------------
+   4. ESCENARIO DE PORTADA Y REPRODUCTOR
+   -------------------------------------------------------------------------- */
+.player-showcase-container {
+  margin: 1.25rem 0 1.5rem;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.album-cover-stage {
+  position: relative;
+  width: 100%;
+  max-width: 780px;
+  aspect-ratio: 16 / 9;
+  min-height: 240px;
+  max-height: 460px;
+  height: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.cover-audio-ring {
+  position: absolute;
+  inset: -14px;
+  border-radius: clamp(24px, 4vw, 32px);
+  background: radial-gradient(circle, rgba(249, 160, 130, 0.35) 0%, rgba(212, 130, 154, 0.25) 50%, transparent 75%);
+  filter: blur(10px);
+  opacity: 0.6;
+  transition: transform 0.5s ease, opacity 0.5s ease;
+}
+
+.cover-audio-ring.is-playing {
+  animation: audioBreath 3.5s ease-in-out infinite alternate;
+  opacity: 0.95;
+}
+
+@keyframes audioBreath {
+  0% { transform: scale(0.98); opacity: 0.6; }
+  100% { transform: scale(1.08); opacity: 0.95; filter: blur(14px); }
+}
+
+.album-cover-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: clamp(20px, 3.5vw, 28px);
+  padding: 6px;
+  background: linear-gradient(135deg, #dfb25a 0%, #f9c5d1 50%, #985b86 100%);
+  box-shadow: 0 18px 40px -10px rgba(110, 50, 75, 0.35);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Ilustración Artística de Portada */
+.album-artwork {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: clamp(16px, 3vw, 22px);
+  background: linear-gradient(160deg, #2a1638 0%, #58244b 45%, #e8867a 85%, #fec99a 100%);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  color: #fffdfc;
+  box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.35);
+}
+
+.konoha-crest {
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 75px;
+  height: 75px;
+  opacity: 0.45;
+  filter: drop-shadow(0 0 10px rgba(223, 178, 90, 0.5));
+  pointer-events: none;
+}
+
+.konoha-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.artwork-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  margin-top: 2rem;
+}
+
+.artwork-ending-tag {
+  display: inline-block;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #fcedd0;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+  margin-bottom: 0.35rem;
+}
+
+.artwork-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(2rem, 5.5vw, 2.6rem);
+  font-weight: 700;
+  font-style: italic;
+  color: #ffffff;
+  line-height: 1;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5), 0 0 20px rgba(249, 160, 130, 0.5);
+  margin-bottom: 0.2rem;
+}
+
+.artwork-artist {
+  display: inline-block;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #fff0d8;
+  letter-spacing: 0.05em;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+.artwork-heart {
+  font-size: 1.1rem;
+  color: #f9c5d1;
+  margin-top: 0.35rem;
+  animation: heartPulse 3s ease-in-out infinite;
+}
+
+.artwork-petals-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.art-petal {
+  position: absolute;
+  font-size: 0.95rem;
+  opacity: 0.7;
+}
+
+.art-petal.p1 { top: 18%; left: 15%; animation: petalSway1 6s infinite ease-in-out; }
+.art-petal.p2 { top: 65%; right: 18%; animation: petalSway2 7s infinite ease-in-out; }
+.art-petal.p3 { bottom: 15%; left: 25%; animation: petalSway1 5s infinite ease-in-out; }
+
+@keyframes petalSway1 {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(15deg); }
+}
+
+@keyframes petalSway2 {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(8px) rotate(-15deg); }
+}
+
+/* Reproductor de Video (si el recurso es MP4) */
+.player-video {
+  width: 100%;
+  height: 100%;
+  border-radius: clamp(14px, 2.5vw, 20px);
+  object-fit: contain;
+  display: none;
+  background: #0d0814;
+  cursor: pointer;
+}
+
+.player-video.is-active {
+  display: block;
+}
+
+/* Botón central de play sobre el video */
+.video-center-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: clamp(56px, 10vw, 76px);
+  height: clamp(56px, 10vw, 76px);
+  border-radius: 50%;
+  background: rgba(22, 12, 32, 0.75);
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 5;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4), 0 0 20px rgba(249, 160, 130, 0.4);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: transform 0.25s ease, opacity 0.3s ease, background-color 0.25s ease;
+  padding-left: 4px;
+}
+
+.video-center-play:hover {
+  transform: translate(-50%, -50%) scale(1.1);
+  background: rgba(212, 130, 154, 0.85);
+}
+
+.video-center-play.is-playing {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.85);
+}
+
+.video-center-icon {
+  font-size: clamp(1.4rem, 2.8vw, 1.9rem);
+  line-height: 1;
+}
+
+/* Cartel provisional si no existe aún el archivo */
+.media-waiting-notice {
+  position: absolute;
+  inset: 10px;
+  background: rgba(30, 20, 42, 0.92);
+  border-radius: clamp(14px, 2.5vw, 20px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  text-align: center;
+  z-index: 10;
+  border: 1px dashed rgba(223, 178, 90, 0.5);
+}
+
+.notice-icon {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.notice-text {
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: #fcedd0;
+}
+
+.notice-text code {
+  background: rgba(249, 160, 130, 0.25);
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  color: #ffcfad;
+  font-size: 0.8rem;
+}
+
+/* --------------------------------------------------------------------------
+   5. DETALLES DE LA PISTA Y BARRA DE PROGRESO
+   -------------------------------------------------------------------------- */
+.track-info-box {
+  margin-bottom: 1.25rem;
+  text-align: center;
+}
+
+.track-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.6rem, 4vw, 2.1rem);
+  font-weight: 600;
+  font-style: italic;
+  color: var(--text-primary);
+  line-height: 1.1;
+  margin-bottom: 0.25rem;
+}
+
+.track-artist {
+  font-size: clamp(0.85rem, 2.2vw, 0.95rem);
+  color: var(--color-pink-deep);
+  font-weight: 500;
+}
+
+.progress-container {
+  width: min(96%, 700px);
+  margin-bottom: 1.25rem;
+}
+
+.progress-bar-wrap {
+  position: relative;
+  width: 100%;
+  height: 8px;
+  background: rgba(220, 190, 205, 0.4);
+  border-radius: 999px;
+  cursor: pointer;
+  padding: 2px 0;
+}
+
+.progress-bar-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #f9a082 0%, #d4829a 100%);
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+.progress-thumb {
+  position: absolute;
+  top: 50%;
+  left: 0%;
+  transform: translate(-50%, -50%);
+  width: 16px;
+  height: 16px;
+  background: #ffffff;
+  border: 2px solid #d4829a;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px rgba(180, 80, 110, 0.4);
+  pointer-events: none;
+  transition: transform 0.15s ease;
+}
+
+.progress-bar-wrap:hover .progress-thumb {
+  transform: translate(-50%, -50%) scale(1.25);
+}
+
+.time-display {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.45rem;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------------------------
+   6. FILA DE CONTROLES
+   -------------------------------------------------------------------------- */
+.player-controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.75rem, 2.5vw, 1.5rem);
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.ctrl-btn {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(249, 197, 209, 0.75);
+  border-radius: 50%;
+  color: var(--color-pink-deep);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 12px rgba(180, 110, 130, 0.15);
+}
+
+.ctrl-btn:hover {
+  background: #ffffff;
+  color: #923853;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(180, 110, 130, 0.25);
+}
+
+.btn-restart {
+  width: 42px;
+  height: 42px;
+  font-size: 1rem;
+}
+
+.btn-play-pause {
+  width: 58px;
+  height: 58px;
+  background: linear-gradient(135deg, #f9a082 0%, #d4829a 100%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  color: #ffffff;
+  font-size: 1.35rem;
+  box-shadow: 0 8px 22px rgba(212, 130, 154, 0.5);
+}
+
+.btn-play-pause:hover {
+  background: linear-gradient(135deg, #fca993 0%, #dd8da3 100%);
+  color: #ffffff;
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 12px 28px rgba(212, 130, 154, 0.65);
+}
+
+.volume-control-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(249, 197, 209, 0.6);
+  border-radius: 999px;
+  padding: 0.25rem 0.65rem;
+}
+
+.btn-mute {
+  width: 32px;
+  height: 32px;
+  background: none;
+  border: none;
+  box-shadow: none;
+  font-size: 0.9rem;
+}
+
+.volume-slider {
+  width: 75px;
+  height: 4px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(212, 130, 154, 0.35);
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+}
+
+.volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-pink-deep);
+  cursor: pointer;
+}
+
+.btn-fullscreen {
+  width: 42px;
+  height: 42px;
+  font-size: 1rem;
+}
+
+/* Disparador manual para leer la dedicatoria */
+.manual-words-trigger {
+  margin-top: 0.5rem;
+}
+
+.btn-open-words {
+  background: none;
+  border: 1px solid rgba(223, 178, 90, 0.55);
+  background: rgba(255, 255, 255, 0.75);
+  border-radius: 999px;
+  padding: 0.45rem 1.25rem;
+  font-size: 0.85rem;
+  color: #a86278;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.btn-open-words:hover {
+  background: #ffffff;
+  color: #7d2642;
+  border-color: rgba(223, 178, 90, 0.85);
+  transform: translateY(-1px);
+}
+
+/* --------------------------------------------------------------------------
+   7. MODAL CON LA DEDICATORIA FINAL
+   -------------------------------------------------------------------------- */
+.music-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(30, 18, 38, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  padding: clamp(1rem, 4vw, 2rem);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.5s ease;
+}
+
+.music-modal-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.music-modal-card {
+  max-width: 580px;
+  width: 100%;
+  background: linear-gradient(155deg, rgba(255, 253, 252, 0.97) 0%, rgba(254, 244, 247, 0.96) 55%, rgba(248, 238, 252, 0.96) 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  border-radius: clamp(24px, 4vw, 36px);
+  box-shadow: 0 35px 80px -15px rgba(60, 20, 45, 0.4), 0 0 50px rgba(249, 160, 130, 0.2);
+  padding: clamp(1.85rem, 5vw, 2.85rem) clamp(1.4rem, 4.5vw, 2.45rem);
+  text-align: center;
+  position: relative;
+  transform: scale(0.92) translateY(20px);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.music-modal-backdrop.is-open .music-modal-card {
+  transform: scale(1) translateY(0);
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 1.15rem;
+  right: 1.15rem;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(249, 197, 209, 0.6);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--color-pink-deep);
+  font-size: 0.85rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s ease;
+}
+
+.modal-close-btn:hover {
+  background: #f9c5d1;
+  color: #ffffff;
+  transform: rotate(90deg);
+}
+
+.modal-music-icon {
+  font-size: clamp(2.2rem, 5vw, 2.75rem);
+  margin-bottom: 0.45rem;
+  filter: drop-shadow(0 0 14px rgba(249, 160, 130, 0.5));
+}
+
+.modal-music-tag {
+  display: inline-block;
+  padding: 0.25rem 0.95rem;
+  background: rgba(249, 160, 130, 0.2);
+  border: 1px solid rgba(249, 160, 130, 0.45);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #b35b75;
+  margin-bottom: 0.35rem;
+}
+
+.modal-music-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.45rem, 3.8vw, 1.95rem);
+  font-weight: 600;
+  font-style: italic;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.modal-separator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 0.85rem auto 1.15rem;
+  max-width: 220px;
+}
+
+.sep-heart {
+  font-size: 1.15rem;
+  color: var(--color-pink-dusty);
+}
+
+.modal-music-body {
+  margin-bottom: 1.35rem;
+}
+
+.modal-paragraph {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.15rem, 3.1vw, 1.35rem);
+  font-style: italic;
+  line-height: 1.85;
+  color: var(--text-primary);
+  margin-bottom: 0.95rem;
+}
+
+.modal-paragraph:last-child {
+  margin-bottom: 0;
+}
+
+.modal-heart-sign {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  font-size: 1.25rem;
+  margin-bottom: 1.45rem;
+}
+
+.heart-symbol {
+  color: var(--color-pink-deep);
+}
+
+.modal-action-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+/* --------------------------------------------------------------------------
+   8. RESPONSIVIDAD Y ACCESIBILIDAD
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .music-intro-screen,
+  .intro-glass-card,
+  .music-card,
+  .music-modal-backdrop,
+  .music-modal-card,
+  .cover-audio-ring,
+  .art-petal,
+  .btn-reflection,
+  .sep-symbol {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .music-card {
+    padding: 1.75rem 1.15rem;
+  }
+
+  .intro-card {
+    padding: 1.75rem 1.15rem;
+  }
+
+  .intro-title {
+    font-size: 1.6rem;
+  }
+
+  .intro-text {
+    font-size: 1.05rem;
+    line-height: 1.75;
+  }
+
+  .album-cover-stage {
+    width: 210px;
+    height: 210px;
+  }
+
+  .player-controls-row {
+    gap: 0.75rem;
+  }
+
+  .volume-slider {
+    width: 60px;
+  }
+
+  .modal-paragraph {
+    font-size: 1.05rem;
+    line-height: 1.7;
+  }
+}

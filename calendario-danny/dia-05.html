@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Día 5 — Un universo entero para ti ♡</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+
+  <!-- Hojas de estilos -->
+  <link rel="stylesheet" href="css/dia-05.css">
+  <script src="js/calendar-config.js" data-protect-day="5"></script>
+</head>
+
+<body>
+
+  <!-- Cortina de entrada cinematográfica -->
+  <div class="universe-curtain" id="universe-curtain" aria-hidden="true"></div>
+
+  <!-- Canvas principal del universo -->
+  <canvas id="universe-canvas"></canvas>
+
+  <!-- Capa de etiquetas HTML para las frases de los planetas -->
+  <div class="planet-labels-layer" id="planet-labels-layer">
+
+    <div class="planet-label" id="label-planet-0" data-planet="0">
+      <span class="label-text">Eres la estrella que ilumina mis días más bonitos. ♡</span>
+    </div>
+
+    <div class="planet-label" id="label-planet-1" data-planet="1">
+      <span class="label-text">Si pudiera elegir un lugar en el universo, elegiría estar cerca de ti. ♡</span>
+    </div>
+
+    <div class="planet-label" id="label-planet-2" data-planet="2">
+      <span class="label-text">Ni todos los tesoros del universo se comparan con tu sonrisa. ♡</span>
+    </div>
+
+    <div class="planet-label" id="label-planet-3" data-planet="3">
+      <span class="label-text">Entre millones de estrellas, mis ojos siempre encontrarían la forma de buscarte. ♡</span>
+    </div>
+
+    <div class="planet-label" id="label-planet-4" data-planet="4">
+      <span class="label-text">Eres mi lugar favorito en este universo tan inmenso. ♡</span>
+    </div>
+
+  </div>
+
+  <!-- Dedicatoria central (vinculada a la estrella) -->
+  <div class="central-dedication" id="central-dedication">
+    <div class="dedication-inner">
+      <p class="dedication-central-text">
+        <span class="highlight-name-universe">Danny</span>, el universo es inmenso, está lleno de estrellas, mundos y
+        misterios que todavía no conocemos. Pero si tuviera que elegir una sola maravilla entre todas ellas, te elegiría
+        a ti♡
+      </p>
+      <button class="dedication-close-btn" id="dedication-close-btn" aria-label="Cerrar dedicatoria">✦</button>
+    </div>
+  </div>
+
+  <!-- Indicador de toque en la estrella central -->
+  <div class="star-hint" id="star-hint" aria-hidden="true">
+    <span class="star-hint-text">Toca la estrella central ♡</span>
+  </div>
+
+  <!-- HUD: Título y navegación -->
+  <header class="universe-hud-top" id="universe-hud-top">
+    <a href="calendario.html" class="universe-nav-back" id="btn-back-calendar" aria-label="Volver al calendario">
+      <span aria-hidden="true">←</span>
+      <span>Volver</span>
+    </a>
+    <div class="universe-title-badge">
+      <span class="universe-day-badge">Día 5</span>
+      <h1 class="universe-main-title">Un universo entero para ti ♡</h1>
+    </div>
+  </header>
+
+  <!-- Scripts -->
+  <script src="js/dia-05.js"></script>
+</body>
+
+</html>

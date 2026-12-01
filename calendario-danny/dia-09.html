@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Día 9 — Un amanecer contigo ♡</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+
+  <!-- Hojas de estilos -->
+  <link rel="stylesheet" href="css/dia-09.css">
+  <script src="js/calendar-config.js" data-protect-day="9"></script>
+</head>
+
+<body>
+
+  <!-- Pantalla inicial: Antes del amanecer en la madrugada -->
+  <div class="sunrise-intro-screen" id="sunrise-intro-screen">
+    <div class="intro-glass-card">
+      <span class="intro-badge">Día 9</span>
+      <h1 class="intro-title">Un amanecer contigo ♡</h1>
+      <div class="intro-separator" aria-hidden="true">
+        <span class="sep-line"></span>
+        <span class="sep-icon">🌅</span>
+        <span class="sep-line"></span>
+      </div>
+      <p class="intro-text">
+        Hay momentos que parecen detener el tiempo. Este es uno de ellos, <span class="highlight-name">Danny</span>.
+        Quiero que disfrutes de este pequeño amanecer♡
+      </p>
+      <button class="btn-start-sunrise" id="btn-start-sunrise">
+        <span class="btn-text">Contemplar el amanecer ♡</span>
+        <span class="btn-reflection" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Canvas principal del paisaje marítimo y amanecer estilo anime -->
+  <canvas id="sunrise-canvas"></canvas>
+
+  <!-- HUD Superior: Navegación, controles y título -->
+  <header class="sunrise-hud-top" id="sunrise-hud-top">
+    <div class="hud-left">
+      <a href="calendario.html" class="sunrise-nav-back" id="btn-back-calendar" aria-label="Volver al calendario">
+        <span aria-hidden="true">←</span>
+        <span>Volver al calendario</span>
+      </a>
+      <!-- Botón de sonido ambiental opcional (Web Audio API) -->
+      <button class="btn-sound-toggle" id="btn-sound-toggle" aria-label="Activar sonido del mar">
+        <span class="sound-icon" id="sound-icon">🔈</span>
+        <span class="sound-label" id="sound-label">Sonido del mar</span>
+      </button>
+    </div>
+
+    <div class="sunrise-title-badge">
+      <span class="badge-mini">Día 9</span>
+      <h2 class="sunrise-main-title">Un amanecer contigo ♡</h2>
+    </div>
+  </header>
+
+  <!-- Indicador sutil de fase / botón para adelantar amanecer -->
+  <div class="sunrise-controls-floating" id="sunrise-controls-floating">
+    <span class="sunrise-phase-label" id="sunrise-phase-label">La madrugada...</span>
+    <button class="btn-skip-sunrise" id="btn-skip-sunrise" aria-label="Adelantar amanecer">
+      <span>Adelantar amanecer ⏩</span>
+    </button>
+  </div>
+
+  <!-- Tarjeta flotante interactiva para los mensajes de las olas -->
+  <div class="wave-message-card" id="wave-message-card" role="status" aria-live="polite">
+    <div class="wave-card-header">
+      <span class="wave-badge-icon">🌊</span>
+      <span class="wave-badge-label">Mensaje traído por la marea</span>
+    </div>
+    <p class="wave-message-text" id="wave-message-text">
+      Si pudiera elegir dónde comenzar cada mañana, elegiría un lugar donde pudiera contemplar el amanecer contigo♡
+    </p>
+    <button class="wave-card-close" id="wave-card-close" aria-label="Cerrar mensaje">✕</button>
+  </div>
+
+  <!-- Pista interactiva de la orilla -->
+  <div class="shore-interaction-hint" id="shore-interaction-hint" aria-hidden="true">
+    <span class="hint-icon">✦</span>
+    <span class="hint-text">Toca la orilla o las olas para recibir sus palabras ♡</span>
+  </div>
+
+  <!-- Botón de mensaje final disponible al completar el amanecer -->
+  <div class="sunrise-bottom-bar" id="sunrise-bottom-bar">
+    <button class="btn-final-wish" id="btn-final-wish">
+      <span class="btn-icon">🌅</span>
+      <span>Un pequeño deseo para ti ♡</span>
+    </button>
+  </div>
+
+  <!-- Tarjeta Modal con el Mensaje Final -->
+  <div class="sunrise-modal-backdrop" id="sunrise-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="sunrise-modal-card">
+      <button class="modal-close-btn" id="modal-close-btn" aria-label="Cerrar dedicatoria">✕</button>
+
+      <div class="modal-sunrise-icon" aria-hidden="true">🌅</div>
+      <span class="modal-sunrise-tag">Frente al océano</span>
+      <h3 class="modal-sunrise-title">Un pequeño deseo para ti ♡</h3>
+
+      <div class="modal-separator" aria-hidden="true">
+        <span class="sep-line"></span>
+        <span class="sep-heart">♡</span>
+        <span class="sep-line"></span>
+      </div>
+
+      <div class="modal-sunrise-body">
+        <p class="modal-paragraph">
+          <span class="highlight-name">Danny</span>, dicen que cada amanecer representa una nueva oportunidad, un nuevo
+          comienzo y una nueva historia. Si algún día tengo la oportunidad de contemplar uno a tu lado, no necesitaría
+          pedirle nada más al mundo. Me bastaría con escuchar las olas, sentir la brisa y saber que estás ahí,
+          compartiendo conmigo ese pequeño instante.
+        </p>
+        <p class="modal-paragraph">
+          Porque hay paisajes que son hermosos por lo que muestran, pero se vuelven inolvidables por la persona con
+          quien los compartimos. Y yo quisiera que algún día este amanecer dejara de ser solamente un sueño para
+          convertirse en un recuerdo nuestro♡
+        </p>
+      </div>
+
+      <!-- Ilustración simbólica de dos huellas juntas en la orilla -->
+      <div class="modal-footprints-decor" aria-hidden="true">
+        <svg viewBox="0 0 100 45" class="footprints-svg" fill="currentColor">
+          <!-- Huella izquierda 1 -->
+          <ellipse cx="28" cy="24" rx="6" ry="12" transform="rotate(-10 28 24)" opacity="0.85" />
+          <circle cx="21" cy="9" r="2.2" opacity="0.8" />
+          <circle cx="26" cy="7.5" r="2.4" opacity="0.8" />
+          <circle cx="31" cy="8" r="2.3" opacity="0.8" />
+          <circle cx="35.5" cy="10" r="2.0" opacity="0.8" />
+          <circle cx="39" cy="13" r="1.7" opacity="0.8" />
+          <!-- Huella derecha 2 (compañera) -->
+          <ellipse cx="68" cy="20" rx="6" ry="12" transform="rotate(8 68 20)" opacity="0.85" />
+          <circle cx="61" cy="5" r="2.2" opacity="0.8" />
+          <circle cx="66" cy="3.5" r="2.4" opacity="0.8" />
+          <circle cx="71" cy="4" r="2.3" opacity="0.8" />
+          <circle cx="76" cy="6" r="2.0" opacity="0.8" />
+          <circle cx="80" cy="9" r="1.7" opacity="0.8" />
+        </svg>
+        <span class="footprints-label">Juntos frente al mar ♡</span>
+      </div>
+
+      <button class="btn-close-modal" id="btn-close-modal">
+        <span>Seguir contemplando el mar ♡</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Script del Día 9 -->
+  <script src="js/dia-09.js"></script>
+</body>
+
+</html>

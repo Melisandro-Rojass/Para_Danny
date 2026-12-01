@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Día 2 — Una melodía para ti ♡</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+
+  <!-- Hoja de estilos centralizada -->
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/calendar-config.js" data-protect-day="2"></script>
+</head>
+
+<body>
+  <!-- Canvas de partículas ambientales -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- Halos decorativos de fondo -->
+  <div class="ambient-glow glow-1" aria-hidden="true"></div>
+  <div class="ambient-glow glow-2" aria-hidden="true"></div>
+  <div class="ambient-glow glow-3" aria-hidden="true"></div>
+
+  <!-- Contenedor Principal del Día 2 -->
+  <main class="page-wrapper player-page-wrapper">
+    <article class="poem-card dedicated-player-card" aria-label="Canción del Día 2 para Danny">
+
+      <!-- Navegación de retorno al calendario -->
+      <div class="nav-back-wrapper" style="margin-bottom: 1rem;">
+        <a href="calendario.html" class="btn-secondary" id="btn-back-calendar">
+          <span aria-hidden="true">←</span>
+          <span>Volver al calendario</span>
+        </a>
+      </div>
+
+      <!-- Adornos de esquina discretos -->
+      <div class="corner-ornament top-left" aria-hidden="true">✦</div>
+      <div class="corner-ornament top-right" aria-hidden="true">✦</div>
+      <div class="corner-ornament bottom-left" aria-hidden="true">✦</div>
+      <div class="corner-ornament bottom-right" aria-hidden="true">✦</div>
+
+      <!-- Cabecera del Día 2 -->
+      <header class="poem-header">
+        <span class="badge-day-number">Día 2</span>
+        <h1 class="poem-day-title">Día 2 — Una melodía para ti ♡</h1>
+        <h2 class="poem-subtitle">Para la mejor chica del mundo </h2>
+      </header>
+
+      <!-- Frase de Introducción en tarjeta elegante -->
+      <section class="dedication-box" aria-label="Dedicatoria especial">
+        <p class="dedication-text">
+          Hay canciones que tienen una forma especial de expresar lo que a veces las palabras no consiguen. Hoy quiero
+          compartir una contigo, <span class="highlight-name">Danny</span>, porque mientras la escuches, quiero que
+          recuerdes que fue elegida pensando en ti♡
+        </p>
+      </section>
+
+      <!-- Reproductor Multimedia Romántico -->
+      <section class="romantic-player-container" id="romantic-player" aria-label="Reproductor de video para Danny">
+
+        <!-- Pantalla Multimedia -->
+        <div class="player-screen" id="player-screen">
+
+          <!-- Elemento de Video Real (cancion-dia-02.mp4) -->
+          <video id="player-video" class="player-video" playsinline preload="metadata"
+            aria-label="Video de Sparkle — RADWIMPS">
+            <source src="assets/music/cancion-dia-02.mp4" type="video/mp4">
+          </video>
+
+          <!-- Portada con el Hilo Rojo del Destino formando un Corazón -->
+          <div class="poster-overlay" id="poster-overlay" role="region" aria-label="Portada de la canción">
+
+            <!-- Imagen externa de portada si existe -->
+            <img id="player-poster-img" class="player-poster-img" src="assets/images/portada-dia-02.jpg"
+              alt="Portada de la canción para Danny" style="display: none;">
+
+            <!-- Ilustración Artística: Hilo Rojo del Destino formando un Corazón -->
+            <div class="red-thread-container" id="red-thread-container">
+              <svg class="red-thread-svg" viewBox="0 0 500 320" fill="none" xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true">
+                <defs>
+                  <!-- Brillo suave para el hilo rojo -->
+                  <filter id="threadGlow" x="-30%" y="-30%" width="160%" height="160%">
+                    <feGaussianBlur in="SourceGraphic" stdDeviation="3.5" result="blur1" />
+                    <feGaussianBlur in="SourceGraphic" stdDeviation="1.5" result="blur2" />
+                    <feMerge>
+                      <feMergeNode in="blur1" />
+                      <feMergeNode in="blur2" />
+                      <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                  </filter>
+
+                  <!-- Degradado para el hilo del destino -->
+                  <linearGradient id="redThreadGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#ff758f" />
+                    <stop offset="30%" stop-color="#e63946" />
+                    <stop offset="70%" stop-color="#d90429" />
+                    <stop offset="100%" stop-color="#ef233c" />
+                  </linearGradient>
+
+                  <!-- Degradado dorado sutil -->
+                  <linearGradient id="goldParticle" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#fde047" />
+                    <stop offset="100%" stop-color="#ca8a04" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Partículas luminosas de fondo -->
+                <circle cx="160" cy="80" r="1.5" fill="#fde047" opacity="0.8" />
+                <circle cx="340" cy="70" r="2" fill="#fde047" opacity="0.7" />
+                <circle cx="210" cy="230" r="1.5" fill="#fff" opacity="0.9" />
+                <circle cx="300" cy="220" r="2" fill="#fff" opacity="0.8" />
+                <circle cx="120" cy="190" r="1.8" fill="#fbcfe8" opacity="0.9" />
+                <circle cx="380" cy="180" r="1.6" fill="#fbcfe8" opacity="0.9" />
+
+                <!-- Destellos en cruz -->
+                <path d="M140 100 Q140 106 146 106 Q140 106 140 112 Q140 106 134 106 Q140 106 140 100 Z" fill="#fde047"
+                  opacity="0.85" />
+                <path d="M360 110 Q360 116 366 116 Q360 116 360 122 Q360 116 354 116 Q360 116 360 110 Z" fill="#fde047"
+                  opacity="0.85" />
+
+                <!-- Trazo del Hilo Rojo de la izquierda -->
+                <path class="thread-strand" d="M10 240 C90 270 140 210 180 180 C200 165 215 155 225 150"
+                  stroke="url(#redThreadGrad)" stroke-width="2.2" stroke-linecap="round" filter="url(#threadGlow)" />
+
+                <!-- Trazo del Hilo Rojo de la derecha -->
+                <path class="thread-strand" d="M490 240 C410 270 360 210 320 180 C300 165 285 155 275 150"
+                  stroke="url(#redThreadGrad)" stroke-width="2.2" stroke-linecap="round" filter="url(#threadGlow)" />
+
+                <!-- Silueta central del Corazón formada por el Hilo Rojo -->
+                <!-- Parte izquierda del corazón -->
+                <path class="heart-thread" d="M250 220 
+                         C230 190 170 145 170 105 
+                         C170 70 205 60 235 80 
+                         C245 87 250 96 250 96" stroke="url(#redThreadGrad)" stroke-width="2.8" stroke-linecap="round"
+                  filter="url(#threadGlow)" />
+
+                <!-- Parte derecha del corazón -->
+                <path class="heart-thread" d="M250 96 
+                         C250 96 255 87 265 80 
+                         C295 60 330 70 330 105 
+                         C330 145 270 190 250 220" stroke="url(#redThreadGrad)" stroke-width="2.8"
+                  stroke-linecap="round" filter="url(#threadGlow)" />
+
+                <!-- Pequeño lazo / nudo del destino en la punta inferior -->
+                <path d="M250 220 C242 228 238 238 248 244 C255 240 254 228 250 220 Z" fill="none"
+                  stroke="url(#redThreadGrad)" stroke-width="1.8" filter="url(#threadGlow)" />
+                <path d="M250 220 C258 228 262 238 252 244 C245 240 246 228 250 220 Z" fill="none"
+                  stroke="url(#redThreadGrad)" stroke-width="1.8" filter="url(#threadGlow)" />
+              </svg>
+
+              <!-- Botón Circular de Reproducción en el Centro del Corazón -->
+              <button type="button" class="btn-central-play" id="btn-central-play"
+                aria-label="Reproducir Sparkle de RADWIMPS para Danny">
+                <span class="play-icon" aria-hidden="true">▶</span>
+                <span class="pulse-ring" aria-hidden="true"></span>
+              </button>
+
+              <!-- Texto discreto de la portada -->
+              <div class="poster-text-wrapper">
+                <p class="poster-song-title">♡ Una melodía para ti, Danny ♡</p>
+                <p class="poster-song-meta"></p>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Barra de Controles del Video -->
+        <div class="player-controls" id="player-controls">
+
+          <!-- Barra de Progreso scrubbable -->
+          <div class="progress-bar-wrapper" id="progress-container" role="slider" aria-label="Progreso del video"
+            aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+            <div class="progress-track">
+              <div class="progress-fill" id="progress-fill"></div>
+              <div class="progress-handle" id="progress-handle"></div>
+            </div>
+          </div>
+
+          <!-- Fila de Controles Inferiores -->
+          <div class="controls-row">
+
+            <!-- Grupo Izquierdo: Play/Pause, Replay y Tiempo -->
+            <div class="controls-left">
+              <button type="button" class="ctrl-btn" id="btn-play-pause" aria-label="Reproducir o pausar video">
+                <span id="play-pause-icon" aria-hidden="true">▶</span>
+              </button>
+
+              <button type="button" class="ctrl-btn" id="btn-replay" aria-label="Volver a reproducir desde el inicio">
+                <span aria-hidden="true">↺</span>
+              </button>
+
+              <div class="time-display" id="time-display">
+                <span id="current-time">0:00</span>
+                <span class="time-divider">/</span>
+                <span id="total-duration">0:00</span>
+              </div>
+            </div>
+
+            <!-- Grupo Derecho: Control de Volumen y Pantalla Completa -->
+            <div class="controls-right">
+              <button type="button" class="ctrl-btn" id="btn-mute" aria-label="Silenciar o activar sonido">
+                <span id="mute-icon" aria-hidden="true">🔊</span>
+              </button>
+              <input type="range" class="volume-slider" id="volume-slider" min="0" max="1" step="0.05" value="0.85"
+                aria-label="Volumen">
+
+              <button type="button" class="ctrl-btn" id="btn-fullscreen" aria-label="Pantalla completa">
+                <span id="fullscreen-icon" aria-hidden="true">⛶</span>
+              </button>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Mensaje discreto si el archivo de video aún no ha sido colocado -->
+        <div class="media-hint-box" id="media-pending-msg" style="display: none;">
+          <p class="pending-text">
+            <span class="sparkle-icon" aria-hidden="true">✦</span>
+            La canción estará disponible muy pronto ♡
+            <span class="sparkle-icon" aria-hidden="true">✦</span>
+          </p>
+        </div>
+
+      </section>
+
+      <!-- Mensaje suave al finalizar la canción -->
+      <section class="completion-section" id="completion-section" style="display: none;" aria-live="polite">
+
+        <div class="stanza-separator" aria-hidden="true">
+          <span class="separator-line"></span>
+          <span class="separator-heart">♡</span>
+          <span class="separator-line"></span>
+        </div>
+
+        <p class="completion-message">
+          Espero que esta melodía te haya regalado un momento bonito, <span class="highlight-name">Danny</span>. ♡
+        </p>
+
+        <div class="action-wrapper" style="margin-top: 1.5rem; margin-bottom: 0.5rem;">
+          <a href="calendario.html" class="btn-primary" id="btn-return-calendar-end">
+            <span class="btn-text">Volver al calendario ♡</span>
+            <span class="btn-reflection" aria-hidden="true"></span>
+          </a>
+        </div>
+
+      </section>
+
+      <!-- Pie de página -->
+      <footer class="poem-footer" style="margin-top: 2rem;">
+        <p class="poem-closing-note">
+          Hecho especialmente para ti con mucho cariño. ♡
+        </p>
+      </footer>
+
+    </article>
+  </main>
+
+  <!-- Scripts -->
+  <script src="js/script.js"></script>
+  <script src="js/dia-02.js"></script>
+</body>
+
+</html>

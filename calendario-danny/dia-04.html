@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Día 4 — La belleza de mi universo ♡</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+
+  <!-- Hojas de estilos -->
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/dia-04.css">
+  <script src="js/calendar-config.js" data-protect-day="4"></script>
+</head>
+
+<body>
+  <!-- Canvas de partículas ambientales de fondo -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- Halos decorativos de fondo -->
+  <div class="ambient-glow glow-1" aria-hidden="true"></div>
+  <div class="ambient-glow glow-2" aria-hidden="true"></div>
+  <div class="ambient-glow glow-3" aria-hidden="true"></div>
+
+  <!-- Contenedor Principal del Día 4 -->
+  <main class="page-wrapper portrait-page-wrapper">
+    <article class="poem-card portrait-card" aria-label="Retrato de Danny: La belleza de mi universo">
+
+      <!-- Navegación de retorno al calendario -->
+      <div class="nav-back-wrapper" style="margin-bottom: 0.75rem;">
+        <a href="calendario.html" class="btn-secondary" id="btn-back-calendar">
+          <span aria-hidden="true">←</span>
+          <span>Volver al calendario</span>
+        </a>
+      </div>
+
+      <!-- Adornos de esquina discretos de la tarjeta -->
+      <div class="corner-ornament top-left" aria-hidden="true">✦</div>
+      <div class="corner-ornament top-right" aria-hidden="true">✦</div>
+      <div class="corner-ornament bottom-left" aria-hidden="true">✦</div>
+      <div class="corner-ornament bottom-right" aria-hidden="true">✦</div>
+
+      <!-- Cabecera del Día 4 -->
+      <header class="poem-header anim-entry-title">
+        <span class="badge-day-number">Día 4</span>
+        <h1 class="poem-day-title">Día 4 — La belleza de mi universo ♡</h1>
+        <h2 class="poem-subtitle">Un retrato dedicado especialmente para ti</h2>
+      </header>
+
+      <!-- Escenario del Retrato Enmarcado -->
+      <section class="portrait-showcase anim-entry-frame" id="portrait-showcase"
+        aria-label="Fotografía enmarcada de Danny">
+
+        <div class="portrait-stage" id="portrait-stage">
+
+          <!-- Marco Romántico de Lujo con Paspartú -->
+          <div class="portrait-frame-outer" id="portrait-frame">
+
+            <!-- Adornos en las 4 esquinas del marco dorado/rosado -->
+            <div class="frame-corner corner-tl" aria-hidden="true">
+              <span class="corner-gem">✦</span>
+            </div>
+            <div class="frame-corner corner-tr" aria-hidden="true">
+              <span class="corner-gem">✦</span>
+            </div>
+            <div class="frame-corner corner-bl" aria-hidden="true">
+              <span class="corner-gem">✦</span>
+            </div>
+            <div class="frame-corner corner-br" aria-hidden="true">
+              <span class="corner-gem">✦</span>
+            </div>
+
+            <!-- Moldura intermedia decorativa -->
+            <div class="frame-fillet">
+
+              <!-- Paspartú interior (matting en blanco cálido y crema) -->
+              <div class="frame-passepartout">
+
+                <div class="portrait-inner-window">
+
+                  <!-- Imagen del retrato -->
+                  <img src="assets/images/foto-dia-04.png" alt="Retrato de Danny — La belleza de mi universo"
+                    class="portrait-photo" id="portrait-photo" loading="eager">
+
+                  <!-- Espacio provisional elegante si la fotografía aún no ha sido colocada -->
+                  <div class="portrait-placeholder is-hidden" id="portrait-placeholder">
+                    <div class="placeholder-icon-wrap" aria-hidden="true">
+                      <span class="placeholder-sparkle">✦</span>
+                      <span class="placeholder-heart">♡</span>
+                      <span class="placeholder-sparkle">✦</span>
+                    </div>
+                    <h3 class="placeholder-heading">El retrato más hermoso de mi universo</h3>
+                    <p class="placeholder-subtext">
+                      Este marco está reservado para ti, Danny.<br>
+                      Guarda tu fotografía en:<br>
+                      <code class="placeholder-code">assets/images/foto-dia-04.png</code>
+                    </p>
+                    <span class="placeholder-tag">Listo para iluminar este día ♡</span>
+                  </div>
+
+                  <!-- Brillo sutil de cristal sobre el retrato -->
+                  <div class="frame-glass-sheen" aria-hidden="true"></div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- Sombra ambiental difusa proyectada por el marco -->
+          <div class="frame-shadow-ambient" aria-hidden="true"></div>
+
+        </div>
+
+      </section>
+
+      <!-- Dedicatoria Romántica -->
+      <section class="portrait-dedication-section anim-entry-dedication" id="portrait-dedication">
+
+        <!-- Separador de corazón -->
+        <div class="stanza-separator" aria-hidden="true">
+          <span class="separator-line"></span>
+          <span class="separator-heart">♡</span>
+          <span class="separator-line"></span>
+        </div>
+
+        <!-- Texto poético exacto -->
+        <div class="dedication-box portrait-dedication-box">
+          <p class="emotional-message portrait-message-text">
+            <span class="highlight-name">Danny</span>, ¿cómo podría describir tanta belleza en una sola fotografía? Tu
+            carita tiene una dulzura que me encanta, tus ojos parecen guardar la luz de todas las estrellas y tu cabello
+            tiene ese encanto que te hace todavía más hermosa. A veces pienso que el universo pasó demasiado tiempo
+            creando sus maravillas y aun así ninguna logró superar la belleza que hay en ti. Si existen millones de
+            estrellas en el cielo, para mí ninguna brilla tanto como tú. Eres la más hermosa de todo mi universo, <span
+              class="highlight-name">Danny</span>, y no hay fotografía capaz de capturar por completo lo maravillosa que
+            eres♡
+          </p>
+        </div>
+
+        <!-- Botón para regresar al calendario -->
+        <div class="action-wrapper anim-entry-action" style="margin-top: 1.5rem; margin-bottom: 0.5rem;">
+          <a href="calendario.html" class="btn-primary" id="btn-return-calendar-portrait">
+            <span class="btn-text">Volver al calendario ♡</span>
+            <span class="btn-reflection" aria-hidden="true"></span>
+          </a>
+        </div>
+
+      </section>
+
+      <!-- Pie de página -->
+      <footer class="card-footer" style="margin-top: 1.5rem;">
+        <p class="dedication-note">Hecho especialmente para ti con todo mi cariño.</p>
+      </footer>
+
+    </article>
+  </main>
+
+  <!-- Scripts del proyecto -->
+  <script src="js/script.js"></script>
+  <script src="js/dia-04.js"></script>
+</body>
+
+</html>

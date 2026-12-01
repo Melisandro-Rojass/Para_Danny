@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para Danny ♡ - 15 días para ti</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+
+  <!-- Hoja de estilos centralizada -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+  <!-- Canvas de partículas ambientales -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- Halos decorativos de fondo -->
+  <div class="ambient-glow glow-1" aria-hidden="true"></div>
+  <div class="ambient-glow glow-2" aria-hidden="true"></div>
+  <div class="ambient-glow glow-3" aria-hidden="true"></div>
+
+  <!-- Contenedor Principal -->
+  <main class="page-wrapper">
+    <section class="card-container" aria-label="Tarjeta de bienvenida para Danny">
+
+      <!-- Encabezado -->
+      <header class="card-header">
+        <span class="badge-recipient" role="doc-subtitle">
+          <span class="sparkle-icon" aria-hidden="true">✦</span>
+          ♡ Para ti Danny ♡
+          <span class="sparkle-icon" aria-hidden="true">✦</span>
+        </span>
+        <h1 class="main-title">15 días para ti</h1>
+        <p class="date-range">Del 1 al 15 de diciembre</p>
+      </header>
+
+      <!-- Ilustración central delicada -->
+      <div class="illustration-wrapper" aria-hidden="true">
+        <div class="illustration-halo"></div>
+        <svg class="romantic-illustration" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="roseGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FCE4EC" />
+              <stop offset="50%" stop-color="#F8BBD0" />
+              <stop offset="100%" stop-color="#E57373" />
+            </linearGradient>
+            <linearGradient id="envelopeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFFFFF" />
+              <stop offset="100%" stop-color="#FFF0F5" />
+            </linearGradient>
+            <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FAD961" />
+              <stop offset="100%" stop-color="#F76B1C" />
+            </linearGradient>
+            <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="4" result="blur" />
+              <feComposite in="SourceGraphic" in2="blur" operator="over" />
+            </filter>
+          </defs>
+
+          <!-- Círculos luminosos -->
+          <circle cx="120" cy="120" r="95" stroke="rgba(244, 187, 203, 0.35)" stroke-width="1.5"
+            stroke-dasharray="4 6" />
+          <circle cx="120" cy="120" r="85" fill="rgba(255, 245, 248, 0.6)" />
+
+          <!-- Hojas decorativas -->
+          <path d="M75 145 C65 130 70 110 88 115 C92 128 85 142 75 145 Z" fill="#D8E2DC" opacity="0.8" />
+          <path d="M165 145 C175 130 170 110 152 115 C148 128 155 142 165 145 Z" fill="#D8E2DC" opacity="0.8" />
+          <path d="M80 120 C95 105 110 115 105 125" stroke="#B8C5BD" stroke-width="1.2" stroke-linecap="round" />
+          <path d="M160 120 C145 105 130 115 135 125" stroke="#B8C5BD" stroke-width="1.2" stroke-linecap="round" />
+
+          <!-- Sobre romántico -->
+          <rect x="68" y="98" width="104" height="68" rx="8" fill="url(#envelopeGrad)"
+            stroke="rgba(226, 175, 189, 0.45)" stroke-width="1.2" filter="url(#softGlow)" />
+          <path d="M69 164 L115 128 C118 125 122 125 125 128 L171 164" fill="none" stroke="rgba(230, 185, 198, 0.5)"
+            stroke-width="1.2" />
+          <path d="M69 100 L115 136 C118 138 122 138 125 136 L171 100" fill="none" stroke="rgba(230, 185, 198, 0.6)"
+            stroke-width="1.2" />
+
+          <!-- Carta asomando -->
+          <rect x="80" y="78" width="80" height="48" rx="5" fill="#FFFDFD" stroke="rgba(240, 202, 212, 0.7)"
+            stroke-width="1" />
+
+          <!-- Sello de lacre con corazón -->
+          <circle cx="120" cy="132" r="14" fill="#F48FB1" opacity="0.9" />
+          <path
+            d="M120 137.5 C120 137.5 114 133.5 114 129.5 C114 127.5 115.5 126 117.5 126 C118.8 126 120 127 120 127 C120 127 121.2 126 122.5 126 C124.5 126 126 127.5 126 129.5 C126 133.5 120 137.5 120 137.5 Z"
+            fill="#FFFFFF" />
+
+          <!-- Pétalos de rosa flotando -->
+          <path d="M120 72 C113 62 101 68 104 80 C107 88 120 95 120 95 C120 95 133 88 136 80 C139 68 127 62 120 72 Z"
+            fill="url(#roseGrad)" opacity="0.95" />
+          <path d="M120 76 C116 70 108 74 110 82 C112 87 120 91 120 91 C120 91 128 87 130 82 C132 74 124 70 120 76 Z"
+            fill="#F06292" opacity="0.8" />
+
+          <!-- Destellos dorados -->
+          <path d="M92 65 Q92 70 97 70 Q92 70 92 75 Q92 70 87 70 Q92 70 92 65 Z" fill="#FAD02C" />
+          <path d="M148 60 Q148 65 153 65 Q148 65 148 70 Q148 65 143 65 Q148 65 148 60 Z" fill="#FAD02C" />
+          <circle cx="140" cy="102" r="1.8" fill="#F7D070" />
+          <circle cx="100" cy="104" r="1.5" fill="#F7D070" />
+          <circle cx="120" cy="52" r="2" fill="#FAD02C" opacity="0.8" />
+        </svg>
+      </div>
+
+      <!-- Mensaje afectuoso -->
+      <section class="message-section">
+        <p class="emotional-message">
+          Danny, preparé algo con mucho cariño para ti, Durante estos días quiero que tengas una pequeña razón para
+          sonreír, espero te guste mucho, te mando todo mi cariño para ti ♡
+        </p>
+      </section>
+
+      <!-- Botón de acción principal -->
+      <div class="action-wrapper">
+        <a href="calendario.html" class="btn-primary" id="btn-start" role="button">
+          <span class="btn-text">♡Comenzar♡</span>
+          <span class="btn-reflection" aria-hidden="true"></span>
+        </a>
+      </div>
+
+      <!-- Pie de página -->
+      <footer class="card-footer">
+        <p class="dedication-note">Hecho especialmente para ti.</p>
+      </footer>
+
+    </section>
+  </main>
+
+  <!-- Script base y partículas -->
+  <script src="js/script.js"></script>
+</body>
+
+</html>
