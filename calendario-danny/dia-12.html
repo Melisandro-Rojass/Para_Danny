@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Día 12 — Un cariño que crece con cada día ♡</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500&display=swap"
+    rel="stylesheet">
+
+  <!-- Hoja de estilos del Día 12 -->
+  <link rel="stylesheet" href="css/dia-12.css">
+
+  <!-- Protección automática por fecha (12 de diciembre de 2026 - America/Managua) -->
+  <script src="js/calendar-config.js" data-protect-day="12"></script>
+</head>
+
+<body class="konoha-body">
+
+  <!-- Escenario de fotografía a pantalla completa -->
+  <main class="konoha-stage" id="konoha-stage" aria-label="Un mensaje desde la Aldea de la Hoja para Danny">
+
+    <!-- Copia ampliada, desenfocada y oscurecida para cubrir espacios laterales/superiores -->
+    <div class="konoha-backdrop" aria-hidden="true">
+      <img src="assets/images/foto-dia-12.webp" alt="" class="konoha-bg-blur" id="konoha-bg-blur">
+      <div class="konoha-bg-vignette"></div>
+    </div>
+
+    <!-- Fotografía original completa, centrada y sin recortes -->
+    <div class="konoha-photo-layer">
+      <img
+        src="assets/images/foto-dia-12.webp"
+        alt="Fotografía dedicada a Danny en la Aldea de la Hoja"
+        class="konoha-main-photo"
+        id="konoha-main-photo"
+      >
+    </div>
+
+    <!-- Aviso discreto únicamente si falta el archivo en disco -->
+    <div class="konoha-missing-notice" id="konoha-missing-notice" hidden>
+      <span class="konoha-missing-leaf" aria-hidden="true">🍃</span>
+      <p class="konoha-missing-text">
+        Este recuerdo desde la Aldea de la Hoja estará listo muy pronto ♡
+      </p>
+      <p class="konoha-missing-hint">
+        (Coloca la imagen en <code>assets/images/foto-dia-12.webp</code>)
+      </p>
+    </div>
+
+    <!-- Canvas de hojas de Konoha cayendo con profundidad -->
+    <canvas id="konoha-leaves-canvas" aria-hidden="true"></canvas>
+
+    <!-- Botón discreto en una esquina para regresar al calendario -->
+    <a href="calendario.html" class="konoha-back-btn" id="konoha-back-btn">
+      <span aria-hidden="true">←</span>
+      <span>Volver al calendario ♡</span>
+    </a>
+
+  </main>
+
+  <script src="js/dia-12.js"></script>
+</body>
+
+</html>

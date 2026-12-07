@@ -1,0 +1,207 @@
+/* ==========================================================================
+   PROYECTO: 15 DÍAS PARA DANNY ♡ — DÍA 12: UN MENSAJE DESDE LA ALDEA DE LA HOJA
+   Ruta: css/dia-12.css
+   Estética: Fotografía protagonista a pantalla completa con atmósfera de Konoha.
+   ========================================================================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #0b1b12;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+.konoha-stage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  background: radial-gradient(circle at 50% 45%, #163322 0%, #0b1b12 65%, #07120c 100%);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* --------------------------------------------------------------------------
+   FONDO AMPLIADO Y DESENFOCADO DE LA MISMA FOTOGRAFÍA
+   -------------------------------------------------------------------------- */
+.konoha-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.2s ease-out;
+}
+
+.konoha-backdrop.is-loaded {
+  opacity: 1;
+}
+
+.konoha-bg-blur {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(24px) brightness(0.58) saturate(1.05);
+  transform: scale(1.09);
+  display: block;
+}
+
+.konoha-bg-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(10, 26, 16, 0.12) 45%, rgba(7, 18, 12, 0.55) 100%);
+}
+
+/* --------------------------------------------------------------------------
+   FOTOGRAFÍA ORIGINAL COMPLETA Y SIN RECORTAR
+   -------------------------------------------------------------------------- */
+.konoha-photo-layer {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+}
+
+.konoha-main-photo {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  opacity: 0;
+  transform: scale(0.992);
+  transition: opacity 1.15s ease-out, transform 1.15s ease-out;
+  box-shadow: 0 20px 60px rgba(4, 12, 8, 0.55);
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.konoha-main-photo.is-loaded {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* --------------------------------------------------------------------------
+   CANVAS DE HOJAS CAYENDO
+   -------------------------------------------------------------------------- */
+#konoha-leaves-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   BOTÓN DISCRETO DE RETORNO EN UNA ESQUINA
+   -------------------------------------------------------------------------- */
+.konoha-back-btn {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  left: max(14px, env(safe-area-inset-left));
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(14, 34, 22, 0.62);
+  border: 1px solid rgba(196, 232, 188, 0.32);
+  color: #eef7eb;
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-decoration: none;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+  opacity: 0.78;
+  transition: opacity 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+}
+
+.konoha-back-btn:hover,
+.konoha-back-btn:focus-visible {
+  opacity: 1;
+  background: rgba(20, 48, 31, 0.84);
+  transform: translateY(-1px);
+  outline: none;
+}
+
+/* --------------------------------------------------------------------------
+   AVISO SOLO SI FALTA LA IMAGEN EN DISCO
+   -------------------------------------------------------------------------- */
+.konoha-missing-notice {
+  position: relative;
+  z-index: 3;
+  max-width: 440px;
+  margin: 1.5rem;
+  padding: 2rem 1.75rem;
+  border-radius: 20px;
+  background: rgba(14, 34, 22, 0.86);
+  border: 1.5px dashed rgba(154, 206, 134, 0.5);
+  text-align: center;
+  color: #e9f4e4;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+.konoha-missing-notice[hidden] {
+  display: none;
+}
+
+.konoha-missing-leaf {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 0.65rem;
+}
+
+.konoha-missing-text {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.45rem;
+  margin: 0 0 0.5rem;
+  line-height: 1.35;
+}
+
+.konoha-missing-hint {
+  font-size: 0.82rem;
+  color: #b7d3b0;
+  margin: 0;
+}
+
+.konoha-missing-hint code {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 0.15rem 0.4rem;
+  border-radius: 5px;
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVO Y ACCESIBILIDAD
+   -------------------------------------------------------------------------- */
+@media (max-width: 600px) {
+  .konoha-back-btn {
+    font-size: 0.75rem;
+    padding: 0.4rem 0.78rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .konoha-backdrop,
+  .konoha-main-photo {
+    transition: opacity 0.25s ease;
+    transform: none !important;
+  }
+}

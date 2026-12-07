@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Día 14 — Un anochecer contigo ♡</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+
+  <!-- Hojas de estilo -->
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/dia-14.css">
+
+  <!-- Protección automática por fecha (14 de diciembre de 2026 - America/Managua) -->
+  <script src="js/calendar-config.js" data-protect-day="14"></script>
+</head>
+
+<body class="dusk-beach-body">
+
+  <!-- Lienzo ambiental: anochecer en la playa, cielo rosa/naranja/violeta, estrellas y olas sutiles -->
+  <canvas id="dusk-beach-canvas" aria-hidden="true"></canvas>
+
+  <!-- Resplandor cálido del horizonte -->
+  <div class="dusk-horizon-glow" aria-hidden="true"></div>
+
+  <!-- PANTALLA 1: Introducción al anochecer -->
+  <section class="dusk-intro-screen" id="dusk-intro-screen" aria-label="Bienvenida del Día 14">
+    <div class="dusk-intro-card">
+      <span class="dusk-day-badge">Día 14</span>
+      <h1 class="dusk-intro-title">Un anochecer contigo ♡</h1>
+
+      <p class="dusk-intro-text">
+        «Danny, hay momentos que uno quisiera guardar para siempre. A veces no hace falta hacer algo extraordinario; basta con compartir un instante bonito, sentir la tranquilidad de estar junto a alguien especial y contemplar cómo el mundo se llena de colores al terminar el día. Hoy quiero compartir contigo un pequeño momento que imaginé con mucho cariño. ♡»
+      </p>
+
+      <button type="button" class="dusk-btn-primary" id="btn-contemplate-dusk">
+        <span>Contemplar este momento ♡</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- PANTALLA 2: Presentación, Reproductor HTML5 y Dedicatoria final -->
+  <main class="dusk-main-wrapper" id="dusk-main-wrapper" hidden>
+    <article class="dusk-experience-card" aria-label="Experiencia del anochecer para Danny">
+
+      <!-- Navegación superior -->
+      <div class="dusk-nav-row">
+        <a href="calendario.html" class="dusk-back-link">
+          <span aria-hidden="true">←</span>
+          <span>Volver al calendario</span>
+        </a>
+      </div>
+
+      <!-- Presentación del video -->
+      <header class="dusk-section-header">
+        <span class="dusk-day-badge">Día 14 · Frente al mar</span>
+        <h2 class="dusk-section-title">Un momento que quisiera vivir contigo ♡</h2>
+        <p class="dusk-section-lead">
+          «Imaginé una playa tranquila, el sonido de las olas y nosotros dos sentados frente al mar, sin ninguna prisa. Un abrazo, un beso en tu cabello y la tranquilidad de compartir el mismo horizonte. Ese es el pequeño momento que quiero regalarte hoy, Danny. ♡»
+        </p>
+      </header>
+
+      <!-- Reproductor HTML5 del video original -->
+      <section class="dusk-video-stage" aria-label="Reproductor de video">
+        <div class="dusk-player-frame" id="dusk-player-frame">
+          <div class="dusk-video-viewport">
+            <video id="dusk-video" class="dusk-video" playsinline preload="metadata" aria-label="Animación de una pareja contemplando el anochecer en la playa">
+              <source src="assets/videos/video-dia-14.mp4" type="video/mp4">
+            </video>
+
+            <!-- Botón central de reproducción -->
+            <button type="button" class="dusk-center-play" id="btn-center-play" aria-label="Reproducir video">
+              <span class="dusk-center-play-icon" aria-hidden="true">▶</span>
+            </button>
+
+            <!-- Portada elegante si el archivo no está disponible aún -->
+            <div class="dusk-video-unavailable" id="video-unavailable-notice" hidden>
+              <span class="dusk-unavailable-icon" aria-hidden="true">🌅</span>
+              <p class="dusk-unavailable-text">Este pequeño momento estará disponible muy pronto. ♡</p>
+            </div>
+          </div>
+
+          <!-- Controles personalizados -->
+          <div class="dusk-controls-panel">
+            <div class="dusk-progress-wrap" id="progress-wrap" role="slider" aria-label="Progreso del video" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+              <div class="dusk-progress-track">
+                <div class="dusk-progress-fill" id="progress-fill"></div>
+                <div class="dusk-progress-thumb" id="progress-thumb"></div>
+              </div>
+            </div>
+
+            <div class="dusk-controls-bar">
+              <div class="dusk-controls-left">
+                <button type="button" class="dusk-ctrl-btn dusk-ctrl-play" id="btn-play-pause" aria-label="Reproducir video">
+                  <span id="play-pause-icon" aria-hidden="true">▶</span>
+                </button>
+                <button type="button" class="dusk-ctrl-btn" id="btn-restart" aria-label="Reiniciar reproducción" title="Reiniciar">
+                  <span aria-hidden="true">↺</span>
+                </button>
+                <span class="dusk-time-readout">
+                  <span id="current-time">0:00</span> / <span id="total-duration">0:00</span>
+                </span>
+              </div>
+
+              <div class="dusk-controls-right">
+                <div class="dusk-volume-group">
+                  <button type="button" class="dusk-ctrl-btn" id="btn-mute" aria-label="Silenciar o activar sonido" title="Volumen">
+                    <span id="mute-icon" aria-hidden="true">🔊</span>
+                  </button>
+                  <input type="range" id="volume-slider" class="dusk-volume-slider" min="0" max="1" step="0.05" value="1" aria-label="Volumen">
+                </div>
+                <button type="button" class="dusk-ctrl-btn" id="btn-fullscreen" aria-label="Pantalla completa" title="Pantalla completa">
+                  <span aria-hidden="true">⛶</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dedicatoria romántica visible debajo del reproductor -->
+      <section class="dusk-final-dedication" id="dusk-final-dedication" aria-label="Dedicatoria romántica">
+        <div class="dusk-dedication-ornament" aria-hidden="true">✦ ✧ ♡ ✧ ✦</div>
+        <h3 class="dusk-final-title">Si pudiera contemplar mil atardeceres, siempre te elegiría a ti ♡</h3>
+
+        <div class="dusk-final-body">
+          <p>
+            Danny, ¿sabes qué es lo más bonito de este anochecer? Que, incluso con todos esos colores pintando el cielo, no hay nada que consiga parecerme tan hermoso como tú.
+          </p>
+          <p>
+            El sol puede esconderse lentamente en el horizonte, el cielo puede llenarse de tonos rosados, dorados y violetas, y el mar puede reflejar toda esa belleza como si quisiera guardar el último instante de luz. Pero, aun rodeado de un paisaje así, estoy seguro de que mis ojos terminarían buscándote.
+          </p>
+          <p>
+            Porque así es como te veo: como algo que no necesita competir con ninguna maravilla del mundo para destacar. Hay algo en tu mirada, en tu cabello, en tu sonrisa y en cada pequeño detalle de ti que hace que todo lo demás pase a un segundo plano.
+          </p>
+          <p>
+            Quizás el mundo esté lleno de lugares hermosos, de cielos inolvidables y de atardeceres que uno quisiera contemplar para siempre. Pero si pudiera elegir dónde posar mi mirada, te elegiría a ti, una y otra vez.
+          </p>
+          <p>
+            No importa cuán hermoso sea el horizonte ni cuántos colores tenga el cielo; mi paisaje favorito siempre será aquel en el que pueda encontrarte.
+          </p>
+          <p>
+            Y si algún día tengo la oportunidad de contemplar un anochecer como este a tu lado, probablemente me cueste mirar al horizonte, porque tendría frente a mí algo mucho más hermoso.
+          </p>
+          <p class="dusk-final-closing">
+            Mis ojos pueden admirar el mundo entero, Danny, pero son tus ojos los que siempre quisiera encontrar. Porque entre todas las bellezas que existen, la que más ilumina mi mundo eres tú. ♡
+          </p>
+        </div>
+
+        <div class="dusk-final-footer">
+          <a href="calendario.html" class="dusk-btn-primary">
+            <span>Volver al calendario ♡</span>
+          </a>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+  <script src="js/dia-14.js"></script>
+</body>
+
+</html>

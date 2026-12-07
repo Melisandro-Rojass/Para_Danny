@@ -1,0 +1,13 @@
+========================================================================
+PROYECTO: 15 DÍAS PARA DANNY ♡ - VIDEO DEL DÍA 14 (ANOCHECER EN LA PLAYA)
+========================================================================
+
+Guarda tu animación original (1920x1080, ~15s, 24 FPS) en esta ruta exacta:
+
+  assets/videos/video-dia-14.mp4
+
+Notas:
+- El reproductor respeta la proporción original 16:9 con object-fit: contain.
+- Conserva el audio original si el archivo incluye pista de sonido.
+- No se reproduce automáticamente; inicia al pulsar el botón de reproducción.
+========================================================================

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Día 13 — Construyendo una vida para ti ♡</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+
+  <!-- Hojas de estilo -->
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/dia-13.css">
+
+  <!-- Protección automática por fecha (13 de diciembre de 2026 - America/Managua) -->
+  <script src="js/calendar-config.js" data-protect-day="13"></script>
+</head>
+
+<body class="fn-night-body">
+
+  <!-- Lienzo nocturno inspirado en Fortnite: cielo azul, estrellas, luna, partículas y estructuras -->
+  <canvas id="fn-night-canvas" aria-hidden="true"></canvas>
+
+  <!-- Iluminación ambiental lunar -->
+  <div class="fn-moon-ambient" aria-hidden="true"></div>
+
+  <!-- PANTALLA 1: Introducción romántica -->
+  <section class="fn-intro-screen" id="fn-intro-screen" aria-label="Bienvenida del Día 13">
+    <div class="fn-intro-card">
+      <span class="fn-day-badge">Día 13</span>
+      <h1 class="fn-intro-title">Construyendo una vida para ti ♡</h1>
+
+      <p class="fn-intro-text">
+        «Danny, hay muchas cosas que quisiera construir en esta vida, pero entre todos mis sueños existe uno que siempre tendrá un lugar especial: crear momentos que te hagan feliz. Porque no importa cuánto tiempo pase ni cuántos desafíos aparezcan, siempre quiero encontrar nuevas maneras de regalarte una sonrisa. ♡»
+      </p>
+
+      <button type="button" class="fn-btn-primary" id="btn-discover-build">
+        <span>Descubrir lo que construí para ti ♡</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- PANTALLA 2: Imagen protagonista de Fortnite + Dedicatoria complementaria -->
+  <main class="fn-main-wrapper" id="fn-main-wrapper" hidden>
+    <div class="fn-top-nav">
+      <a href="calendario.html" class="fn-back-link">
+        <span aria-hidden="true">←</span>
+        <span>Volver al calendario</span>
+      </a>
+    </div>
+
+    <!-- Escenario de la imagen original de Fortnite -->
+    <section class="fn-showcase-stage" id="fn-showcase-stage" aria-label="Construcción de corazón en Fortnite para Danny">
+      <!-- Destellos discretos alrededor del marco (nunca sobre la imagen) -->
+      <span class="fn-moon-sparkle sp-1" aria-hidden="true">✦</span>
+      <span class="fn-moon-sparkle sp-2" aria-hidden="true">✦</span>
+      <span class="fn-moon-sparkle sp-3" aria-hidden="true">✧</span>
+
+      <div class="fn-image-frame" id="fn-image-frame">
+        <!-- Copia ampliada y suavemente desenfocada para rellenar sin recortes -->
+        <img src="assets/images/imagen-dia-13.jpg" alt="" class="fn-img-bg-blur" aria-hidden="true">
+        <div class="fn-img-bg-shade" aria-hidden="true"></div>
+
+        <!-- Imagen original completa, centrada y sin recortar -->
+        <img
+          src="assets/images/imagen-dia-13.jpg"
+          alt="Corazón construido en Fortnite bajo la luna con dedicatorias para Danny"
+          class="fn-main-image"
+          id="fn-main-image"
+        >
+      </div>
+    </section>
+
+    <!-- Dedicatoria complementaria debajo de la imagen -->
+    <article class="fn-dedication-card" id="fn-dedication-card" aria-label="Dedicatoria del Día 13">
+      <header class="fn-dedication-header">
+        <span class="fn-day-badge">Para Danny ♡</span>
+        <h2 class="fn-dedication-title">Cada día quiero construir algo bonito contigo ♡</h2>
+      </header>
+
+      <div class="fn-dedication-body">
+        <p>
+          «Danny, al final del día, todo lo que hago y todo lo que sueño tiene un mismo propósito: construir una vida donde siempre te haga feliz. No quiero que tus días estén llenos solamente de momentos perfectos, porque sé que también existirán días difíciles. Pero quiero que sepas que deseo estar presente, acompañarte y encontrar mil maneras de hacerte sonreír cuando la tristeza aparezca.
+        </p>
+        <p>
+          Quiero construir contigo recuerdos que podamos guardar para siempre, cumplir pequeños sueños, compartir momentos sencillos y descubrir todas esas cosas bonitas que todavía nos esperan.
+        </p>
+        <p>
+          No puedo prometerte que todos los días serán perfectos, pero sí puedo decirte que quiero esforzarme por hacerlos más bonitos. Porque tu sonrisa es una de mis mayores motivaciones y verte feliz siempre será algo que tendrá un valor inmenso para mí.
+        </p>
+        <p>
+          Si la vida fuera una construcción, quisiera dedicar cada bloque a crear un lugar donde nunca te falten cariño, tranquilidad y motivos para sonreír.
+        </p>
+        <p>
+          Y si alguna vez tenemos que comenzar de nuevo, no me importaría volver a construirlo todo, siempre que pueda hacerlo con la intención de verte feliz.
+        </p>
+        <p class="fn-dedication-sign">
+          Con todo mi cariño, Danny. ♡»
+        </p>
+      </div>
+
+      <footer class="fn-dedication-footer">
+        <a href="calendario.html" class="fn-btn-primary">
+          <span>Volver al calendario ♡</span>
+        </a>
+      </footer>
+    </article>
+  </main>
+
+  <script src="js/dia-13.js"></script>
+</body>
+
+</html>

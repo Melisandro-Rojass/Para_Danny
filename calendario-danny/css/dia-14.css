@@ -1,0 +1,535 @@
+/* ==========================================================================
+   PROYECTO: 15 DÍAS PARA DANNY ♡ — DÍA 14: UN ANOCHECER CONTIGO
+   Ruta: css/dia-14.css
+   Estética: Playa al anochecer en tonos rosa, naranja y violeta crepuscular.
+   ========================================================================== */
+
+:root {
+  --dusk-violet-deep: #1e1333;
+  --dusk-plum: #49234e;
+  --dusk-rose: #c7627e;
+  --dusk-peach: #f09e82;
+  --dusk-gold: #f5d292;
+  --dusk-pink-pastel: #fad3df;
+  --dusk-white-warm: #fff8f5;
+}
+
+.dusk-beach-body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #1b1130 0%, #44214b 38%, #8f4362 70%, #24193d 100%);
+  color: var(--dusk-white-warm);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  position: relative;
+}
+
+#dusk-beach-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.dusk-horizon-glow {
+  position: fixed;
+  left: 50%;
+  top: 42%;
+  transform: translate(-50%, -50%);
+  width: min(115vw, 1000px);
+  height: 360px;
+  background: radial-gradient(ellipse at center, rgba(240, 158, 130, 0.28) 0%, rgba(199, 98, 126, 0.16) 45%, transparent 74%);
+  filter: blur(32px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   PANTALLA 1: INTRODUCCIÓN
+   -------------------------------------------------------------------------- */
+.dusk-intro-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.dusk-intro-screen.is-leaving {
+  opacity: 0;
+  transform: scale(1.02);
+  pointer-events: none;
+}
+
+.dusk-intro-card {
+  max-width: 590px;
+  width: 100%;
+  background: rgba(30, 18, 48, 0.8);
+  border: 1.5px solid rgba(250, 211, 223, 0.34);
+  border-radius: 26px;
+  padding: clamp(2rem, 5vw, 3rem) clamp(1.5rem, 4.5vw, 2.75rem);
+  text-align: center;
+  box-shadow:
+    0 30px 75px rgba(14, 7, 26, 0.6),
+    0 0 42px rgba(240, 158, 130, 0.18);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  animation: duskFadeUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes duskFadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.dusk-day-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dusk-gold);
+  background: rgba(245, 210, 146, 0.14);
+  border: 1px solid rgba(245, 210, 146, 0.38);
+  padding: 0.28rem 0.95rem;
+  border-radius: 999px;
+  margin-bottom: 0.9rem;
+}
+
+.dusk-intro-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.95rem, 4.8vw, 2.8rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--dusk-white-warm);
+  margin: 0 0 1.2rem;
+  text-shadow: 0 2px 18px rgba(240, 158, 130, 0.35);
+}
+
+.dusk-intro-text {
+  font-size: clamp(0.96rem, 2.3vw, 1.05rem);
+  line-height: 1.72;
+  color: #f4e4eb;
+  margin: 0 0 1.95rem;
+}
+
+.dusk-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.9rem 1.9rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #291429;
+  background: linear-gradient(135deg, var(--dusk-pink-pastel) 0%, var(--dusk-peach) 55%, var(--dusk-gold) 100%);
+  border: 1.5px solid rgba(255, 248, 245, 0.85);
+  border-radius: 999px;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(199, 98, 126, 0.35), 0 0 20px rgba(245, 210, 146, 0.25);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+  min-height: 46px;
+}
+
+.dusk-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(199, 98, 126, 0.45), 0 0 26px rgba(245, 210, 146, 0.38);
+  filter: brightness(1.04);
+}
+
+/* --------------------------------------------------------------------------
+   PANTALLA 2: PRESENTACIÓN Y REPRODUCTOR
+   -------------------------------------------------------------------------- */
+.dusk-main-wrapper {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: clamp(1.2rem, 3.5vw, 2.4rem) clamp(0.85rem, 3vw, 1.5rem) 3.5rem;
+  box-sizing: border-box;
+  animation: duskFadeUp 0.8s ease both;
+}
+
+.dusk-main-wrapper[hidden] {
+  display: none;
+}
+
+.dusk-experience-card {
+  background: rgba(28, 16, 44, 0.82);
+  border: 1.5px solid rgba(250, 211, 223, 0.28);
+  border-radius: 26px;
+  padding: clamp(1.5rem, 4vw, 2.75rem) clamp(1.1rem, 4vw, 2.5rem);
+  box-shadow:
+    0 30px 75px rgba(12, 6, 22, 0.58),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.dusk-nav-row {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 1.25rem;
+}
+
+.dusk-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.48rem 0.95rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(250, 211, 223, 0.28);
+  color: var(--dusk-pink-pastel);
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.dusk-back-link:hover {
+  background: rgba(250, 211, 223, 0.16);
+  transform: translateX(-2px);
+}
+
+.dusk-section-header {
+  text-align: center;
+  max-width: 660px;
+  margin: 0 auto 2rem;
+}
+
+.dusk-section-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.75rem, 4.4vw, 2.45rem);
+  font-weight: 600;
+  color: var(--dusk-white-warm);
+  margin: 0 0 0.85rem;
+  line-height: 1.15;
+}
+
+.dusk-section-lead {
+  font-size: clamp(0.94rem, 2.2vw, 1.02rem);
+  line-height: 1.7;
+  color: #f1dfe7;
+  margin: 0;
+}
+
+/* Reproductor cinematográfico 16:9 */
+.dusk-video-stage {
+  width: 100%;
+}
+
+.dusk-player-frame {
+  max-width: 780px;
+  margin: 0 auto;
+  background: #140b22;
+  border: 2px solid rgba(245, 210, 146, 0.36);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow:
+    0 24px 60px rgba(14, 6, 24, 0.6),
+    0 0 32px rgba(240, 158, 130, 0.2),
+    0 0 22px rgba(250, 211, 223, 0.14);
+}
+
+.dusk-video-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #0e0718;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dusk-video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  cursor: pointer;
+  background: #0e0718;
+}
+
+.dusk-center-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: clamp(58px, 10vw, 76px);
+  height: clamp(58px, 10vw, 76px);
+  border-radius: 50%;
+  background: rgba(34, 18, 48, 0.78);
+  border: 2px solid rgba(250, 211, 223, 0.88);
+  color: var(--dusk-white-warm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 4;
+  padding-left: 4px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 22px rgba(240, 158, 130, 0.4);
+  transition: transform 0.25s ease, opacity 0.3s ease, background-color 0.25s ease;
+}
+
+.dusk-center-play:hover {
+  transform: translate(-50%, -50%) scale(1.08);
+  background: rgba(199, 98, 126, 0.85);
+}
+
+.dusk-center-play.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.88);
+}
+
+.dusk-center-play-icon {
+  font-size: clamp(1.35rem, 2.8vw, 1.85rem);
+  line-height: 1;
+}
+
+.dusk-video-unavailable {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  background: linear-gradient(160deg, rgba(28, 16, 44, 0.94), rgba(66, 30, 62, 0.92));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.dusk-video-unavailable[hidden] {
+  display: none;
+}
+
+.dusk-unavailable-icon {
+  font-size: 2rem;
+  margin-bottom: 0.65rem;
+}
+
+.dusk-unavailable-text {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.3rem, 3vw, 1.7rem);
+  color: var(--dusk-pink-pastel);
+  margin: 0;
+}
+
+/* Barra de controles */
+.dusk-controls-panel {
+  background: linear-gradient(180deg, rgba(30, 17, 46, 0.96) 0%, rgba(20, 11, 32, 0.98) 100%);
+  border-top: 1px solid rgba(250, 211, 223, 0.16);
+  padding: 0.85rem 1rem 0.95rem;
+}
+
+.dusk-progress-wrap {
+  position: relative;
+  padding: 8px 0;
+  cursor: pointer;
+  touch-action: none;
+  margin-bottom: 0.45rem;
+}
+
+.dusk-progress-track {
+  position: relative;
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+}
+
+.dusk-progress-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--dusk-pink-pastel), var(--dusk-peach), var(--dusk-gold));
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+.dusk-progress-thumb {
+  position: absolute;
+  top: 50%;
+  left: 0%;
+  transform: translate(-50%, -50%);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--dusk-white-warm);
+  border: 2px solid var(--dusk-rose);
+  box-shadow: 0 0 8px rgba(240, 158, 130, 0.6);
+  pointer-events: none;
+}
+
+.dusk-controls-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.dusk-controls-left,
+.dusk-controls-right {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.dusk-ctrl-btn {
+  min-width: 40px;
+  min-height: 40px;
+  border-radius: 10px;
+  border: 1px solid rgba(250, 211, 223, 0.24);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--dusk-white-warm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.dusk-ctrl-btn:hover {
+  background: rgba(250, 211, 223, 0.18);
+  border-color: rgba(250, 211, 223, 0.45);
+}
+
+.dusk-ctrl-play {
+  background: linear-gradient(135deg, rgba(199, 98, 126, 0.34), rgba(240, 158, 130, 0.24));
+  border-color: rgba(250, 211, 223, 0.5);
+}
+
+.dusk-time-readout {
+  font-size: 0.84rem;
+  color: #e2ceda;
+  font-variant-numeric: tabular-nums;
+  margin-left: 0.25rem;
+}
+
+.dusk-volume-group {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.dusk-volume-slider {
+  width: 78px;
+  accent-color: var(--dusk-peach);
+  cursor: pointer;
+}
+
+/* --------------------------------------------------------------------------
+   DEDICATORIA ROMÁNTICA (VISIBLE DEBAJO DEL REPRODUCTOR)
+   -------------------------------------------------------------------------- */
+.dusk-final-dedication {
+  position: relative;
+  max-width: 780px;
+  margin: 2.25rem auto 0;
+  padding: clamp(1.75rem, 4.5vw, 2.6rem) clamp(1.35rem, 4.5vw, 2.5rem);
+  background: linear-gradient(155deg, rgba(64, 30, 62, 0.72) 0%, rgba(112, 52, 78, 0.56) 52%, rgba(44, 24, 58, 0.78) 100%);
+  border: 1.5px solid rgba(245, 210, 146, 0.38);
+  border-radius: 20px;
+  text-align: center;
+  color: #fff6f2;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow:
+    0 20px 50px rgba(14, 6, 24, 0.42),
+    inset 0 0 28px rgba(240, 158, 130, 0.08);
+}
+
+.dusk-dedication-ornament {
+  font-size: 0.92rem;
+  letter-spacing: 0.22em;
+  color: var(--dusk-gold);
+  margin-bottom: 0.75rem;
+  text-shadow: 0 0 10px rgba(245, 210, 146, 0.45);
+}
+
+.dusk-final-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.55rem, 3.6vw, 2.05rem);
+  font-weight: 600;
+  color: var(--dusk-pink-pastel);
+  margin: 0 0 1.35rem;
+  line-height: 1.24;
+  text-shadow: 0 2px 14px rgba(240, 158, 130, 0.25);
+}
+
+.dusk-final-body {
+  max-width: 640px;
+  margin: 0 auto 2rem;
+  font-size: clamp(0.95rem, 2.2vw, 1.03rem);
+  line-height: 1.82;
+  color: #f9edf2;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.dusk-final-body p {
+  margin: 0;
+}
+
+.dusk-final-closing {
+  margin-top: 0.4rem !important;
+  padding: 1rem 1.25rem;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(250, 211, 223, 0.12), rgba(245, 210, 146, 0.1));
+  border: 1px solid rgba(250, 211, 223, 0.28);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.16rem, 2.8vw, 1.36rem);
+  font-style: italic;
+  line-height: 1.65;
+  color: var(--dusk-gold);
+}
+
+.dusk-final-footer {
+  display: flex;
+  justify-content: center;
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVO Y ACCESIBILIDAD
+   -------------------------------------------------------------------------- */
+@media (max-width: 600px) {
+  .dusk-volume-slider {
+    width: 56px;
+  }
+
+  .dusk-controls-panel {
+    padding: 0.75rem 0.75rem 0.85rem;
+  }
+
+  .dusk-ctrl-btn {
+    min-width: 38px;
+    min-height: 38px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dusk-intro-card,
+  .dusk-main-wrapper,
+  .dusk-final-dedication {
+    animation: none !important;
+  }
+
+  .dusk-intro-screen {
+    transition: opacity 0.25s ease;
+    transform: none !important;
+  }
+}

@@ -30,9 +30,9 @@
     { day: 9, unlockDate: '2026-12-09', title: 'Un amanecer contigo', url: 'dia-09.html', implemented: true },
     { day: 10, unlockDate: '2026-12-10', title: 'Una canción para ti', url: 'dia-10.html', implemented: true },
     { day: 11, unlockDate: '2026-12-11', title: 'Un corazón bajo las estrellas', url: 'dia-11.html', implemented: true },
-    { day: 12, unlockDate: '2026-12-12', title: 'Detalle especial', url: null, implemented: false },
-    { day: 13, unlockDate: '2026-12-13', title: 'Detalle especial', url: null, implemented: false },
-    { day: 14, unlockDate: '2026-12-14', title: 'Detalle especial', url: null, implemented: false },
+    { day: 12, unlockDate: '2026-12-12', title: 'Un cariño que crece con cada día', url: 'dia-12.html', implemented: true },
+    { day: 13, unlockDate: '2026-12-13', title: 'Construyendo una vida para ti', url: 'dia-13.html', implemented: true },
+    { day: 14, unlockDate: '2026-12-14', title: 'Un anochecer contigo', url: 'dia-14.html', implemented: true },
     { day: 15, unlockDate: '2026-12-15', title: 'Detalle especial', url: null, implemented: false }
   ];
 

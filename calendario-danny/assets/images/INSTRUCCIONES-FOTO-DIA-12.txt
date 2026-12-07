@@ -1,0 +1,14 @@
+========================================================================
+PROYECTO: 15 DÍAS PARA DANNY ♡ - FOTOGRAFÍA DEL DÍA 12 (KONOHA)
+========================================================================
+
+Guarda tu fotografía original (con la escena de Naruto y la dedicatoria)
+en esta ubicación exacta:
+
+  assets/images/foto-dia-12.webp
+
+Notas:
+- La imagen se mostrará completa y sin recortes (object-fit: contain)
+  sobre una copia ampliada y suavemente desenfocada de fondo.
+- No se alteran los colores, los personajes ni el texto original.
+========================================================================
