@@ -3,10 +3,10 @@
  * Ruta: js/dia-08.js
  *
  * Motor cósmico Canvas 2D:
- *  - Cielo nocturno profundo con nebulosas y 650 estrellas titilantes.
- *  - Construcción progresiva de la constelación astronómica DANNY con líneas luminosas.
- *  - Estrellas fugaces ocasionales con 10 mensajes románticos dedicados a Danny.
- *  - Retrato cósmico interactivo y dedicatoria final en tarjeta celestial.
+ *  - Cielo nocturno profundo con nebulosas y campo estelar adaptable a móvil/escritorio.
+ *  - Construcción progresiva de la constelación astronómica DANNY en su propio escenario proporcional.
+ *  - Estrellas fugaces con 10 mensajes románticos y soporte táctil + botón de deseo.
+ *  - Dedicatoria integrada al final de la página.
  */
 
 (function () {
@@ -16,29 +16,30 @@
      0. REFERENCIAS DOM Y ESTADO GLOBAL
      ====================================================================== */
   const canvas = document.getElementById('cosmos-canvas');
-  if (!canvas) return;
+  const constCanvas = document.getElementById('constellation-canvas');
+  const constStage = document.getElementById('constellation-stage');
+  if (!canvas || !constCanvas || !constStage) return;
+
   const ctx = canvas.getContext('2d');
+  const cCtx = constCanvas.getContext('2d');
 
   const introScreen = document.getElementById('cosmos-intro-screen');
   const btnDiscover = document.getElementById('btn-discover-constellation');
 
   const portraitContainer = document.getElementById('cosmos-portrait-container');
   const constellationCaption = document.getElementById('constellation-caption');
-  const bottomBar = document.getElementById('cosmos-bottom-bar');
-  const btnFinalMessage = document.getElementById('btn-final-message');
 
   const shootingCard = document.getElementById('shooting-star-card');
   const starMessageText = document.getElementById('star-message-text');
   const starCardClose = document.getElementById('star-card-close');
-
-  const cosmosModal = document.getElementById('cosmos-modal');
-  const modalCloseBtn = document.getElementById('modal-close-btn');
-  const btnCloseModal = document.getElementById('btn-close-modal');
+  const btnWishStar = document.getElementById('btn-wish-star');
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   let W = 0;
   let H = 0;
+  let CW = 0;
+  let CH = 0;
   let dpr = 1;
   let animId = null;
   let time = 0;
@@ -66,16 +67,18 @@
      2. CAMPO ESTELAR Y NEBULOSAS
      ====================================================================== */
   const backgroundStars = [];
-  const STAR_COUNT = 650;
 
   function initBackgroundStars() {
     backgroundStars.length = 0;
+    const isMobile = window.innerWidth < 600;
+    const starCount = prefersReducedMotion ? 160 : (isMobile ? 260 : 580);
     const tints = ['#ffffff', '#fff8e7', '#fcdde7', '#dbe9fc', '#eedeff'];
-    for (let i = 0; i < STAR_COUNT; i++) {
+
+    for (let i = 0; i < starCount; i++) {
       backgroundStars.push({
         x: Math.random() * W,
         y: Math.random() * H,
-        r: Math.random() * 1.6 + 0.4,
+        r: Math.random() * 1.5 + 0.4,
         alpha: Math.random() * 0.6 + 0.3,
         twinkleSpeed: Math.random() * 2 + 0.8,
         twinkleOffset: Math.random() * Math.PI * 2,
@@ -85,7 +88,6 @@
   }
 
   function drawNebulae() {
-    // 3 capas de nebulosas volumétricas cósmicas
     const nebulae = [
       { cx: W * 0.25, cy: H * 0.35, r: Math.max(W, H) * 0.45, c1: 'rgba(160, 60, 220, 0.12)', c2: 'rgba(80, 20, 140, 0)' },
       { cx: W * 0.75, cy: H * 0.40, r: Math.max(W, H) * 0.50, c1: 'rgba(230, 80, 160, 0.10)', c2: 'rgba(120, 20, 80, 0)' },
@@ -120,15 +122,13 @@
   }
 
   /* ======================================================================
-     3. CONSTELACIÓN "DANNY"
+     3. CONSTELACIÓN PROPORCIONAL "DANNY"
      ====================================================================== */
-  // Definición de nodos y líneas de cada letra
-  // Cada punto está normalizado entre (0,0) y (1,1) dentro de su celda de letra
   const LETTER_DEFS = {
     D: {
       points: [
-        [0.1, 0.0], [0.1, 0.5], [0.1, 1.0], // espina dorsal
-        [0.75, 0.18], [0.95, 0.5], [0.75, 0.82] // curva
+        [0.1, 0.0], [0.1, 0.5], [0.1, 1.0],
+        [0.75, 0.18], [0.95, 0.5], [0.75, 0.82]
       ],
       lines: [
         [0, 1], [1, 2],
@@ -142,7 +142,7 @@
       ],
       lines: [
         [0, 1], [1, 2], [2, 3], [3, 4],
-        [1, 3] // travesaño
+        [1, 3]
       ]
     },
     N1: {
@@ -176,60 +176,42 @@
 
   const constellationStars = [];
   const constellationLines = [];
-  let constellationProgress = 0; // 0 a 1 durante la construcción
-  let isConstellationComplete = false;
+  let constellationProgress = 0;
   let hoveredConstellationStar = -1;
 
   function buildConstellationLayout() {
     constellationStars.length = 0;
     constellationLines.length = 0;
 
-    // Calcular dimensiones de la constelación según pantalla
-    const isMobile = W < 600 * dpr;
-    const boxW = Math.min(W * 0.88, isMobile ? 360 * dpr : 580 * dpr);
-    const boxH = isMobile ? 70 * dpr : 95 * dpr;
-
-    // Posición Y justo debajo del retrato
-    const startX = (W - boxW) / 2;
-    const startY = H * (isMobile ? 0.42 : 0.46);
+    const padX = CW * 0.04;
+    const padY = CH * 0.18;
+    const boxW = CW - padX * 2;
+    const boxH = CH - padY * 2;
 
     const letterKeys = ['D', 'A', 'N1', 'N2', 'Y'];
     const letterW = boxW / letterKeys.length;
-    const letterPadding = letterW * 0.15;
+    const letterPadding = letterW * 0.16;
     const usableLetterW = letterW - letterPadding * 2;
 
     let globalStarOffset = 0;
 
     for (let k = 0; k < letterKeys.length; k++) {
       const def = LETTER_DEFS[letterKeys[k]];
-      const lLeft = startX + k * letterW + letterPadding;
+      const lLeft = padX + k * letterW + letterPadding;
 
-      // Crear estrellas de la letra
-      const currentLetterStars = [];
       for (let p = 0; p < def.points.length; p++) {
         const pt = def.points[p];
-        const sx = lLeft + pt[0] * usableLetterW;
-        const sy = startY + pt[1] * boxH;
-
-        const starObj = {
-          x: sx,
-          y: sy,
-          letterIndex: k,
-          indexInLetter: p,
-          globalIndex: globalStarOffset + p,
-          r: 3.5 * dpr,
-          pulseOffset: (k * 0.8 + p * 0.4),
-          highlight: 0
-        };
-        constellationStars.push(starObj);
-        currentLetterStars.push(starObj);
+        constellationStars.push({
+          x: lLeft + pt[0] * usableLetterW,
+          y: padY + pt[1] * boxH,
+          r: Math.max(2.6, Math.min(3.8, CW / (155 * dpr))) * dpr,
+          pulseOffset: k * 0.8 + p * 0.4
+        });
       }
 
-      // Crear líneas de la letra
       for (let l = 0; l < def.lines.length; l++) {
         const pair = def.lines[l];
         constellationLines.push({
-          letterIndex: k,
           from: globalStarOffset + pair[0],
           to: globalStarOffset + pair[1]
         });
@@ -240,77 +222,58 @@
   }
 
   function drawConstellation() {
+    cCtx.clearRect(0, 0, CW, CH);
     if (constellationProgress <= 0) return;
 
     const totalStars = constellationStars.length;
     const activeStarCount = Math.floor(constellationProgress * totalStars);
 
-    // 1. Dibujar líneas de conexión
-    ctx.lineWidth = 1.8 * dpr;
-    ctx.lineCap = 'round';
+    cCtx.lineWidth = Math.max(1.3, CW / (320 * dpr)) * dpr;
+    cCtx.lineCap = 'round';
 
     for (let i = 0; i < constellationLines.length; i++) {
       const line = constellationLines[i];
       const starA = constellationStars[line.from];
       const starB = constellationStars[line.to];
 
-      // La línea solo se dibuja si ambas estrellas están activas en la secuencia
-      const maxIdx = Math.max(line.from, line.to);
-      if (maxIdx <= activeStarCount) {
+      if (Math.max(line.from, line.to) <= activeStarCount) {
         const isHovered = (hoveredConstellationStar === line.from || hoveredConstellationStar === line.to);
 
-        ctx.strokeStyle = isHovered ? 'rgba(255, 235, 180, 0.95)' : 'rgba(249, 197, 209, 0.75)';
-        ctx.shadowColor = isHovered ? 'rgba(223, 178, 90, 0.9)' : 'rgba(212, 130, 154, 0.6)';
-        ctx.shadowBlur = isHovered ? 14 : 7;
+        cCtx.strokeStyle = isHovered ? 'rgba(255, 235, 180, 0.95)' : 'rgba(249, 197, 209, 0.78)';
+        cCtx.shadowColor = isHovered ? 'rgba(223, 178, 90, 0.9)' : 'rgba(212, 130, 154, 0.6)';
+        cCtx.shadowBlur = isHovered ? 12 : 6;
 
-        ctx.beginPath();
-        ctx.moveTo(starA.x, starA.y);
-        ctx.lineTo(starB.x, starB.y);
-        ctx.stroke();
+        cCtx.beginPath();
+        cCtx.moveTo(starA.x, starA.y);
+        cCtx.lineTo(starB.x, starB.y);
+        cCtx.stroke();
 
-        ctx.shadowBlur = 0;
+        cCtx.shadowBlur = 0;
       }
     }
 
-    // 2. Dibujar estrellas de la constelación
     for (let i = 0; i < totalStars; i++) {
       if (i <= activeStarCount) {
         const s = constellationStars[i];
         const isHovered = (hoveredConstellationStar === i);
 
-        // Pulso cósmico suave
-        const pulse = Math.sin(time * 3 + s.pulseOffset) * 0.25 + 1;
-        const currentR = s.r * pulse * (isHovered ? 1.6 : 1);
+        const pulse = prefersReducedMotion ? 1 : (Math.sin(time * 3 + s.pulseOffset) * 0.22 + 1);
+        const currentR = s.r * pulse * (isHovered ? 1.55 : 1);
 
-        // Halo de la estrella
-        const haloR = currentR * (isHovered ? 5 : 3.5);
-        const haloGrad = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, haloR);
-        haloGrad.addColorStop(0, isHovered ? 'rgba(255, 240, 200, 0.9)' : 'rgba(249, 197, 209, 0.85)');
+        const haloR = currentR * (isHovered ? 4.8 : 3.4);
+        const haloGrad = cCtx.createRadialGradient(s.x, s.y, 0, s.x, s.y, haloR);
+        haloGrad.addColorStop(0, isHovered ? 'rgba(255, 240, 200, 0.92)' : 'rgba(249, 197, 209, 0.85)');
         haloGrad.addColorStop(0.5, 'rgba(212, 130, 154, 0.35)');
         haloGrad.addColorStop(1, 'rgba(180, 100, 220, 0)');
-        ctx.fillStyle = haloGrad;
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, haloR, 0, Math.PI * 2);
-        ctx.fill();
+        cCtx.fillStyle = haloGrad;
+        cCtx.beginPath();
+        cCtx.arc(s.x, s.y, haloR, 0, Math.PI * 2);
+        cCtx.fill();
 
-        // Núcleo brillante de diamante/estrella
-        ctx.fillStyle = '#ffffff';
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, currentR, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Pequeño brillo estelar en cruz en estrellas destacadas
-        if (isHovered || pulse > 1.15) {
-          ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
-          ctx.lineWidth = 1 * dpr;
-          const crossLen = currentR * 2.2;
-          ctx.beginPath();
-          ctx.moveTo(s.x - crossLen, s.y);
-          ctx.lineTo(s.x + crossLen, s.y);
-          ctx.moveTo(s.x, s.y - crossLen);
-          ctx.lineTo(s.x, s.y + crossLen);
-          ctx.stroke();
-        }
+        cCtx.fillStyle = '#ffffff';
+        cCtx.beginPath();
+        cCtx.arc(s.x, s.y, currentR, 0, Math.PI * 2);
+        cCtx.fill();
       }
     }
   }
@@ -323,22 +286,22 @@
   function spawnShootingStar() {
     if (!isCosmosActive) return;
 
-    // Colores cálidos y románticos para las estelas
     const trailColors = [
-      { r: 255, g: 220, b: 140 }, // Oro cálido
-      { r: 249, g: 197, b: 209 }, // Rosa pastel
-      { r: 212, g: 130, b: 154 }, // Rosa empolvado
-      { r: 200, g: 160, b: 255 }  // Lavanda celestial
+      { r: 255, g: 220, b: 140 },
+      { r: 249, g: 197, b: 209 },
+      { r: 212, g: 130, b: 154 },
+      { r: 200, g: 160, b: 255 }
     ];
     const pickedColor = trailColors[Math.floor(Math.random() * trailColors.length)];
 
-    // Ángulo diagonal natural (30 a 50 grados hacia abajo y a la derecha o izquierda)
-    const direction = Math.random() < 0.8 ? 1 : -1;
-    const angle = (Math.PI / 4) + (Math.random() * 0.3 - 0.15);
-    const speed = (Math.random() * 6 + 12) * dpr;
+    // Trayectorias contenidas dentro de la pantalla tanto en móvil como en escritorio
+    const direction = Math.random() < 0.7 ? 1 : -1;
+    const angle = (Math.PI / 4) + (Math.random() * 0.24 - 0.12);
+    const isMobile = window.innerWidth < 600;
+    const speed = (isMobile ? (Math.random() * 4 + 7) : (Math.random() * 6 + 11)) * dpr;
 
-    const startX = direction === 1 ? Math.random() * (W * 0.7) : W * 0.3 + Math.random() * (W * 0.7);
-    const startY = Math.random() * (H * 0.45);
+    const startX = direction === 1 ? (W * 0.12 + Math.random() * W * 0.48) : (W * 0.4 + Math.random() * W * 0.48);
+    const startY = H * 0.08 + Math.random() * (H * 0.32);
 
     const msg = SHOOTING_MESSAGES[messageIndex % SHOOTING_MESSAGES.length];
     messageIndex++;
@@ -348,15 +311,14 @@
       y: startY,
       vx: Math.cos(angle) * speed * direction,
       vy: Math.sin(angle) * speed,
-      length: (Math.random() * 60 + 90) * dpr,
+      length: (isMobile ? 45 + Math.random() * 35 : 65 + Math.random() * 55) * dpr,
       color: pickedColor,
       life: 0,
-      maxLife: Math.floor(Math.random() * 25 + 55),
+      maxLife: Math.floor(Math.random() * 20 + 48),
       message: msg,
       paused: false
     });
 
-    // Mostrar el mensaje en la tarjeta de forma delicada
     showShootingMessage(msg);
   }
 
@@ -368,10 +330,12 @@
     if (cardDismissTimer) clearTimeout(cardDismissTimer);
     cardDismissTimer = setTimeout(function () {
       shootingCard.classList.remove('is-visible');
-    }, 7000);
+    }, 8000);
   }
 
   function updateAndDrawShootingStars() {
+    if (prefersReducedMotion) return;
+
     for (let i = shootingStars.length - 1; i >= 0; i--) {
       const s = shootingStars[i];
 
@@ -382,12 +346,12 @@
       }
 
       const progress = s.life / s.maxLife;
-      const alpha = Math.sin(progress * Math.PI); // Aparece y desaparece suavemente
+      const alpha = Math.sin(progress * Math.PI);
 
       if (alpha > 0) {
-        // Estela con gradiente
-        const tailX = s.x - (s.vx / Math.hypot(s.vx, s.vy)) * s.length;
-        const tailY = s.y - (s.vy / Math.hypot(s.vx, s.vy)) * s.length;
+        const mag = Math.hypot(s.vx, s.vy) || 1;
+        const tailX = s.x - (s.vx / mag) * s.length;
+        const tailY = s.y - (s.vy / mag) * s.length;
 
         const grad = ctx.createLinearGradient(s.x, s.y, tailX, tailY);
         grad.addColorStop(0, `rgba(255, 255, 255, ${alpha * 0.95})`);
@@ -402,7 +366,6 @@
         ctx.lineTo(tailX, tailY);
         ctx.stroke();
 
-        // Cabeza brillante de la estrella
         const headGrad = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, 8 * dpr);
         headGrad.addColorStop(0, 'rgba(255, 255, 255, 1)');
         headGrad.addColorStop(0.5, `rgba(${s.color.r}, ${s.color.g}, ${s.color.b}, ${alpha})`);
@@ -419,8 +382,8 @@
     }
   }
 
-  // Intervalo natural para estrellas fugaces (cada 6.5 a 10 segundos)
   function scheduleNextShootingStar() {
+    if (prefersReducedMotion) return;
     const delay = Math.random() * 3500 + 6500;
     setTimeout(function () {
       if (isCosmosActive) {
@@ -437,15 +400,21 @@
     isCosmosActive = true;
     introScreen.classList.add('is-hidden');
 
-    // 1. Revelar fotografía de Danny
     setTimeout(function () {
       if (portraitContainer) portraitContainer.classList.add('is-visible');
-    }, 600);
+    }, prefersReducedMotion ? 50 : 450);
 
-    // 2. Animar progresivamente la construcción de la constelación DANNY
+    if (prefersReducedMotion) {
+      constellationProgress = 1;
+      drawConstellation();
+      if (constellationCaption) constellationCaption.classList.add('is-visible');
+      showShootingMessage(SHOOTING_MESSAGES[0]);
+      return;
+    }
+
     setTimeout(function () {
       const startTime = performance.now();
-      const duration = 4800; // 4.8 segundos de construcción progresiva
+      const duration = 4200;
 
       function stepConstellation(now) {
         const elapsed = now - startTime;
@@ -455,28 +424,24 @@
         if (progress < 1) {
           requestAnimationFrame(stepConstellation);
         } else {
-          isConstellationComplete = true;
-          // Mostrar leyenda de la constelación y barra inferior
           if (constellationCaption) constellationCaption.classList.add('is-visible');
-          if (bottomBar) bottomBar.classList.add('is-visible');
-
-          // Primera estrella fugaz de bienvenida
-          setTimeout(spawnShootingStar, 1200);
+          setTimeout(spawnShootingStar, 900);
           scheduleNextShootingStar();
         }
       }
 
       requestAnimationFrame(stepConstellation);
-    }, 1400);
+    }, 1000);
   }
 
   /* ======================================================================
-     6. HIT TESTING E INTERACTIVIDAD
+     6. INTERACTIVIDAD EN ESCRITORIO Y TÁCTIL
      ====================================================================== */
   function hitTestConstellationStar(clientX, clientY) {
-    const cx = clientX * dpr;
-    const cy = clientY * dpr;
-    const threshold = 18 * dpr;
+    const rect = constCanvas.getBoundingClientRect();
+    const cx = (clientX - rect.left) * dpr;
+    const cy = (clientY - rect.top) * dpr;
+    const threshold = 24 * dpr;
 
     for (let i = 0; i < constellationStars.length; i++) {
       const s = constellationStars[i];
@@ -489,73 +454,41 @@
     return -1;
   }
 
-  function hitTestShootingStar(clientX, clientY) {
-    const cx = clientX * dpr;
-    const cy = clientY * dpr;
-    const threshold = 35 * dpr;
-
-    for (let i = 0; i < shootingStars.length; i++) {
-      const s = shootingStars[i];
-      const dx = cx - s.x;
-      const dy = cy - s.y;
-      if (dx * dx + dy * dy <= threshold * threshold) {
-        return i;
-      }
-    }
-    return -1;
-  }
-
-  canvas.addEventListener('mousemove', function (e) {
+  constCanvas.addEventListener('mousemove', function (e) {
     if (!isCosmosActive) return;
     const starIdx = hitTestConstellationStar(e.clientX, e.clientY);
     hoveredConstellationStar = starIdx;
-    canvas.style.cursor = (starIdx >= 0) ? 'pointer' : 'default';
+    constCanvas.style.cursor = starIdx >= 0 ? 'pointer' : 'default';
   });
 
-  canvas.addEventListener('click', function (e) {
+  constCanvas.addEventListener('click', function (e) {
     if (!isCosmosActive) return;
-
-    // Verificar si tocó una estrella fugaz
-    const shootIdx = hitTestShootingStar(e.clientX, e.clientY);
-    if (shootIdx >= 0) {
-      const s = shootingStars[shootIdx];
-      s.paused = true;
-      showShootingMessage(s.message);
-      return;
-    }
-
-    // Verificar si tocó una estrella de la constelación
     const starIdx = hitTestConstellationStar(e.clientX, e.clientY);
     if (starIdx >= 0) {
       hoveredConstellationStar = starIdx;
-      // Pequeño pulso en las estrellas
       constellationStars[starIdx].pulseOffset += 1.5;
     }
   });
 
-  canvas.addEventListener('touchstart', function (e) {
+  constCanvas.addEventListener('touchstart', function (e) {
     if (!isCosmosActive || e.touches.length !== 1) return;
     const touch = e.touches[0];
-
-    const shootIdx = hitTestShootingStar(touch.clientX, touch.clientY);
-    if (shootIdx >= 0) {
-      const s = shootingStars[shootIdx];
-      s.paused = true;
-      showShootingMessage(s.message);
-      return;
-    }
-
     const starIdx = hitTestConstellationStar(touch.clientX, touch.clientY);
     if (starIdx >= 0) {
       hoveredConstellationStar = starIdx;
+      constellationStars[starIdx].pulseOffset += 1.5;
     }
   }, { passive: true });
 
-  /* ======================================================================
-     7. EVENTOS Y MODAL
-     ====================================================================== */
   if (btnDiscover) {
     btnDiscover.addEventListener('click', startCosmicExperience);
+  }
+
+  if (btnWishStar) {
+    btnWishStar.addEventListener('click', function () {
+      if (!isCosmosActive) return;
+      spawnShootingStar();
+    });
   }
 
   if (starCardClose) {
@@ -564,51 +497,8 @@
     });
   }
 
-  function openCosmicModal() {
-    if (cosmosModal) {
-      cosmosModal.classList.add('is-open');
-      cosmosModal.setAttribute('aria-hidden', 'false');
-    }
-  }
-
-  function closeCosmicModal() {
-    if (cosmosModal) {
-      cosmosModal.classList.remove('is-open');
-      cosmosModal.setAttribute('aria-hidden', 'true');
-    }
-  }
-
-  if (btnFinalMessage) {
-    btnFinalMessage.addEventListener('click', openCosmicModal);
-  }
-
-  if (modalCloseBtn) {
-    modalCloseBtn.addEventListener('click', closeCosmicModal);
-  }
-
-  if (btnCloseModal) {
-    btnCloseModal.addEventListener('click', closeCosmicModal);
-  }
-
-  if (cosmosModal) {
-    cosmosModal.addEventListener('click', function (e) {
-      if (e.target === cosmosModal) closeCosmicModal();
-    });
-  }
-
-  // Tecla Escape para cerrar modal o volver al calendario
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') {
-      if (cosmosModal && cosmosModal.classList.contains('is-open')) {
-        closeCosmicModal();
-      } else {
-        window.location.href = 'calendario.html';
-      }
-    }
-  });
-
   /* ======================================================================
-     8. RESIZE Y BUCLE PRINCIPAL
+     7. RESIZE Y BUCLE PRINCIPAL
      ====================================================================== */
   function resize() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -619,6 +509,12 @@
     canvas.height = H;
     canvas.style.width = window.innerWidth + 'px';
     canvas.style.height = window.innerHeight + 'px';
+
+    const stageRect = constStage.getBoundingClientRect();
+    CW = Math.max(260, stageRect.width) * dpr;
+    CH = Math.max(80, stageRect.height) * dpr;
+    constCanvas.width = CW;
+    constCanvas.height = CH;
 
     initBackgroundStars();
     buildConstellationLayout();
@@ -631,25 +527,26 @@
     time += 0.016;
 
     ctx.clearRect(0, 0, W, H);
-
-    // Fondo cósmico profundo
     ctx.fillStyle = '#03030a';
     ctx.fillRect(0, 0, W, H);
 
     drawNebulae();
     drawBackgroundStars();
-    drawConstellation();
     updateAndDrawShootingStars();
+    drawConstellation();
 
-    animId = requestAnimationFrame(render);
+    if (!prefersReducedMotion) {
+      animId = requestAnimationFrame(render);
+    }
   }
 
-  animId = requestAnimationFrame(render);
+  render();
 
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) {
-      cancelAnimationFrame(animId);
-    } else {
+      if (animId) cancelAnimationFrame(animId);
+      animId = null;
+    } else if (!prefersReducedMotion && !animId) {
       animId = requestAnimationFrame(render);
     }
   });

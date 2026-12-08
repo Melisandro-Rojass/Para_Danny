@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Día 8 — La constelación que lleva tu nombre ♡</title>
 
   <!-- Google Fonts -->
@@ -42,93 +42,105 @@
     </div>
   </div>
 
-  <!-- Canvas principal del cielo nocturno y la constelación -->
-  <canvas id="cosmos-canvas"></canvas>
+  <!-- Canvas fijo del cielo nocturno, nebulosas y estrellas fugaces -->
+  <canvas id="cosmos-canvas" aria-hidden="true"></canvas>
 
-  <!-- HUD Superior de navegación y título -->
-  <header class="cosmos-hud-top" id="cosmos-hud-top">
-    <a href="calendario.html" class="cosmos-nav-back" id="btn-back-calendar" aria-label="Volver al calendario">
-      <span aria-hidden="true">←</span>
-      <span>Volver al calendario</span>
-    </a>
-    <div class="cosmos-title-badge">
-      <span class="badge-mini">Día 8</span>
-      <h2 class="cosmos-main-title">La constelación que lleva tu nombre ♡</h2>
-    </div>
-  </header>
+  <!-- Contenido principal adaptable y desplazable -->
+  <main class="cosmos-main" id="cosmos-main">
 
-  <!-- Retrato enmarcado cósmico de Danny -->
-  <div class="cosmos-portrait-container" id="cosmos-portrait-container">
-    <div class="portrait-celestial-glow" aria-hidden="true"></div>
-    <div class="portrait-celestial-ring" aria-hidden="true">
-      <span class="ring-star r-star-1">✦</span>
-      <span class="ring-star r-star-2">★</span>
-      <span class="ring-star r-star-3">✦</span>
-      <span class="ring-star r-star-4">★</span>
-    </div>
-    <div class="portrait-celestial-frame">
-      <img src="assets/images/foto-dia-08.jpg" alt="Danny, la luz más hermosa de mi universo" class="portrait-img"
-        id="portrait-img">
-    </div>
-  </div>
+    <!-- HUD Superior de navegación y título -->
+    <header class="cosmos-hud-top" id="cosmos-hud-top">
+      <a href="calendario.html" class="cosmos-nav-back" id="btn-back-calendar" aria-label="Volver al calendario">
+        <span aria-hidden="true">←</span>
+        <span>Volver al calendario</span>
+      </a>
+      <div class="cosmos-title-badge">
+        <span class="badge-mini">Día 8</span>
+        <h2 class="cosmos-main-title">La constelación que lleva tu nombre ♡</h2>
+      </div>
+    </header>
 
-  <!-- Contenedor del letrero de la constelación una vez completada -->
-  <div class="constellation-caption" id="constellation-caption" aria-live="polite">
-    <p class="caption-text">
-      Hay millones de estrellas en el universo, pero ninguna lleva un nombre tan especial para mí como el tuyo♡
-    </p>
-  </div>
-
-  <!-- Tarjeta flotante para el mensaje de las estrellas fugaces -->
-  <div class="shooting-star-card" id="shooting-star-card" role="status" aria-live="polite">
-    <div class="star-card-header">
-      <span class="star-badge-icon">🌠</span>
-      <span class="star-badge-label">Deseo de estrella fugaz</span>
-    </div>
-    <p class="star-message-text" id="star-message-text">
-      Si pudiera pedirle un deseo al universo, sería seguir encontrando motivos para verte sonreír♡
-    </p>
-    <button class="star-card-close" id="star-card-close" aria-label="Cerrar mensaje">✕</button>
-  </div>
-
-  <!-- Barra de acción inferior con botón de dedicatoria final -->
-  <div class="cosmos-bottom-bar" id="cosmos-bottom-bar">
-    <button class="btn-final-message" id="btn-final-message">
-      <span class="btn-star-icon">✦</span>
-      <span>Un último mensaje para ti ♡</span>
-    </button>
-  </div>
-
-  <!-- Tarjeta Modal con la dedicatoria final completa -->
-  <div class="cosmos-modal-backdrop" id="cosmos-modal" role="dialog" aria-modal="true" aria-hidden="true">
-    <div class="cosmos-modal-card">
-      <button class="modal-close-btn" id="modal-close-btn" aria-label="Cerrar dedicatoria">✕</button>
-
-      <div class="modal-cosmic-icon" aria-hidden="true">✨</div>
-      <span class="modal-cosmic-tag">Para la estrella de mi vida</span>
-      <h3 class="modal-cosmic-title">Entre todas las luces del universo</h3>
-
-      <div class="modal-separator" aria-hidden="true">
-        <span class="sep-line"></span>
-        <span class="sep-star">♡</span>
-        <span class="sep-line"></span>
+    <!-- Retrato enmarcado cósmico de Danny -->
+    <section class="cosmos-sky-section" aria-label="Retrato y constelación de Danny">
+      <div class="cosmos-portrait-container" id="cosmos-portrait-container">
+        <div class="portrait-celestial-glow" aria-hidden="true"></div>
+        <div class="portrait-celestial-ring" aria-hidden="true">
+          <span class="ring-star r-star-1">✦</span>
+          <span class="ring-star r-star-2">★</span>
+          <span class="ring-star r-star-3">✦</span>
+          <span class="ring-star r-star-4">★</span>
+        </div>
+        <div class="portrait-celestial-frame">
+          <img src="assets/images/foto-dia-08.jpg" alt="Danny, la luz más hermosa de mi universo" class="portrait-img"
+            id="portrait-img">
+        </div>
       </div>
 
-      <p class="modal-cosmic-text">
-        <span class="highlight-name">Danny</span>, si alguna vez miras el cielo y te preguntas cuántas estrellas
-        existen, recuerda que ninguna distancia podría hacer que una dejara de brillar de una manera especial para
-        alguien. El universo está lleno de maravillas, de luces que nacen y desaparecen, de historias que jamás
-        conoceremos. Pero entre toda esa inmensidad, yo encontré algo que considero extraordinario: haberte conocido. Si
-        pudiera poner tu nombre entre las estrellas, no sería para que el universo supiera quién eres, sino para que
-        nunca olvides que, para mí, eres alguien verdaderamente especial. Y aunque existieran infinitos cielos, siempre
-        encontraría una forma de reconocer tu luz♡
-      </p>
+      <!-- Escenario proporcional de la constelación DANNY -->
+      <div class="constellation-stage" id="constellation-stage">
+        <canvas id="constellation-canvas" aria-label="Constelación con el nombre DANNY"></canvas>
+      </div>
 
-      <button class="btn-close-modal" id="btn-close-modal">
-        <span>Volver a contemplar el cielo ♡</span>
+      <!-- Contenedor del letrero de la constelación una vez completada -->
+      <div class="constellation-caption" id="constellation-caption" aria-live="polite">
+        <p class="caption-text">
+          Hay millones de estrellas en el universo, pero ninguna lleva un nombre tan especial para mí como el tuyo♡
+        </p>
+      </div>
+    </section>
+
+    <!-- Tarjeta para el mensaje de las estrellas fugaces -->
+    <section class="shooting-star-section" aria-label="Mensajes de estrellas fugaces">
+      <div class="shooting-star-card" id="shooting-star-card" role="status" aria-live="polite">
+        <div class="star-card-header">
+          <span class="star-badge-icon">🌠</span>
+          <span class="star-badge-label">Deseo de estrella fugaz</span>
+        </div>
+        <p class="star-message-text" id="star-message-text">
+          Si pudiera pedirle un deseo al universo, sería seguir encontrando motivos para verte sonreír♡
+        </p>
+        <button class="star-card-close" id="star-card-close" aria-label="Cerrar mensaje">✕</button>
+      </div>
+
+      <button type="button" class="btn-wish-star" id="btn-wish-star">
+        <span aria-hidden="true">🌠</span>
+        <span>Pedir otro deseo a una estrella fugaz</span>
       </button>
-    </div>
-  </div>
+    </section>
+
+    <!-- Dedicatoria completa integrada al final de la página -->
+    <section class="cosmos-dedication-section" id="cosmos-dedication-section" aria-label="Dedicatoria final">
+      <article class="cosmos-dedication-card">
+        <div class="dedication-stars-decor" aria-hidden="true">✦ ✧ ♡ ✧ ✦</div>
+        <span class="modal-cosmic-tag">Para la estrella de mi vida</span>
+        <h3 class="modal-cosmic-title">Entre todas las luces del universo</h3>
+
+        <div class="modal-separator" aria-hidden="true">
+          <span class="sep-line"></span>
+          <span class="sep-star">♡</span>
+          <span class="sep-line"></span>
+        </div>
+
+        <p class="modal-cosmic-text">
+          <span class="highlight-name">Danny</span>, si alguna vez miras el cielo y te preguntas cuántas estrellas
+          existen, recuerda que ninguna distancia podría hacer que una dejara de brillar de una manera especial para
+          alguien. El universo está lleno de maravillas, de luces que nacen y desaparecen, de historias que jamás
+          conoceremos. Pero entre toda esa inmensidad, yo encontré algo que considero extraordinario: haberte conocido. Si
+          pudiera poner tu nombre entre las estrellas, no sería para que el universo supiera quién eres, sino para que
+          nunca olvides que, para mí, eres alguien verdaderamente especial. Y aunque existieran infinitos cielos, siempre
+          encontraría una forma de reconocer tu luz♡
+        </p>
+
+        <div class="dedication-footer-actions">
+          <a href="calendario.html" class="btn-back-bottom">
+            <span aria-hidden="true">←</span>
+            <span>Volver al calendario ♡</span>
+          </a>
+        </div>
+      </article>
+    </section>
+
+  </main>
 
   <!-- Script del Día 8 -->
   <script src="js/dia-08.js"></script>
