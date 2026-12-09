@@ -5,11 +5,11 @@
  * Motor cinemático de amanecer marítimo estilo anime japonés (Canvas 2D):
  *  - Cielo con transición cromática de 4 fases (madrugada, primeros colores, sol, amanecer completo).
  *  - Nubes volumétricas anime iluminadas desde el horizonte.
- *  - Sol naciente con reflejo de luz dorada (minamo / komorebi) sobre las olas.
+ *  - Sol naciente proporcional y reflejo de luz dorada sobre las olas.
  *  - Océano en perspectiva con rompientes rítmicas y arena húmeda reflectante.
- *  - Dos conjuntos de huellas caminando juntas hacia la orilla.
+ *  - Dos conjuntos de huellas adaptadas a pantalla caminando juntas hacia la orilla.
  *  - 4 mensajes románticos traídos por las olas al tocar la playa.
- *  - Síntesis de sonido ambiental opcional con Web Audio API (cero dependencias externas).
+ *  - Síntesis de sonido ambiental opcional con Web Audio API.
  */
 
 (function () {
@@ -19,7 +19,8 @@
      0. REFERENCIAS DOM Y ESTADO GLOBAL
      ====================================================================== */
   const canvas = document.getElementById('sunrise-canvas');
-  if (!canvas) return;
+  const sceneStage = document.getElementById('sunrise-scene-stage');
+  if (!canvas || !sceneStage) return;
   const ctx = canvas.getContext('2d');
 
   const introScreen = document.getElementById('sunrise-intro-screen');
@@ -34,13 +35,6 @@
   const waveCardClose = document.getElementById('wave-card-close');
   const shoreHint = document.getElementById('shore-interaction-hint');
 
-  const bottomBar = document.getElementById('sunrise-bottom-bar');
-  const btnFinalWish = document.getElementById('btn-final-wish');
-
-  const sunriseModal = document.getElementById('sunrise-modal');
-  const modalCloseBtn = document.getElementById('modal-close-btn');
-  const btnCloseModal = document.getElementById('btn-close-modal');
-
   const btnSoundToggle = document.getElementById('btn-sound-toggle');
   const soundIcon = document.getElementById('sound-icon');
   const soundLabel = document.getElementById('sound-label');
@@ -53,10 +47,13 @@
   let animId = null;
   let time = 0;
 
-  // Estado del amanecer: 0.0 (madrugada) a 1.0 (amanecer pleno)
-  let sunriseProgress = 0.0;
+  // Proporciones equilibradas para vertical y horizontal
+  const HORIZON_RATIO = 0.54;
+  const OCEAN_RATIO = 0.22;
+
+  let sunriseProgress = prefersReducedMotion ? 1.0 : 0.0;
   let isSunrisePlaying = false;
-  let isSunriseCompleted = false;
+  let isSunriseCompleted = prefersReducedMotion;
 
   /* ======================================================================
      1. MENSAJES DE LAS OLAS
@@ -69,8 +66,10 @@
   ];
   let currentWaveMessageIndex = 0;
   let waveCardTimer = null;
+  let waveIntervalId = null;
 
   function showWaveMessage(idx) {
+    if (!waveCard || !waveMessageText) return;
     if (idx === undefined) {
       idx = currentWaveMessageIndex % WAVE_MESSAGES.length;
       currentWaveMessageIndex++;
@@ -116,26 +115,28 @@
   const birds = [];
 
   function initLandscapeAssets() {
-    // 1. Estrellas de madrugada
+    const isMobile = window.innerWidth < 600;
+    const starCount = prefersReducedMotion ? 40 : (isMobile ? 55 : 105);
+
     stars.length = 0;
-    for (let i = 0; i < 110; i++) {
+    for (let i = 0; i < starCount; i++) {
       stars.push({
         x: Math.random() * W,
-        y: Math.random() * (H * 0.55),
-        r: Math.random() * 1.5 + 0.4,
+        y: Math.random() * (H * HORIZON_RATIO * 0.92),
+        r: (Math.random() * 1.4 + 0.4) * dpr,
         baseAlpha: Math.random() * 0.6 + 0.3,
         twinkleSpeed: Math.random() * 2 + 1
       });
     }
 
-    // 2. Nubes volumétricas estilo anime
+    const cloudScaleFactor = isMobile ? 0.68 : 1.0;
     clouds.length = 0;
     const cloudConfigs = [
-      { xRel: 0.15, yRel: 0.28, scale: 1.1, speed: 0.015 },
-      { xRel: 0.45, yRel: 0.20, scale: 1.3, speed: 0.012 },
-      { xRel: 0.78, yRel: 0.25, scale: 1.0, speed: 0.018 },
-      { xRel: 0.92, yRel: 0.38, scale: 0.85, speed: 0.022 },
-      { xRel: 0.05, yRel: 0.42, scale: 0.9, speed: 0.02 }
+      { xRel: 0.15, yRel: 0.27, scale: 1.05 * cloudScaleFactor, speed: 0.015 },
+      { xRel: 0.48, yRel: 0.20, scale: 1.2 * cloudScaleFactor, speed: 0.012 },
+      { xRel: 0.78, yRel: 0.25, scale: 0.95 * cloudScaleFactor, speed: 0.018 },
+      { xRel: 0.92, yRel: 0.36, scale: 0.8 * cloudScaleFactor, speed: 0.022 },
+      { xRel: 0.06, yRel: 0.39, scale: 0.85 * cloudScaleFactor, speed: 0.02 }
     ];
 
     for (let i = 0; i < cloudConfigs.length; i++) {
@@ -145,7 +146,6 @@
         y: c.yRel * H,
         scale: c.scale,
         speed: c.speed,
-        // Estructura de cúmulos redondeados
         puffs: [
           { dx: 0, dy: 0, r: 45 },
           { dx: -35, dy: 10, r: 35 },
@@ -158,15 +158,15 @@
       });
     }
 
-    // 3. Aves lejanas cruzando el cielo matutino
     birds.length = 0;
-    for (let i = 0; i < 5; i++) {
+    const birdCount = isMobile ? 3 : 5;
+    for (let i = 0; i < birdCount; i++) {
       birds.push({
-        xRel: 0.2 + i * 0.04,
+        xRel: 0.2 + i * 0.06,
         yRel: 0.28 + (i % 2) * 0.025,
-        speed: 0.35 + (i * 0.02),
+        speed: 0.35 + i * 0.02,
         wingCycle: i * 0.8,
-        size: 3.5 + (i % 2)
+        size: (isMobile ? 2.8 : 3.5) + (i % 2)
       });
     }
   }
@@ -175,17 +175,9 @@
      4. RENDERIZADO: CIELO, NUBES, SOL Y LUNA
      ====================================================================== */
   function drawSky() {
-    const horizonY = H * 0.58;
-
-    // Gradientes según fase del amanecer
-    // Paletas clave:
-    // P0 (Noche): #040718 -> #091230 -> #14244a
-    // P1 (Primeros colores 0.35): #0e183a -> #3c2452 -> #8d4b76
-    // P2 (Salida del sol 0.65): #1d2c56 -> #7c4675 -> #ff9d71 / #ffe099
-    // P3 (Pleno amanecer 1.0): #3866a6 -> #7ea5d6 -> #ffd8a8 / #fff6d2
+    const horizonY = H * HORIZON_RATIO;
 
     let topColor, midColor, botColor;
-
     if (sunriseProgress < 0.35) {
       const t = sunriseProgress / 0.35;
       topColor = lerpColor('#040718', '#0e183a', t);
@@ -211,12 +203,11 @@
     ctx.fillStyle = skyGrad;
     ctx.fillRect(0, 0, W, horizonY);
 
-    // Estrellas de madrugada (desvanecen al salir el sol)
     const starsAlpha = Math.max(0, 1 - sunriseProgress * 2.5);
     if (starsAlpha > 0.02) {
       for (let i = 0; i < stars.length; i++) {
         const s = stars[i];
-        const tw = Math.sin(time * s.twinkleSpeed) * 0.25 + 0.75;
+        const tw = prefersReducedMotion ? 0.85 : (Math.sin(time * s.twinkleSpeed) * 0.25 + 0.75);
         ctx.fillStyle = `rgba(255, 255, 255, ${s.baseAlpha * tw * starsAlpha})`;
         ctx.beginPath();
         ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
@@ -224,29 +215,25 @@
       }
     }
 
-    // Luna menguante que se oculta suavemente
     const moonAlpha = Math.max(0, 0.85 - sunriseProgress * 2.2);
     if (moonAlpha > 0.02) {
       const moonX = W * 0.82;
       const moonY = H * 0.18;
+      const moonR = Math.min(18, W / (24 * dpr)) * dpr;
       ctx.save();
       ctx.fillStyle = `rgba(255, 250, 235, ${moonAlpha})`;
       ctx.beginPath();
-      ctx.arc(moonX, moonY, 18, 0, Math.PI * 2);
+      ctx.arc(moonX, moonY, moonR, 0, Math.PI * 2);
       ctx.fill();
-      // Muesca para hacerla menguante
       ctx.fillStyle = skyGrad;
       ctx.beginPath();
-      ctx.arc(moonX + 7, moonY - 4, 16, 0, Math.PI * 2);
+      ctx.arc(moonX + moonR * 0.38, moonY - moonR * 0.22, moonR * 0.88, 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
     }
   }
 
   function drawVolumetricClouds() {
-    const horizonY = H * 0.58;
-
-    // Colores de la nube según la luz solar
     let cloudLitColor, cloudShadowColor;
     if (sunriseProgress < 0.35) {
       cloudLitColor = 'rgba(75, 55, 95, 0.75)';
@@ -263,14 +250,13 @@
       const c = clouds[i];
       if (!prefersReducedMotion) {
         c.x += c.speed * dpr;
-        if (c.x > W + 120) c.x = -120;
+        if (c.x > W + 120 * dpr) c.x = -120 * dpr;
       }
 
       ctx.save();
       ctx.translate(c.x, c.y);
       ctx.scale(c.scale * dpr, c.scale * dpr);
 
-      // Dibujar sombra base
       ctx.fillStyle = cloudShadowColor;
       for (let p = 0; p < c.puffs.length; p++) {
         const puff = c.puffs[p];
@@ -279,7 +265,6 @@
         ctx.fill();
       }
 
-      // Dibujar cuerpo iluminado
       ctx.fillStyle = cloudLitColor;
       for (let p = 0; p < c.puffs.length; p++) {
         const puff = c.puffs[p];
@@ -293,20 +278,16 @@
   }
 
   function drawSun() {
-    const horizonY = H * 0.58;
-
-    // El sol empieza a emerger a partir de progreso 0.35
+    const horizonY = H * HORIZON_RATIO;
     if (sunriseProgress < 0.3) return;
 
     const sunFraction = Math.min(1, Math.max(0, (sunriseProgress - 0.3) / 0.65));
     const sunX = W * 0.5;
+    const maxRise = Math.min(H * 0.14, 85 * dpr);
+    const sunY = horizonY + 18 * dpr - sunFraction * maxRise;
+    const sunR = Math.min(Math.min(W, H) * 0.075, (24 + sunFraction * 8) * dpr);
 
-    // Altura del sol: nace justo en el horizonte y asciende
-    const sunY = horizonY + 22 - (sunFraction * 85 * dpr);
-    const sunR = (24 + sunFraction * 8) * dpr;
-
-    // Halos luminosos anime (resplandor circular suave)
-    const glowR = sunR * (3.5 + sunFraction * 2.5);
+    const glowR = sunR * (3.4 + sunFraction * 2.2);
     const glowGrad = ctx.createRadialGradient(sunX, sunY, sunR * 0.4, sunX, sunY, glowR);
     glowGrad.addColorStop(0, 'rgba(255, 245, 200, 0.95)');
     glowGrad.addColorStop(0.35, 'rgba(255, 190, 130, 0.6)');
@@ -318,7 +299,6 @@
     ctx.arc(sunX, sunY, glowR, 0, Math.PI * 2);
     ctx.fill();
 
-    // Disco del sol brillante
     const coreGrad = ctx.createRadialGradient(sunX, sunY, 0, sunX, sunY, sunR);
     coreGrad.addColorStop(0, '#ffffff');
     coreGrad.addColorStop(0.6, '#fff4d6');
@@ -347,7 +327,7 @@
 
       const bx = b.xRel * W;
       const by = b.yRel * H;
-      const wingOffset = Math.sin(time * 5 + b.wingCycle) * 3 * dpr;
+      const wingOffset = prefersReducedMotion ? 0 : Math.sin(time * 5 + b.wingCycle) * 3 * dpr;
 
       ctx.beginPath();
       ctx.moveTo(bx - b.size * 2 * dpr, by + wingOffset);
@@ -359,14 +339,14 @@
   }
 
   /* ======================================================================
-     5. RENDERIZADO: OCÉANO, OLAS Y REFLEJO SOLAR (KOMOREBI / MINAMO)
+     5. RENDERIZADO: OCÉANO, OLAS Y REFLEJO SOLAR
      ====================================================================== */
   function drawOceanAndWaves() {
-    const horizonY = H * 0.58;
-    const oceanHeight = H * 0.22;
+    const horizonY = H * HORIZON_RATIO;
+    const oceanHeight = H * OCEAN_RATIO;
     const shoreBaseY = horizonY + oceanHeight;
+    const isMobile = window.innerWidth < 600;
 
-    // Gradiente del mar en perspectiva
     let seaDeep, seaMid, seaShore;
     if (sunriseProgress < 0.35) {
       seaDeep = '#0a1632';
@@ -388,18 +368,18 @@
     oceanGrad.addColorStop(1, seaShore);
 
     ctx.fillStyle = oceanGrad;
-    ctx.fillRect(0, horizonY, W, oceanHeight + 40);
+    ctx.fillRect(0, horizonY, W, oceanHeight + 40 * dpr);
 
-    // Reflejo dorado del sol sobre el agua (Camino de luz / Minamo)
     if (sunriseProgress > 0.35) {
       const sunFraction = Math.min(1, (sunriseProgress - 0.35) / 0.65);
       const sunX = W * 0.5;
+      const stepY = (isMobile ? 6 : 4) * dpr;
 
       ctx.save();
-      for (let y = horizonY; y < shoreBaseY; y += 4 * dpr) {
+      for (let y = horizonY; y < shoreBaseY; y += stepY) {
         const rowProgress = (y - horizonY) / oceanHeight;
-        const spreadW = (rowProgress * 140 + 20) * dpr;
-        const shimmer = Math.sin(y * 0.2 + time * 3.5) * (15 * dpr);
+        const spreadW = Math.min(W * 0.42, (rowProgress * 130 + 18) * dpr);
+        const shimmer = prefersReducedMotion ? 0 : Math.sin(y * 0.2 + time * 3.5) * (12 * dpr);
 
         const alpha = (1 - rowProgress * 0.4) * sunFraction * 0.85;
         const gradRef = ctx.createRadialGradient(sunX + shimmer * 0.3, y, 0, sunX, y, spreadW);
@@ -408,24 +388,23 @@
         gradRef.addColorStop(1, 'rgba(255, 160, 100, 0)');
 
         ctx.fillStyle = gradRef;
-        ctx.fillRect(sunX - spreadW, y, spreadW * 2, 3.5 * dpr);
+        ctx.fillRect(sunX - spreadW, y, spreadW * 2, stepY);
       }
       ctx.restore();
     }
 
-    // Ondulaciones y crestas de olas suaves en perspectiva
     ctx.save();
-    ctx.strokeStyle = `rgba(255, 255, 255, ${0.25 + sunriseProgress * 0.2})`;
+    ctx.strokeStyle = `rgba(255, 255, 255, ${0.24 + sunriseProgress * 0.2})`;
     ctx.lineWidth = 1.4 * dpr;
 
     for (let layer = 0; layer < 6; layer++) {
       const ly = horizonY + (layer / 6) * oceanHeight;
-      const waveSpeed = (layer + 1) * 1.5;
-      const waveAmp = (layer * 0.8 + 1.2) * dpr;
+      const waveSpeed = (layer + 1) * 1.4;
+      const waveAmp = (layer * 0.75 + 1.1) * dpr;
 
       ctx.beginPath();
-      for (let x = 0; x <= W; x += 15 * dpr) {
-        const offset = Math.sin(x * 0.015 + time * waveSpeed + layer) * waveAmp;
+      for (let x = 0; x <= W; x += 16 * dpr) {
+        const offset = prefersReducedMotion ? 0 : Math.sin(x * 0.015 + time * waveSpeed + layer) * waveAmp;
         if (x === 0) ctx.moveTo(x, ly + offset);
         else ctx.lineTo(x, ly + offset);
       }
@@ -433,19 +412,15 @@
     }
     ctx.restore();
 
-    // Rompiente rítmica en la orilla (ciclo de marea ~6.5s)
-    const waveCycle = (time % 6.5) / 6.5; // 0 a 1
-    // La ola avanza hacia adelante (seno positivo) y se retira suavemente
+    const waveCycle = prefersReducedMotion ? 0.5 : (time % 6.5) / 6.5;
     const waveAdvance = Math.sin(waveCycle * Math.PI);
-    const foamY = shoreBaseY + waveAdvance * (45 * dpr);
+    const foamY = shoreBaseY + waveAdvance * Math.min(H * 0.055, 42 * dpr);
 
-    // Zona de arena mojada dejada por la ola
     ctx.fillStyle = sunriseProgress < 0.5 ? 'rgba(30, 24, 48, 0.4)' : 'rgba(185, 130, 115, 0.35)';
     ctx.beginPath();
-    ctx.ellipse(W * 0.5, shoreBaseY + 22 * dpr, W * 0.55, 35 * dpr, 0, 0, Math.PI * 2);
+    ctx.ellipse(W * 0.5, shoreBaseY + 18 * dpr, W * 0.55, 30 * dpr, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    // Espuma blanca de la ola que rompe
     ctx.save();
     const foamGrad = ctx.createLinearGradient(0, foamY - 12 * dpr, 0, foamY + 6 * dpr);
     foamGrad.addColorStop(0, 'rgba(255, 255, 255, 0)');
@@ -454,14 +429,14 @@
     ctx.fillStyle = foamGrad;
 
     ctx.beginPath();
-    for (let x = 0; x <= W; x += 10 * dpr) {
+    for (let x = 0; x <= W; x += 12 * dpr) {
       const fx = x;
-      const fy = foamY + Math.sin(x * 0.02 + time * 4) * (4 * dpr);
+      const fy = foamY + (prefersReducedMotion ? 0 : Math.sin(x * 0.02 + time * 4) * (3.5 * dpr));
       if (x === 0) ctx.moveTo(fx, fy);
       else ctx.lineTo(fx, fy);
     }
-    ctx.lineTo(W, foamY - 15 * dpr);
-    ctx.lineTo(0, foamY - 15 * dpr);
+    ctx.lineTo(W, foamY - 14 * dpr);
+    ctx.lineTo(0, foamY - 14 * dpr);
     ctx.closePath();
     ctx.fill();
     ctx.restore();
@@ -471,10 +446,9 @@
      6. RENDERIZADO: ARENA DE LA PLAYA Y DOS HUELLAS COMPAÑERAS
      ====================================================================== */
   function drawBeachAndFootprints() {
-    const horizonY = H * 0.58;
-    const shoreBaseY = horizonY + H * 0.22;
+    const horizonY = H * HORIZON_RATIO;
+    const shoreBaseY = horizonY + H * OCEAN_RATIO;
 
-    // Gradiente de la arena según la iluminación del sol
     let sandTop, sandBot;
     if (sunriseProgress < 0.35) {
       sandTop = '#342944';
@@ -483,7 +457,7 @@
       sandTop = '#986b68';
       sandBot = '#6c4b58';
     } else {
-      sandTop = '#f5c6a5'; // Arena dorada cálida anime
+      sandTop = '#f5c6a5';
       sandBot = '#d89c7c';
     }
 
@@ -500,18 +474,17 @@
     ctx.closePath();
     ctx.fill();
 
-    // DOS CONJUNTOS DE HUELLAS CAMINANDO JUNTAS HACIA EL MAR
-    // Caminan desde el primer plano inferior derecho hacia la orilla central
+    // Dos conjuntos de huellas adaptados proporcionalmente al ancho y alto
     const steps = 7;
-    const startX1 = W * 0.72;
-    const startX2 = W * 0.76;
-    const endX1 = W * 0.49;
+    const widthScale = Math.min(1, W / (440 * dpr));
+    const startX1 = W * 0.70;
+    const startX2 = W * 0.75;
+    const endX1 = W * 0.48;
     const endX2 = W * 0.52;
 
-    const startY = H * 0.94;
-    const endY = shoreBaseY + 12 * dpr;
+    const startY = H * 0.92;
+    const endY = shoreBaseY + Math.max(8 * dpr, H * 0.025);
 
-    // Color de las huellas (hundimiento con sombra suave y resplandor al amanecer)
     const shadowColor = sunriseProgress < 0.5 ? 'rgba(25, 18, 38, 0.45)' : 'rgba(120, 65, 50, 0.35)';
     const highlightColor = sunriseProgress < 0.5 ? 'rgba(160, 130, 180, 0.15)' : 'rgba(255, 235, 205, 0.45)';
 
@@ -519,15 +492,13 @@
       const t = i / (steps - 1);
       const isAlt = (i % 2 === 0);
 
-      // Interpolación curva hacia el mar
-      const p1X = lerp(startX1, endX1, t) + (isAlt ? -4 * dpr : 4 * dpr);
+      const p1X = lerp(startX1, endX1, t) + (isAlt ? -3.5 * dpr : 3.5 * dpr);
       const p1Y = lerp(startY, endY, t);
 
-      const p2X = lerp(startX2, endX2, t) + (isAlt ? -4 * dpr : 4 * dpr);
-      const p2Y = lerp(startY, endY, t) + 6 * dpr;
+      const p2X = lerp(startX2, endX2, t) + (isAlt ? -3.5 * dpr : 3.5 * dpr);
+      const p2Y = lerp(startY, endY, t) + 5 * dpr;
 
-      // Escala por perspectiva (más grandes cerca, más pequeñas hacia el horizonte)
-      const scale = lerp(1.2, 0.55, t) * dpr;
+      const scale = lerp(1.1, 0.52, t) * dpr * Math.max(0.75, widthScale);
 
       drawSingleFootprint(p1X, p1Y, scale, -0.15, shadowColor, highlightColor);
       drawSingleFootprint(p2X, p2Y, scale, -0.12, shadowColor, highlightColor);
@@ -540,20 +511,16 @@
     ctx.rotate(angle);
     ctx.scale(scale, scale);
 
-    // Sombra del hundimiento de la huella
     ctx.fillStyle = shadowColor;
 
-    // Planta del pie (forma anatómica delicada en arena)
     ctx.beginPath();
     ctx.ellipse(0, 0, 4.5, 9, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    // Talón
     ctx.beginPath();
     ctx.ellipse(0, 8, 3.8, 5, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    // 5 dedos en arco
     const toes = [
       { dx: -3.5, dy: -10, r: 1.6 },
       { dx: -1.8, dy: -11.5, r: 1.4 },
@@ -568,7 +535,6 @@
       ctx.fill();
     }
 
-    // Borde iluminado superior
     ctx.strokeStyle = highlightColor;
     ctx.lineWidth = 0.8;
     ctx.beginPath();
@@ -579,7 +545,7 @@
   }
 
   /* ======================================================================
-     7. SÍNTESIS DE SONIDO AMBIENTAL (WEB AUDIO API - CERO ARCHIVOS EXTERNOS)
+     7. SÍNTESIS DE SONIDO AMBIENTAL (WEB AUDIO API)
      ====================================================================== */
   let audioCtx = null;
   let isSoundPlaying = false;
@@ -592,8 +558,6 @@
       if (!AudioContext) return false;
 
       audioCtx = new AudioContext();
-
-      // Generador de buffer de ruido blanco/rosa (5 segundos en loop)
       const bufferSize = audioCtx.sampleRate * 4;
       const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
       const output = noiseBuffer.getChannelData(0);
@@ -611,12 +575,10 @@
       whiteNoise.buffer = noiseBuffer;
       whiteNoise.loop = true;
 
-      // Filtro pasa-banda resonante para simular la textura del agua
       const filter = audioCtx.createBiquadFilter();
       filter.type = 'lowpass';
       filter.frequency.setValueAtTime(450, audioCtx.currentTime);
 
-      // Ganancia modulada para el ir y venir de las olas
       waveGainNode = audioCtx.createGain();
       waveGainNode.gain.setValueAtTime(0.01, audioCtx.currentTime);
 
@@ -626,16 +588,13 @@
 
       whiteNoise.start(0);
 
-      // Ciclo continuo de flujo y reflujo de olas
       function waveCycleModulation() {
         if (!isSoundPlaying || !waveGainNode) return;
         const now = audioCtx.currentTime;
-        // La ola se aproxima
         waveGainNode.gain.cancelScheduledValues(now);
         waveGainNode.gain.setValueAtTime(waveGainNode.gain.value, now);
         waveGainNode.gain.linearRampToValueAtTime(0.28, now + 3.2);
         filter.frequency.linearRampToValueAtTime(800, now + 3.2);
-        // La ola rompe y retrocede
         waveGainNode.gain.linearRampToValueAtTime(0.02, now + 6.5);
         filter.frequency.linearRampToValueAtTime(320, now + 6.5);
 
@@ -662,9 +621,7 @@
       soundIcon.textContent = '🔊';
       soundLabel.textContent = 'Silenciar mar';
     } else {
-      if (audioCtx) {
-        audioCtx.suspend();
-      }
+      if (audioCtx) audioCtx.suspend();
       if (soundTimer) clearTimeout(soundTimer);
       isSoundPlaying = false;
       btnSoundToggle.classList.remove('is-playing');
@@ -681,23 +638,33 @@
     isSunrisePlaying = true;
     controlsFloating.classList.add('is-visible');
 
-    // Primera ola con mensaje de bienvenida tras 3 segundos
+    if (prefersReducedMotion) {
+      sunriseProgress = 1.0;
+      updatePhaseLabel();
+      onSunriseCompleted();
+      drawStaticFrame();
+      showWaveMessage(0);
+      return;
+    }
+
     setTimeout(function () {
       showWaveMessage(0);
     }, 3200);
 
-    // Mensajes periódicos cada 14 segundos
-    setInterval(function () {
-      if (isSunrisePlaying) {
-        showWaveMessage();
-      }
-    }, 14000);
+    if (!waveIntervalId) {
+      waveIntervalId = setInterval(function () {
+        if (isSunrisePlaying) {
+          showWaveMessage();
+        }
+      }, 14000);
+    }
   }
 
   function skipToSunriseFull() {
     sunriseProgress = 1.0;
     updatePhaseLabel();
     onSunriseCompleted();
+    if (prefersReducedMotion) drawStaticFrame();
   }
 
   function updatePhaseLabel() {
@@ -716,12 +683,11 @@
   function onSunriseCompleted() {
     if (isSunriseCompleted) return;
     isSunriseCompleted = true;
-    bottomBar.classList.add('is-visible');
     if (btnSkipSunrise) btnSkipSunrise.style.display = 'none';
   }
 
   /* ======================================================================
-     9. EVENTOS, MODAL Y CLICK EN LA ORILLA
+     9. EVENTOS E INTERACCIÓN EN LA ORILLA
      ====================================================================== */
   if (btnStartSunrise) {
     btnStartSunrise.addEventListener('click', startSunriseExperience);
@@ -741,73 +707,44 @@
     });
   }
 
-  // Interacción táctil o con ratón en la orilla
   canvas.addEventListener('click', function (e) {
-    const horizonY = H * 0.58;
-    // Si toca en la zona de la orilla o la arena
-    if (e.clientY * dpr > horizonY + 30 * dpr) {
+    const rect = canvas.getBoundingClientRect();
+    const relY = (e.clientY - rect.top) * dpr;
+    const horizonY = H * HORIZON_RATIO;
+    if (relY > horizonY + 20 * dpr) {
       showWaveMessage();
-    }
-  });
-
-  // Modal final
-  function openSunriseModal() {
-    if (sunriseModal) {
-      sunriseModal.classList.add('is-open');
-      sunriseModal.setAttribute('aria-hidden', 'false');
-    }
-  }
-
-  function closeSunriseModal() {
-    if (sunriseModal) {
-      sunriseModal.classList.remove('is-open');
-      sunriseModal.setAttribute('aria-hidden', 'true');
-    }
-  }
-
-  if (btnFinalWish) {
-    btnFinalWish.addEventListener('click', openSunriseModal);
-  }
-
-  if (modalCloseBtn) {
-    modalCloseBtn.addEventListener('click', closeSunriseModal);
-  }
-
-  if (btnCloseModal) {
-    btnCloseModal.addEventListener('click', closeSunriseModal);
-  }
-
-  if (sunriseModal) {
-    sunriseModal.addEventListener('click', function (e) {
-      if (e.target === sunriseModal) closeSunriseModal();
-    });
-  }
-
-  // Atajo de teclado: Escape
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') {
-      if (sunriseModal && sunriseModal.classList.contains('is-open')) {
-        closeSunriseModal();
-      } else {
-        window.location.href = 'calendario.html';
-      }
     }
   });
 
   /* ======================================================================
      10. RESIZE Y BUCLE PRINCIPAL DE ANIMACIÓN
      ====================================================================== */
+  function drawStaticFrame() {
+    ctx.clearRect(0, 0, W, H);
+    drawSky();
+    drawVolumetricClouds();
+    drawSun();
+    drawSeabirds();
+    drawOceanAndWaves();
+    drawBeachAndFootprints();
+  }
+
   function resize() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
-    W = window.innerWidth * dpr;
-    H = window.innerHeight * dpr;
+    const rect = sceneStage.getBoundingClientRect();
+    const cssW = Math.max(300, rect.width || window.innerWidth);
+    const cssH = Math.max(420, rect.height || window.innerHeight);
+
+    W = Math.floor(cssW * dpr);
+    H = Math.floor(cssH * dpr);
 
     canvas.width = W;
     canvas.height = H;
-    canvas.style.width = window.innerWidth + 'px';
-    canvas.style.height = window.innerHeight + 'px';
+    canvas.style.width = cssW + 'px';
+    canvas.style.height = cssH + 'px';
 
     initLandscapeAssets();
+    if (prefersReducedMotion) drawStaticFrame();
   }
 
   window.addEventListener('resize', resize);
@@ -816,46 +753,36 @@
   function render() {
     time += 0.016;
 
-    // Progresión cinemática del amanecer (~30 segundos de duración)
     if (isSunrisePlaying && sunriseProgress < 1.0) {
-      sunriseProgress = Math.min(1.0, sunriseProgress + (0.016 / 32.0));
+      sunriseProgress = Math.min(1.0, sunriseProgress + 0.016 / 32.0);
       updatePhaseLabel();
       if (sunriseProgress >= 1.0) {
         onSunriseCompleted();
       }
     }
 
-    ctx.clearRect(0, 0, W, H);
+    drawStaticFrame();
 
-    // 1. Cielo y estrellas
-    drawSky();
+    if (!prefersReducedMotion) {
+      animId = requestAnimationFrame(render);
+    }
+  }
 
-    // 2. Nubes volumétricas
-    drawVolumetricClouds();
-
-    // 3. Sol y resplandor
-    drawSun();
-
-    // 4. Aves en la distancia
-    drawSeabirds();
-
-    // 5. Océano, rompiente y reflejo solar
-    drawOceanAndWaves();
-
-    // 6. Playa y dos huellas juntas
-    drawBeachAndFootprints();
-
+  if (prefersReducedMotion) {
+    drawStaticFrame();
+  } else {
     animId = requestAnimationFrame(render);
   }
 
-  animId = requestAnimationFrame(render);
-
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) {
-      cancelAnimationFrame(animId);
+      if (animId) cancelAnimationFrame(animId);
+      animId = null;
       if (audioCtx && isSoundPlaying) audioCtx.suspend();
     } else {
-      animId = requestAnimationFrame(render);
+      if (!prefersReducedMotion && !animId) {
+        animId = requestAnimationFrame(render);
+      }
       if (audioCtx && isSoundPlaying) audioCtx.resume();
     }
   });

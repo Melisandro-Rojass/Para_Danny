@@ -14,14 +14,13 @@
 
 html, body {
   width: 100%;
-  height: 100%;
-  overflow: hidden;
+  min-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  background: #060919;
+  background: linear-gradient(180deg, #060919 0%, #192147 55%, #2b1f40 100%);
   color: #fff6ee;
-  user-select: none;
-  -webkit-user-select: none;
-  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* --------------------------------------------------------------------------
@@ -38,7 +37,7 @@ html, body {
   padding: clamp(1rem, 4vw, 2.5rem);
   opacity: 1;
   visibility: visible;
-  transition: opacity 1.4s cubic-bezier(0.16, 1, 0.3, 1), visibility 1.4s ease;
+  transition: opacity 1.1s cubic-bezier(0.16, 1, 0.3, 1), visibility 1.1s ease;
 }
 
 .sunrise-intro-screen.is-hidden {
@@ -56,7 +55,7 @@ html, body {
   border: 1.5px solid rgba(249, 197, 209, 0.35);
   border-radius: clamp(24px, 4vw, 36px);
   box-shadow: 0 30px 70px -15px rgba(0, 0, 0, 0.8), 0 0 50px rgba(180, 110, 180, 0.2);
-  padding: clamp(2rem, 5vw, 3.25rem) clamp(1.5rem, 5vw, 2.75rem);
+  padding: clamp(1.75rem, 5vw, 3.25rem) clamp(1.25rem, 5vw, 2.75rem);
   text-align: center;
   position: relative;
   overflow: hidden;
@@ -90,7 +89,7 @@ html, body {
 
 .intro-title {
   font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: clamp(1.75rem, 4.5vw, 2.45rem);
+  font-size: clamp(1.7rem, 4.5vw, 2.45rem);
   font-weight: 600;
   font-style: italic;
   color: #fff9f5;
@@ -127,9 +126,9 @@ html, body {
 
 .intro-text {
   font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: clamp(1.15rem, 3.2vw, 1.35rem);
+  font-size: clamp(1.1rem, 3.2vw, 1.35rem);
   font-style: italic;
-  line-height: 1.85;
+  line-height: 1.8;
   color: #e4ddf2;
   margin-bottom: 1.85rem;
 }
@@ -147,7 +146,8 @@ html, body {
   justify-content: center;
   position: relative;
   overflow: hidden;
-  padding: 0.85rem 2.25rem;
+  min-height: 46px;
+  padding: 0.85rem 2.1rem;
   background: linear-gradient(135deg, rgba(249, 160, 130, 0.95) 0%, rgba(212, 130, 154, 0.95) 100%);
   border: 1px solid rgba(255, 255, 255, 0.7);
   border-radius: 999px;
@@ -183,22 +183,37 @@ html, body {
 }
 
 /* --------------------------------------------------------------------------
-   3. CANVAS DEL AMANECER
+   3. CONTENEDOR PRINCIPAL Y ESCENARIO DEL AMANECER
    -------------------------------------------------------------------------- */
+.sunrise-main {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sunrise-scene-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(540px, 92svh, 860px);
+  overflow: hidden;
+}
+
 #sunrise-canvas {
-  position: fixed;
+  position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   z-index: 1;
   display: block;
+  cursor: pointer;
 }
 
 /* --------------------------------------------------------------------------
-   4. HUD SUPERIOR Y CONTROLES
+   4. HUD SUPERIOR (Navegación, Sonido y Título)
    -------------------------------------------------------------------------- */
 .sunrise-hud-top {
-  position: fixed;
+  position: absolute;
   top: 0;
   left: 0;
   right: 0;
@@ -206,15 +221,17 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: clamp(0.75rem, 2vw, 1.25rem) clamp(1rem, 3vw, 2rem);
-  background: linear-gradient(180deg, rgba(6, 9, 25, 0.75) 0%, rgba(6, 9, 25, 0.25) 70%, transparent 100%);
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: clamp(0.75rem, 2vw, 1.25rem) clamp(0.85rem, 3vw, 2rem);
+  background: linear-gradient(180deg, rgba(6, 9, 25, 0.78) 0%, rgba(6, 9, 25, 0.25) 75%, transparent 100%);
   pointer-events: none;
 }
 
 .hud-left {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.55rem;
   pointer-events: auto;
 }
 
@@ -222,7 +239,8 @@ html, body {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.45rem 1.15rem;
+  min-height: 40px;
+  padding: 0.45rem 1.05rem;
   background: rgba(22, 28, 62, 0.8);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
@@ -248,7 +266,8 @@ html, body {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.45rem 1rem;
+  min-height: 40px;
+  padding: 0.45rem 0.95rem;
   background: rgba(22, 28, 62, 0.75);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
@@ -304,22 +323,25 @@ html, body {
    5. CONTROLES FLOTANTES DEL AMANECER
    -------------------------------------------------------------------------- */
 .sunrise-controls-floating {
-  position: fixed;
-  top: clamp(4.5rem, 10vh, 5.5rem);
+  position: absolute;
+  top: clamp(4.75rem, 10vh, 5.5rem);
   left: 50%;
   transform: translateX(-50%);
   z-index: 45;
   display: inline-flex;
   align-items: center;
-  gap: 0.85rem;
-  background: rgba(14, 18, 45, 0.65);
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  max-width: 92%;
+  background: rgba(14, 18, 45, 0.68);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border: 1px solid rgba(249, 197, 209, 0.25);
   border-radius: 999px;
-  padding: 0.35rem 1.15rem;
+  padding: 0.35rem 1rem;
   opacity: 0;
-  transition: opacity 1s ease;
+  transition: opacity 0.8s ease;
   pointer-events: auto;
 }
 
@@ -329,18 +351,19 @@ html, body {
 
 .sunrise-phase-label {
   font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: clamp(0.9rem, 2.2vw, 1.05rem);
+  font-size: clamp(0.88rem, 2.2vw, 1.05rem);
   font-style: italic;
   color: #fed8be;
   text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
 }
 
 .btn-skip-sunrise {
-  background: rgba(249, 160, 130, 0.2);
-  border: 1px solid rgba(249, 160, 130, 0.4);
+  background: rgba(249, 160, 130, 0.22);
+  border: 1px solid rgba(249, 160, 130, 0.45);
   border-radius: 999px;
   color: #fcedd0;
   font-size: 0.75rem;
+  min-height: 30px;
   padding: 0.25rem 0.75rem;
   cursor: pointer;
   transition: all 0.25s ease;
@@ -355,10 +378,10 @@ html, body {
    6. TARJETA FLOTANTE DE MENSAJE DE LAS OLAS
    -------------------------------------------------------------------------- */
 .wave-message-card {
-  position: fixed;
-  bottom: clamp(5.2rem, 12vh, 7.5rem);
+  position: absolute;
+  bottom: clamp(4.2rem, 11vh, 6rem);
   left: 50%;
-  transform: translateX(-50%) translateY(20px);
+  transform: translateX(-50%) translateY(18px);
   z-index: 60;
   width: min(92%, 520px);
   background: rgba(22, 28, 65, 0.88);
@@ -366,11 +389,11 @@ html, body {
   -webkit-backdrop-filter: blur(14px);
   border: 1px solid rgba(249, 197, 209, 0.5);
   border-radius: 22px;
-  padding: 1.1rem 1.45rem;
+  padding: 1rem 2.4rem 1rem 1.35rem;
   box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6), 0 0 30px rgba(249, 160, 130, 0.25);
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.5s ease;
+  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.45s ease;
 }
 
 .wave-message-card.is-visible {
@@ -383,15 +406,15 @@ html, body {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  margin-bottom: 0.45rem;
+  margin-bottom: 0.4rem;
 }
 
 .wave-badge-icon {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
 }
 
 .wave-badge-label {
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -400,9 +423,9 @@ html, body {
 
 .wave-message-text {
   font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: clamp(1.1rem, 2.9vw, 1.32rem);
+  font-size: clamp(1.06rem, 2.8vw, 1.3rem);
   font-style: italic;
-  line-height: 1.7;
+  line-height: 1.65;
   color: #fff9f2;
   margin: 0;
   text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
@@ -410,14 +433,18 @@ html, body {
 
 .wave-card-close {
   position: absolute;
-  top: 0.75rem;
-  right: 0.85rem;
+  top: 0.5rem;
+  right: 0.6rem;
+  min-width: 36px;
+  min-height: 36px;
   background: none;
   border: none;
-  color: rgba(249, 197, 209, 0.7);
-  font-size: 0.85rem;
+  color: rgba(249, 197, 209, 0.75);
+  font-size: 0.95rem;
   cursor: pointer;
-  padding: 0.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   transition: color 0.2s ease;
 }
 
@@ -429,25 +456,27 @@ html, body {
    7. PISTA INTERACTIVA DE LA ORILLA
    -------------------------------------------------------------------------- */
 .shore-interaction-hint {
-  position: fixed;
-  bottom: clamp(1.2rem, 3vh, 2rem);
+  position: absolute;
+  bottom: clamp(1rem, 2.5vh, 1.6rem);
   left: 50%;
   transform: translateX(-50%);
   z-index: 40;
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
-  background: rgba(18, 24, 55, 0.8);
+  justify-content: center;
+  gap: 0.5rem;
+  max-width: 92%;
+  background: rgba(18, 24, 55, 0.82);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border: 1px solid rgba(223, 178, 90, 0.4);
   border-radius: 999px;
-  padding: 0.45rem 1.35rem;
-  font-size: clamp(0.78rem, 2vw, 0.88rem);
+  padding: 0.45rem 1.2rem;
+  font-size: clamp(0.76rem, 2vw, 0.88rem);
   color: #fcedd0;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
   pointer-events: none;
-  white-space: nowrap;
+  text-align: center;
   animation: hintPulse 3.5s ease-in-out infinite;
   transition: opacity 0.5s ease;
 }
@@ -467,115 +496,31 @@ html, body {
 }
 
 /* --------------------------------------------------------------------------
-   8. BARRA INFERIOR DEL DESEO FINAL
+   8. DEDICATORIA COMPLETA AL FINAL DE LA PÁGINA
    -------------------------------------------------------------------------- */
-.sunrise-bottom-bar {
-  position: fixed;
-  bottom: clamp(1.2rem, 3vh, 2rem);
-  right: clamp(1rem, 3vw, 2rem);
-  z-index: 50;
-  opacity: 0;
-  transition: opacity 1s ease;
-}
-
-.sunrise-bottom-bar.is-visible {
-  opacity: 1;
-}
-
-.btn-final-wish {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  padding: 0.7rem 1.6rem;
-  background: linear-gradient(135deg, rgba(249, 160, 130, 0.95) 0%, rgba(212, 130, 154, 0.95) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  border-radius: 999px;
-  color: #ffffff;
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: clamp(0.85rem, 2vw, 0.95rem);
-  font-weight: 500;
-  box-shadow: 0 8px 25px rgba(230, 110, 100, 0.5);
-  cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.btn-final-wish:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 32px rgba(249, 160, 130, 0.7);
-}
-
-.btn-icon {
-  font-size: 1.1rem;
-}
-
-/* --------------------------------------------------------------------------
-   9. MODAL CON EL MENSAJE FINAL
-   -------------------------------------------------------------------------- */
-.sunrise-modal-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 120;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(8, 12, 32, 0.75);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  padding: clamp(1rem, 4vw, 2rem);
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.5s ease;
-}
-
-.sunrise-modal-backdrop.is-open {
-  opacity: 1;
-  visibility: visible;
-}
-
-.sunrise-modal-card {
-  max-width: 600px;
+.sunrise-dedication-section {
   width: 100%;
-  background: linear-gradient(155deg, rgba(28, 22, 54, 0.95) 0%, rgba(20, 16, 42, 0.97) 55%, rgba(38, 24, 52, 0.96) 100%);
-  border: 1.5px solid rgba(249, 197, 209, 0.45);
-  border-radius: clamp(24px, 4vw, 36px);
-  box-shadow: 0 35px 80px -15px rgba(0, 0, 0, 0.85), 0 0 50px rgba(249, 160, 130, 0.25);
-  padding: clamp(1.85rem, 5vw, 2.85rem) clamp(1.4rem, 4.5vw, 2.45rem);
-  text-align: center;
-  position: relative;
-  transform: scale(0.92) translateY(20px);
-  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.sunrise-modal-backdrop.is-open .sunrise-modal-card {
-  transform: scale(1) translateY(0);
-}
-
-.modal-close-btn {
-  position: absolute;
-  top: 1.15rem;
-  right: 1.15rem;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  border: 1px solid rgba(249, 197, 209, 0.4);
-  background: rgba(35, 28, 68, 0.7);
-  color: #fcedd0;
-  font-size: 0.85rem;
-  cursor: pointer;
+  padding: clamp(2rem, 5vw, 3.5rem) clamp(0.9rem, 3.5vw, 1.75rem) clamp(3rem, 6vw, 4.5rem);
+  background: linear-gradient(180deg, rgba(28, 22, 52, 0.96) 0%, rgba(44, 27, 54, 0.98) 55%, #1d1634 100%);
   display: flex;
-  align-items: center;
   justify-content: center;
-  transition: all 0.25s ease;
 }
 
-.modal-close-btn:hover {
-  background: #f9c5d1;
-  color: #1a102a;
-  transform: rotate(90deg);
+.sunrise-dedication-card {
+  max-width: 680px;
+  width: 100%;
+  background: linear-gradient(155deg, rgba(42, 29, 66, 0.78) 0%, rgba(68, 38, 68, 0.65) 55%, rgba(30, 24, 56, 0.82) 100%);
+  border: 1.5px solid rgba(249, 197, 209, 0.4);
+  border-radius: clamp(22px, 4vw, 32px);
+  box-shadow: 0 28px 65px -15px rgba(8, 5, 18, 0.75), 0 0 42px rgba(249, 160, 130, 0.18);
+  padding: clamp(1.85rem, 4.5vw, 2.85rem) clamp(1.25rem, 4.5vw, 2.5rem);
+  text-align: center;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .modal-sunrise-icon {
-  font-size: clamp(2.2rem, 5vw, 2.75rem);
+  font-size: clamp(2rem, 5vw, 2.6rem);
   margin-bottom: 0.45rem;
   filter: drop-shadow(0 0 15px rgba(249, 160, 130, 0.6));
 }
@@ -591,12 +536,12 @@ html, body {
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: #fed4b6;
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.45rem;
 }
 
 .modal-sunrise-title {
   font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: clamp(1.45rem, 3.8vw, 1.95rem);
+  font-size: clamp(1.5rem, 3.8vw, 2rem);
   font-weight: 600;
   font-style: italic;
   color: #fff9f2;
@@ -609,7 +554,7 @@ html, body {
   align-items: center;
   justify-content: center;
   gap: 0.75rem;
-  margin: 0.85rem auto 1.15rem;
+  margin: 0.85rem auto 1.25rem;
   max-width: 220px;
 }
 
@@ -619,52 +564,68 @@ html, body {
 }
 
 .modal-sunrise-body {
-  margin-bottom: 1.45rem;
+  margin-bottom: 1.5rem;
 }
 
 .modal-paragraph {
   font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: clamp(1.15rem, 3.1vw, 1.35rem);
+  font-size: clamp(1.12rem, 3vw, 1.34rem);
   font-style: italic;
   line-height: 1.85;
-  color: #f3ebfa;
-  margin-bottom: 0.95rem;
+  color: #f5ecfa;
+  margin-bottom: 1.05rem;
 }
 
 .modal-paragraph:last-child {
   margin-bottom: 0;
 }
 
-/* Huellas decorativas en el modal */
+.modal-paragraph-closing {
+  margin-top: 1.35rem;
+  padding: 1rem 1.25rem;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(249, 160, 130, 0.14), rgba(249, 197, 209, 0.12));
+  border: 1px solid rgba(254, 212, 182, 0.32);
+  color: #fff6e9;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
 .modal-footprints-decor {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 0.35rem;
-  margin: 1.15rem auto 1.45rem;
+  margin: 1.15rem auto 1.65rem;
   color: #dfb25a;
-  opacity: 0.85;
+  opacity: 0.88;
 }
 
 .footprints-svg {
-  width: 70px;
+  width: 72px;
   height: auto;
   filter: drop-shadow(0 0 6px rgba(223, 178, 90, 0.5));
 }
 
 .footprints-label {
   font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   font-style: italic;
   color: #fcedd0;
 }
 
-.btn-close-modal {
+.dedication-footer-actions {
+  display: flex;
+  justify-content: center;
+}
+
+.btn-back-bottom {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.75rem 2.2rem;
+  gap: 0.5rem;
+  min-height: 46px;
+  padding: 0.8rem 2rem;
   background: linear-gradient(135deg, rgba(249, 160, 130, 0.95) 0%, rgba(212, 130, 154, 0.95) 100%);
   border: 1px solid rgba(255, 255, 255, 0.7);
   border-radius: 999px;
@@ -672,27 +633,24 @@ html, body {
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   font-size: 0.92rem;
   font-weight: 500;
+  text-decoration: none;
   box-shadow: 0 8px 24px rgba(230, 110, 100, 0.45);
-  cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.btn-close-modal:hover {
+.btn-back-bottom:hover {
   transform: translateY(-2px);
   box-shadow: 0 12px 28px rgba(249, 160, 130, 0.65);
 }
 
 /* --------------------------------------------------------------------------
-   10. ACCESIBILIDAD Y RESPONSIVIDAD
+   9. ACCESIBILIDAD Y RESPONSIVIDAD
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   .sunrise-intro-screen,
   .intro-glass-card,
   .wave-message-card,
   .shore-interaction-hint,
-  .sunrise-bottom-bar,
-  .sunrise-modal-backdrop,
-  .sunrise-modal-card,
   .btn-reflection,
   .sep-icon {
     animation: none !important;
@@ -701,6 +659,10 @@ html, body {
 }
 
 @media (max-width: 600px) {
+  .sunrise-scene-stage {
+    height: clamp(500px, 85svh, 700px);
+  }
+
   .hud-left {
     gap: 0.4rem;
   }
@@ -714,32 +676,24 @@ html, body {
   }
 
   .sunrise-controls-floating {
-    top: 4.8rem;
+    top: 4.5rem;
     padding: 0.3rem 0.85rem;
   }
 
   .wave-message-card {
-    bottom: 4.8rem;
-    padding: 0.95rem 1.15rem;
+    bottom: 4.2rem;
+    padding: 0.9rem 2.1rem 0.9rem 1.1rem;
   }
 
   .wave-message-text {
-    font-size: 1.05rem;
+    font-size: 1.04rem;
     line-height: 1.6;
   }
+}
 
-  .sunrise-bottom-bar {
-    bottom: 1rem;
-    right: 50%;
-    transform: translateX(50%);
-  }
-
-  .sunrise-modal-card {
-    padding: 1.65rem 1.15rem;
-  }
-
-  .modal-paragraph {
-    font-size: 1.05rem;
-    line-height: 1.7;
+@media (max-height: 520px) and (orientation: landscape) {
+  .sunrise-scene-stage {
+    min-height: 440px;
+    height: 100svh;
   }
 }
