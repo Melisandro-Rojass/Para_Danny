@@ -58,11 +58,11 @@
     </div>
   </div>
 
-  <!-- PANTALLA 2: Experiencia musical y reproductor multimedia -->
+  <!-- CONTENIDO PRINCIPAL DESPLAZABLE: Reproductor + Dedicatoria final -->
   <main class="page-wrapper music-page-wrapper" id="music-main-wrapper">
     <article class="poem-card music-card" aria-label="Reproductor musical de For You para Danny">
 
-      <!-- Navegación de retorno al calendario -->
+      <!-- Navegación superior -->
       <div class="nav-back-wrapper" style="margin-bottom: 0.75rem;">
         <a href="calendario.html" class="btn-secondary" id="btn-back-calendar">
           <span aria-hidden="true">←</span>
@@ -74,9 +74,9 @@
       <div class="leaf-seal top-left" aria-hidden="true">🍃</div>
       <div class="leaf-seal top-right" aria-hidden="true">🌸</div>
 
-      <!-- Cabecera del reproductor -->
+      <!-- Cabecera de la experiencia -->
       <header class="poem-header">
-        <span class="badge-day-number">Día 10</span>
+        <span class="badge-day-number">Día 10 · Naruto Shippuden</span>
         <h1 class="poem-day-title">Una canción para ti ♡</h1>
         <h2 class="poem-subtitle">Espero te guste, elegida especialmente para ti.</h2>
       </header>
@@ -84,11 +84,10 @@
       <!-- Contenedor del Reproductor Multimedia Romántico -->
       <section class="player-showcase-container" id="player-container">
 
-        <!-- Portada Central Artística con efecto de disco / halo de audio -->
+        <!-- Escenario visual del reproductor / portada -->
         <div class="album-cover-stage" id="cover-stage">
           <div class="cover-audio-ring" id="cover-ring" aria-hidden="true"></div>
 
-          <!-- Marco de la portada -->
           <div class="album-cover-frame" id="cover-frame">
 
             <!-- Elemento de Video (Activo si el archivo es cancion-dia-10.mp4) -->
@@ -99,7 +98,7 @@
 
             <!-- Botón central de reproducción sobre el video -->
             <button class="video-center-play" id="btn-video-center-play" aria-label="Reproducir video de Danny">
-              <span class="video-center-icon">▶</span>
+              <span class="video-center-icon" aria-hidden="true">▶</span>
             </button>
 
             <!-- Elemento de Audio (Activo si el archivo es cancion-dia-10.mp3) -->
@@ -107,14 +106,12 @@
               <source src="assets/music/cancion-dia-10.mp3" type="audio/mpeg">
             </audio>
 
-            <!-- Ilustración Artística de Portada estilo Anime -->
+            <!-- Ilustración Artística de Portada estilo Anime (para modo audio) -->
             <div class="album-artwork" id="album-artwork">
               <div class="artwork-bg-sky" aria-hidden="true"></div>
 
-              <!-- Símbolo sutil de Konoha estilizado en oro -->
               <div class="konoha-crest" aria-hidden="true">
                 <svg viewBox="0 0 100 100" class="konoha-svg">
-                  <!-- Espiral de la hoja -->
                   <path d="M50 20 C65 20, 80 35, 80 50 C80 67, 67 80, 50 80 C33 80, 20 67, 20 50 C20 40, 26 31, 35 25"
                     fill="none" stroke="rgba(223, 178, 90, 0.65)" stroke-width="3" stroke-linecap="round" />
                   <path
@@ -125,7 +122,6 @@
                 </svg>
               </div>
 
-              <!-- Título y detalles de la portada -->
               <div class="artwork-content">
                 <span class="artwork-ending-tag">ENDING 12 · NARUTO SHIPPUDEN</span>
                 <h3 class="artwork-title">For You</h3>
@@ -133,7 +129,6 @@
                 <div class="artwork-heart">♡</div>
               </div>
 
-              <!-- Pétalos decorativos cayendo sobre la portada -->
               <div class="artwork-petals-overlay" aria-hidden="true">
                 <span class="art-petal p1">🌸</span>
                 <span class="art-petal p2">🌸</span>
@@ -163,7 +158,7 @@
         <!-- Barra de Progreso y Tiempo -->
         <div class="progress-container">
           <div class="progress-bar-wrap" id="progress-bar-wrap" role="slider" aria-label="Posición de la canción"
-            tabindex="0">
+            aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
             <div class="progress-bar-bg"></div>
             <div class="progress-bar-fill" id="progress-bar-fill"></div>
             <div class="progress-thumb" id="progress-thumb"></div>
@@ -176,18 +171,15 @@
 
         <!-- Controles de Reproducción -->
         <div class="player-controls-row">
-          <!-- Botón de reiniciar canción -->
           <button class="ctrl-btn btn-restart" id="btn-restart" aria-label="Reiniciar canción" title="Reiniciar">
             <span aria-hidden="true">⏮</span>
           </button>
 
-          <!-- Botón principal Play / Pause -->
           <button class="ctrl-btn btn-play-pause" id="btn-play-pause" aria-label="Reproducir canción"
             title="Reproducir">
             <span class="play-icon" id="play-icon" aria-hidden="true">▶</span>
           </button>
 
-          <!-- Control de Volumen -->
           <div class="volume-control-wrap">
             <button class="ctrl-btn btn-mute" id="btn-mute" aria-label="Silenciar volumen" title="Silenciar">
               <span id="mute-icon" aria-hidden="true">🔊</span>
@@ -196,73 +188,63 @@
               aria-label="Volumen">
           </div>
 
-          <!-- Botón Pantalla Completa (para video) -->
           <button class="ctrl-btn btn-fullscreen" id="btn-fullscreen" aria-label="Pantalla completa"
             title="Pantalla completa" style="display: none;">
             <span aria-hidden="true">⛶</span>
           </button>
         </div>
 
-        <!-- Botón para leer la dedicatoria en cualquier momento -->
-        <div class="manual-words-trigger">
-          <button class="btn-open-words" id="btn-open-words">
-            <span>Unas palabras para ti ♡</span>
-          </button>
-        </div>
-
       </section>
 
-      <!-- Pie de página -->
-      <footer class="card-footer" style="margin-top: 1.5rem;">
+      <footer class="card-footer" style="margin-top: 1.25rem;">
         <p class="dedication-note">Dedicado a ti con todo el cariño de mi corazón.</p>
       </footer>
 
     </article>
+
+    <!-- DEDICATORIA COMPLETA INTEGRADA AL FINAL DE LA PÁGINA -->
+    <section class="music-dedication-section" id="music-dedication-section" aria-label="Dedicatoria musical">
+      <article class="music-dedication-card">
+        <div class="modal-music-icon" aria-hidden="true">🎶</div>
+        <span class="modal-music-tag">For You · Para ti</span>
+        <h3 class="modal-music-title">Unas palabras para ti ♡</h3>
+
+        <div class="modal-separator" aria-hidden="true">
+          <span class="sep-line"></span>
+          <span class="sep-heart">♡</span>
+          <span class="sep-line"></span>
+        </div>
+
+        <div class="modal-music-body">
+          <p class="modal-paragraph">
+            <span class="highlight-name">Danny</span>, espero que hayas disfrutado esta canción tanto como yo disfruté
+            eligiéndola para ti. A veces una melodía puede guardar sentimientos que son difíciles de explicar con
+            palabras. Y aunque esta canción forme parte de una historia que tanto te gusta, hoy quería que tuviera un
+            significado especial para nosotros.
+          </p>
+          <p class="modal-paragraph">
+            Si pudiera regalarte una canción cada vez que quisiera recordarte lo maravillosa que eres, probablemente nunca
+            se me acabarían las melodías. Porque siempre encontraría una nueva forma de dedicarte algo bonito. Gracias por
+            ser esa persona que consigue hacer más especiales incluso los pequeños momentos♡
+          </p>
+        </div>
+
+        <div class="modal-heart-sign" aria-hidden="true">
+          <span>🌸</span>
+          <span class="heart-symbol">♡</span>
+          <span>🍃</span>
+        </div>
+
+        <div class="modal-action-wrap">
+          <a href="calendario.html" class="btn-primary" id="btn-return-calendar-music">
+            <span class="btn-text">Volver al calendario ♡</span>
+            <span class="btn-reflection" aria-hidden="true"></span>
+          </a>
+        </div>
+      </article>
+    </section>
+
   </main>
-
-  <!-- TARJETA MODAL CON EL MENSAJE AL TERMINAR LA CANCIÓN -->
-  <div class="music-modal-backdrop" id="music-modal" role="dialog" aria-modal="true" aria-hidden="true">
-    <div class="music-modal-card">
-      <button class="modal-close-btn" id="modal-close-btn" aria-label="Cerrar dedicatoria">✕</button>
-
-      <div class="modal-music-icon" aria-hidden="true">🎶</div>
-      <span class="modal-music-tag">For You · Para ti</span>
-      <h3 class="modal-music-title">Unas palabras para ti ♡</h3>
-
-      <div class="modal-separator" aria-hidden="true">
-        <span class="sep-line"></span>
-        <span class="sep-heart">♡</span>
-        <span class="sep-line"></span>
-      </div>
-
-      <div class="modal-music-body">
-        <p class="modal-paragraph">
-          <span class="highlight-name">Danny</span>, espero que hayas disfrutado esta canción tanto como yo disfruté
-          eligiéndola para ti. A veces una melodía puede guardar sentimientos que son difíciles de explicar con
-          palabras. Y aunque esta canción forme parte de una historia que tanto te gusta, hoy quería que tuviera un
-          significado especial para nosotros.
-        </p>
-        <p class="modal-paragraph">
-          Si pudiera regalarte una canción cada vez que quisiera recordarte lo maravillosa que eres, probablemente nunca
-          se me acabarían las melodías. Porque siempre encontraría una nueva forma de dedicarte algo bonito. Gracias por
-          ser esa persona que consigue hacer más especiales incluso los pequeños momentos♡
-        </p>
-      </div>
-
-      <div class="modal-heart-sign" aria-hidden="true">
-        <span>🌸</span>
-        <span class="heart-symbol">♡</span>
-        <span>🍃</span>
-      </div>
-
-      <div class="modal-action-wrap">
-        <a href="calendario.html" class="btn-primary" id="btn-return-calendar-music">
-          <span class="btn-text">Volver al calendario ♡</span>
-          <span class="btn-reflection" aria-hidden="true"></span>
-        </a>
-      </div>
-    </div>
-  </div>
 
   <!-- Scripts -->
   <script src="js/dia-10.js"></script>

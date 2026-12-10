@@ -41,10 +41,6 @@
   const currentTimeEl = document.getElementById('current-time');
   const totalDurationEl = document.getElementById('total-duration');
 
-  const btnOpenWords = document.getElementById('btn-open-words');
-  const musicModal = document.getElementById('music-modal');
-  const modalCloseBtn = document.getElementById('modal-close-btn');
-
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   let activeMedia = null;
@@ -63,7 +59,7 @@
     let time = 0;
 
     const particles = [];
-    const PARTICLE_COUNT = 38;
+    const PARTICLE_COUNT = window.innerWidth < 600 ? 18 : 36;
 
     function resizeCanvas() {
       W = window.innerWidth;
@@ -237,6 +233,10 @@
   }
 
   function bindMediaEvents(media) {
+    if (volumeSlider) {
+      media.volume = parseFloat(volumeSlider.value) || 0.8;
+    }
+
     media.addEventListener('loadedmetadata', function () {
       totalDurationEl.textContent = formatTime(media.duration);
     });
@@ -247,6 +247,9 @@
         progressBarFill.style.width = percent + '%';
         progressThumb.style.left = percent + '%';
         currentTimeEl.textContent = formatTime(media.currentTime);
+        if (progressBarWrap) {
+          progressBarWrap.setAttribute('aria-valuenow', String(Math.round(percent)));
+        }
       }
     });
 
@@ -264,12 +267,11 @@
       if (btnVideoCenterPlay) btnVideoCenterPlay.classList.remove('is-playing');
     });
 
-    // Al finalizar la canción, abrir automáticamente la dedicatoria
     media.addEventListener('ended', function () {
       playIcon.textContent = '▶';
+      btnPlayPause.setAttribute('aria-label', 'Reproducir canción');
       if (coverRing) coverRing.classList.remove('is-playing');
       if (btnVideoCenterPlay) btnVideoCenterPlay.classList.remove('is-playing');
-      setTimeout(openMusicModal, 800);
     });
   }
 
@@ -363,35 +365,60 @@
   if (progressBarWrap) {
     progressBarWrap.addEventListener('pointerdown', function (e) {
       isDraggingProgress = true;
+      progressBarWrap.setPointerCapture(e.pointerId);
       seekToPosition(e.clientX);
     });
 
-    window.addEventListener('pointermove', function (e) {
+    progressBarWrap.addEventListener('pointermove', function (e) {
       if (isDraggingProgress) {
         seekToPosition(e.clientX);
       }
     });
 
-    window.addEventListener('pointerup', function () {
+    progressBarWrap.addEventListener('pointerup', function () {
       isDraggingProgress = false;
+    });
+
+    progressBarWrap.addEventListener('pointercancel', function () {
+      isDraggingProgress = false;
+    });
+
+    progressBarWrap.addEventListener('keydown', function (e) {
+      if (!activeMedia || !activeMedia.duration) return;
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        activeMedia.currentTime = Math.min(activeMedia.duration, activeMedia.currentTime + 5);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        activeMedia.currentTime = Math.max(0, activeMedia.currentTime - 5);
+      }
     });
   }
 
   // Pantalla completa (si es video)
   if (btnFullscreen) {
     btnFullscreen.addEventListener('click', function () {
-      if (videoEl) {
-        if (!document.fullscreenElement) {
-          videoEl.requestFullscreen().catch(function () {});
-        } else {
+      if (!videoEl) return;
+      if (document.fullscreenElement || document.webkitFullscreenElement) {
+        if (document.exitFullscreen) {
           document.exitFullscreen();
+        } else if (document.webkitExitFullscreen) {
+          document.webkitExitFullscreen();
         }
+        return;
+      }
+      if (videoEl.requestFullscreen) {
+        videoEl.requestFullscreen().catch(function () {});
+      } else if (videoEl.webkitRequestFullscreen) {
+        videoEl.webkitRequestFullscreen();
+      } else if (videoEl.webkitEnterFullscreen) {
+        videoEl.webkitEnterFullscreen();
       }
     });
   }
 
   /* ======================================================================
-     4. TRANSICIONES Y MODAL DE DEDICATORIA
+     4. TRANSICIONES Y ATAJOS DE TECLADO
      ====================================================================== */
   if (btnStartMusic) {
     btnStartMusic.addEventListener('click', function () {
@@ -399,45 +426,13 @@
     });
   }
 
-  function openMusicModal() {
-    if (musicModal) {
-      musicModal.classList.add('is-open');
-      musicModal.setAttribute('aria-hidden', 'false');
-    }
-  }
-
-  function closeMusicModal() {
-    if (musicModal) {
-      musicModal.classList.remove('is-open');
-      musicModal.setAttribute('aria-hidden', 'true');
-    }
-  }
-
-  if (btnOpenWords) {
-    btnOpenWords.addEventListener('click', openMusicModal);
-  }
-
-  if (modalCloseBtn) {
-    modalCloseBtn.addEventListener('click', closeMusicModal);
-  }
-
-  if (musicModal) {
-    musicModal.addEventListener('click', function (e) {
-      if (e.target === musicModal) closeMusicModal();
-    });
-  }
-
-  // Atajos de teclado: Barra espaciadora para Play/Pause, Escape para cerrar o volver
+  // Atajos de teclado: Barra espaciadora para Play/Pause, Escape para volver
   document.addEventListener('keydown', function (e) {
     if (e.key === ' ' && e.target.tagName !== 'BUTTON' && e.target.tagName !== 'INPUT') {
       e.preventDefault();
       togglePlayPause();
     } else if (e.key === 'Escape') {
-      if (musicModal && musicModal.classList.contains('is-open')) {
-        closeMusicModal();
-      } else {
-        window.location.href = 'calendario.html';
-      }
+      window.location.href = 'calendario.html';
     }
   });
 
