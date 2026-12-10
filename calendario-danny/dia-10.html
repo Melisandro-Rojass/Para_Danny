@@ -90,11 +90,16 @@
 
           <div class="album-cover-frame" id="cover-frame">
 
-            <!-- Elemento de Video (Activo si el archivo es cancion-dia-10.mp4) -->
-            <video id="player-video" class="player-video" playsinline preload="metadata"
-              aria-label="Videoclip de For You — AZU">
-              <source src="assets/music/cancion-dia-10.mp4" type="video/mp4">
+            <!-- Elemento de Video con carga diferida y poster -->
+            <video id="player-video" class="player-video" playsinline preload="none"
+              poster="assets/images/portada-dia-10.jpg" aria-label="Videoclip de For You — AZU">
             </video>
+
+            <!-- Indicador discreto de carga -->
+            <div class="video-loading-indicator" id="video-loading-indicator" hidden aria-live="polite">
+              <span class="loading-spinner" aria-hidden="true"></span>
+              <span class="loading-text">Cargando nuestra canción...</span>
+            </div>
 
             <!-- Botón central de reproducción sobre el video -->
             <button class="video-center-play" id="btn-video-center-play" aria-label="Reproducir video de Danny">
@@ -223,8 +228,10 @@
             significado especial para nosotros.
           </p>
           <p class="modal-paragraph">
-            Si pudiera regalarte una canción cada vez que quisiera recordarte lo maravillosa que eres, probablemente nunca
-            se me acabarían las melodías. Porque siempre encontraría una nueva forma de dedicarte algo bonito. Gracias por
+            Si pudiera regalarte una canción cada vez que quisiera recordarte lo maravillosa que eres, probablemente
+            nunca
+            se me acabarían las melodías. Porque siempre encontraría una nueva forma de dedicarte algo bonito. Gracias
+            por
             ser esa persona que consigue hacer más especiales incluso los pequeños momentos♡
           </p>
         </div>

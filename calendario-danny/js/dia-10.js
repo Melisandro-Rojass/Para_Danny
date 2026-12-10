@@ -34,6 +34,7 @@
   const volumeSlider = document.getElementById('volume-slider');
   const btnFullscreen = document.getElementById('btn-fullscreen');
   const btnVideoCenterPlay = document.getElementById('btn-video-center-play');
+  const videoLoadingIndicator = document.getElementById('video-loading-indicator');
 
   const progressBarWrap = document.getElementById('progress-bar-wrap');
   const progressBarFill = document.getElementById('progress-bar-fill');
@@ -47,6 +48,9 @@
   let isVideoMode = false;
   let isMediaAvailable = false;
   let isDraggingProgress = false;
+  let selectedVideoSrc = null;
+  let hasAssignedVideoSrc = false;
+  let hasTriedFallbackSrc = false;
 
   /* ======================================================================
      1. CANVAS AMBIENTAL: ATARDECER ANIME, SAKURA Y HOJAS DE KONOHA
@@ -181,29 +185,46 @@
     return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
   }
 
-  function setupMediaElements() {
-    const mp4Candidate = 'assets/music/cancion-dia-10.mp4';
-    const mp3Candidate = 'assets/music/cancion-dia-10.mp3';
+  function selectOptimalVideoSource() {
+    const mobileSrc = 'assets/music/cancion-dia-10-mobile.mp4';
+    const desktopSrc = 'assets/music/cancion-dia-10.mp4';
 
-    // Priorizar video MP4 directamente para máxima compatibilidad con file:// y localhost
+    const isMobileDevice = window.innerWidth <= 768 ||
+      /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    const isSlowConnection = conn && (conn.saveData || /^(slow-2g|2g|3g)$/i.test(conn.effectiveType || ''));
+    const canPlayAV1 = videoEl && typeof videoEl.canPlayType === 'function' &&
+      videoEl.canPlayType('video/mp4; codecs="av01.0.04M.08"') !== '';
+
+    if (isMobileDevice || isSlowConnection || !canPlayAV1) {
+      return mobileSrc;
+    }
+    return desktopSrc;
+  }
+
+  function setLoadingState(isLoading) {
+    if (videoLoadingIndicator) {
+      videoLoadingIndicator.hidden = !isLoading;
+    }
+  }
+
+  function setupMediaElements() {
     if (videoEl) {
       isVideoMode = true;
       isMediaAvailable = true;
       activeMedia = videoEl;
+      selectedVideoSrc = selectOptimalVideoSource();
       videoEl.classList.add('is-active');
       if (albumArtwork) albumArtwork.style.display = 'none';
       if (btnFullscreen) btnFullscreen.style.display = 'inline-flex';
+      if (totalDurationEl) totalDurationEl.textContent = '4:13';
       bindMediaEvents(videoEl);
-
-      // Si el video falla (ej. si no existiera), intentar fallback a audio
-      videoEl.addEventListener('error', function () {
-        tryAudioMode();
-      }, { once: true });
     } else {
       tryAudioMode();
     }
 
     function tryAudioMode() {
+      const mp3Candidate = 'assets/music/cancion-dia-10.mp3';
       if (!audioEl) {
         fallbackWaitingNotice();
         return;
@@ -226,10 +247,19 @@
     }
   }
 
+  function ensureVideoSourceLoaded() {
+    if (!videoEl || hasAssignedVideoSrc) return;
+    hasAssignedVideoSrc = true;
+    setLoadingState(true);
+    videoEl.src = selectedVideoSrc || 'assets/music/cancion-dia-10-mobile.mp4';
+    videoEl.load();
+  }
+
   function fallbackWaitingNotice() {
     isMediaAvailable = false;
+    setLoadingState(false);
     if (mediaWaitingNotice) mediaWaitingNotice.style.display = 'flex';
-    if (totalDurationEl) totalDurationEl.textContent = '3:45';
+    if (totalDurationEl) totalDurationEl.textContent = '4:13';
   }
 
   function bindMediaEvents(media) {
@@ -238,7 +268,34 @@
     }
 
     media.addEventListener('loadedmetadata', function () {
-      totalDurationEl.textContent = formatTime(media.duration);
+      if (media.duration && !isNaN(media.duration)) {
+        totalDurationEl.textContent = formatTime(media.duration);
+      }
+    });
+
+    media.addEventListener('waiting', function () {
+      if (hasAssignedVideoSrc) setLoadingState(true);
+    });
+
+    media.addEventListener('canplay', function () {
+      setLoadingState(false);
+    });
+
+    media.addEventListener('playing', function () {
+      setLoadingState(false);
+    });
+
+    media.addEventListener('error', function () {
+      setLoadingState(false);
+      // Si falló la versión desktop, intentar una sola vez la versión H.264 móvil
+      if (isVideoMode && !hasTriedFallbackSrc && selectedVideoSrc !== 'assets/music/cancion-dia-10-mobile.mp4') {
+        hasTriedFallbackSrc = true;
+        selectedVideoSrc = 'assets/music/cancion-dia-10-mobile.mp4';
+        videoEl.src = selectedVideoSrc;
+        videoEl.load();
+        return;
+      }
+      fallbackWaitingNotice();
     });
 
     media.addEventListener('timeupdate', function () {
@@ -261,6 +318,7 @@
     });
 
     media.addEventListener('pause', function () {
+      setLoadingState(false);
       playIcon.textContent = '▶';
       btnPlayPause.setAttribute('aria-label', 'Reproducir canción');
       if (coverRing) coverRing.classList.remove('is-playing');
@@ -268,6 +326,7 @@
     });
 
     media.addEventListener('ended', function () {
+      setLoadingState(false);
       playIcon.textContent = '▶';
       btnPlayPause.setAttribute('aria-label', 'Reproducir canción');
       if (coverRing) coverRing.classList.remove('is-playing');
@@ -282,14 +341,18 @@
      ====================================================================== */
   function togglePlayPause() {
     if (!activeMedia || !isMediaAvailable) {
-      // Si el archivo no está aún en disco, avisar suavemente
-      alert('La canción se reproducirá aquí en cuanto guardes "cancion-dia-10.mp3" o ".mp4" en assets/music/ ♡');
+      fallbackWaitingNotice();
       return;
+    }
+
+    if (isVideoMode && !hasAssignedVideoSrc) {
+      ensureVideoSourceLoaded();
     }
 
     if (activeMedia.paused) {
       activeMedia.play().catch(function (err) {
-        console.warn('Reproducción bloqueada por navegador:', err);
+        setLoadingState(false);
+        console.warn('Reproducción en espera de interacción o red:', err);
       });
     } else {
       activeMedia.pause();
@@ -316,6 +379,9 @@
   if (btnRestart) {
     btnRestart.addEventListener('click', function () {
       if (activeMedia && isMediaAvailable) {
+        if (isVideoMode && !hasAssignedVideoSrc) {
+          ensureVideoSourceLoaded();
+        }
         activeMedia.currentTime = 0;
         activeMedia.play().catch(function () {});
       }
