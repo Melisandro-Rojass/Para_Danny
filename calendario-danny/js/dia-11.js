@@ -16,17 +16,12 @@
   var btnDiscover = document.getElementById('btn-discover-world');
   var mainWrapper = document.getElementById('main-wrapper');
 
-  var coverStage = document.getElementById('cover-stage');
-  var btnRevealVideo = document.getElementById('btn-reveal-video');
-  var coverCustomImg = document.getElementById('mc-cover-custom-img');
-  var coverArtwork = document.getElementById('mc-cover-artwork');
-  var videoUnavailableNotice = document.getElementById('video-unavailable-notice');
-
   var videoStage = document.getElementById('video-stage');
   var playerFrame = document.getElementById('player-frame');
   var videoEl = document.getElementById('mc-video');
   var btnCenterPlay = document.getElementById('btn-center-play');
   var playerUnavailableNotice = document.getElementById('player-unavailable-notice');
+  var videoLoadingIndicator = document.getElementById('video-loading-indicator');
 
   var btnPlayPause = document.getElementById('btn-play-pause');
   var playPauseIcon = document.getElementById('play-pause-icon');
@@ -48,7 +43,9 @@
   var introActive = true;
   var videoAvailable = true;
   var isDraggingProgress = false;
-  var dedicationShown = false;
+  var selectedVideoSrc = null;
+  var hasAssignedVideoSrc = false;
+  var hasTriedFallbackSrc = false;
 
   /* ======================================================================
      1. CANVAS NOCTURNO ESTILO MINECRAFT
@@ -72,7 +69,8 @@
       particles = [];
       terrainBlocks = [];
 
-      var starCount = Math.min(90, Math.floor((W * H) / 14000));
+      var isMobile = W < 600;
+      var starCount = prefersReducedMotion ? 35 : (isMobile ? 48 : 85);
       for (var i = 0; i < starCount; i++) {
         stars.push({
           x: Math.random() * W,
@@ -94,7 +92,8 @@
         });
       }
 
-      for (var p = 0; p < 22; p++) {
+      var particleCount = prefersReducedMotion ? 8 : (isMobile ? 12 : 22);
+      for (var p = 0; p < particleCount; p++) {
         particles.push({
           x: Math.random() * W,
           y: H * (0.2 + Math.random() * 0.75),
@@ -245,35 +244,73 @@
   }
 
   /* ======================================================================
-     2. PORTADA OPCIONAL Y DETECCIÓN DEL VIDEO REAL
+     2. DETECCIÓN DEL VIDEO REAL Y CARGA DIFERIDA
      ====================================================================== */
-  if (coverCustomImg) {
-    coverCustomImg.addEventListener('load', function () {
-      coverCustomImg.hidden = false;
-      if (coverArtwork) coverArtwork.style.display = 'none';
-    });
-    coverCustomImg.addEventListener('error', function () {
-      coverCustomImg.hidden = true;
-      if (coverArtwork) coverArtwork.style.display = 'flex';
-    });
+  function selectOptimalVideoSource() {
+    var mobileSrc = 'assets/videos/video-dia-11-mobile.mp4';
+    var desktopSrc = 'assets/videos/video-dia-11.mp4';
+
+    var isMobileDevice = window.innerWidth <= 768 ||
+      /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+    var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    var isSlowConnection = conn && (conn.saveData || /^(slow-2g|2g|3g)$/i.test(conn.effectiveType || ''));
+
+    return (isMobileDevice || isSlowConnection) ? mobileSrc : desktopSrc;
+  }
+
+  function setLoadingState(isLoading) {
+    if (videoLoadingIndicator) {
+      videoLoadingIndicator.hidden = !isLoading;
+    }
   }
 
   function markVideoUnavailable() {
     videoAvailable = false;
-    if (videoUnavailableNotice) videoUnavailableNotice.hidden = false;
+    setLoadingState(false);
     if (playerUnavailableNotice) playerUnavailableNotice.hidden = false;
     if (btnCenterPlay) btnCenterPlay.classList.add('is-hidden');
   }
 
+  function ensureVideoSourceLoaded() {
+    if (!videoEl || hasAssignedVideoSrc) return;
+    hasAssignedVideoSrc = true;
+    setLoadingState(true);
+    selectedVideoSrc = selectedVideoSrc || selectOptimalVideoSource();
+    videoEl.src = selectedVideoSrc;
+    videoEl.load();
+  }
+
   if (videoEl) {
-    var sourceEl = videoEl.querySelector('source');
-    videoEl.addEventListener('error', markVideoUnavailable, { once: true });
-    if (sourceEl) {
-      sourceEl.addEventListener('error', markVideoUnavailable, { once: true });
-    }
+    selectedVideoSrc = selectOptimalVideoSource();
+    if (totalDurationEl) totalDurationEl.textContent = '0:34';
+
+    videoEl.addEventListener('error', function () {
+      setLoadingState(false);
+      if (!hasTriedFallbackSrc && selectedVideoSrc !== 'assets/videos/video-dia-11-mobile.mp4') {
+        hasTriedFallbackSrc = true;
+        selectedVideoSrc = 'assets/videos/video-dia-11-mobile.mp4';
+        videoEl.src = selectedVideoSrc;
+        videoEl.load();
+        return;
+      }
+      markVideoUnavailable();
+    });
+
+    videoEl.addEventListener('waiting', function () {
+      if (hasAssignedVideoSrc) setLoadingState(true);
+    });
+
+    videoEl.addEventListener('canplay', function () {
+      setLoadingState(false);
+    });
+
+    videoEl.addEventListener('playing', function () {
+      setLoadingState(false);
+    });
+
     videoEl.addEventListener('loadedmetadata', function () {
       videoAvailable = true;
-      if (totalDurationEl) {
+      if (totalDurationEl && videoEl.duration && !isNaN(videoEl.duration)) {
         totalDurationEl.textContent = formatTime(videoEl.duration);
       }
     });
@@ -290,16 +327,6 @@
         introScreen.hidden = true;
         mainWrapper.hidden = false;
       }, prefersReducedMotion ? 20 : 620);
-    });
-  }
-
-  if (btnRevealVideo && coverStage && videoStage) {
-    btnRevealVideo.addEventListener('click', function () {
-      coverStage.classList.add('is-hiding');
-      setTimeout(function () {
-        coverStage.hidden = true;
-        videoStage.hidden = false;
-      }, prefersReducedMotion ? 20 : 480);
     });
   }
 
@@ -322,8 +349,13 @@
 
   function togglePlayPause() {
     if (!videoEl || !videoAvailable) return;
+    if (!hasAssignedVideoSrc) {
+      ensureVideoSourceLoaded();
+    }
     if (videoEl.paused || videoEl.ended) {
-      videoEl.play().catch(function () {});
+      videoEl.play().catch(function () {
+        setLoadingState(false);
+      });
     } else {
       videoEl.pause();
     }
@@ -337,6 +369,7 @@
     });
 
     videoEl.addEventListener('pause', function () {
+      setLoadingState(false);
       if (playPauseIcon) playPauseIcon.textContent = '▶';
       if (btnPlayPause) btnPlayPause.setAttribute('aria-label', 'Reproducir video');
       // Si terminó el video, mantener limpio el último fotograma del corazón iluminado
@@ -353,22 +386,13 @@
       }
     });
 
-    // Momento final: mantener el último fotograma visible y mostrar la dedicatoria debajo
+    // Momento final: mantener visible el último fotograma del corazón iluminado sin reiniciar
     videoEl.addEventListener('ended', function () {
+      setLoadingState(false);
       if (playPauseIcon) playPauseIcon.textContent = '▶';
       if (btnPlayPause) btnPlayPause.setAttribute('aria-label', 'Reproducir video');
       if (btnCenterPlay) btnCenterPlay.classList.add('is-hidden');
       updateProgressUI(100);
-
-      if (!dedicationShown && finalDedicationCard) {
-        dedicationShown = true;
-        setTimeout(function () {
-          finalDedicationCard.hidden = false;
-          if (!prefersReducedMotion) {
-            finalDedicationCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-          }
-        }, 900);
-      }
     });
 
     videoEl.addEventListener('click', togglePlayPause);

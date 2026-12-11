@@ -77,69 +77,19 @@
         </p>
       </header>
 
-      <!-- Escenario 1: Portada de presentación temática Minecraft -->
-      <section class="mc-cover-stage" id="cover-stage" aria-label="Presentación previa al video">
-        <div class="mc-cover-frame">
-          <!-- Imagen opcional portada-dia-11.jpg si el usuario la coloca -->
-          <img src="assets/images/portada-dia-11.jpg" alt="Paisaje nocturno de Minecraft para Danny"
-            class="mc-cover-custom-img" id="mc-cover-custom-img" hidden>
-
-          <!-- Ilustración nocturna estilo Minecraft por defecto -->
-          <div class="mc-cover-artwork" id="mc-cover-artwork">
-            <div class="mc-art-stars" aria-hidden="true">
-              <span class="mc-star s1"></span>
-              <span class="mc-star s2"></span>
-              <span class="mc-star s3"></span>
-              <span class="mc-star s4"></span>
-              <span class="mc-star s5"></span>
-              <span class="mc-star s6"></span>
-            </div>
-
-            <!-- Nubes cúbicas sutiles -->
-            <div class="mc-art-cloud c1" aria-hidden="true"></div>
-            <div class="mc-art-cloud c2" aria-hidden="true"></div>
-
-            <!-- Silueta lejana de corazón hecho con bloques (muy sutil) -->
-            <div class="mc-distant-heart" aria-hidden="true">
-              <svg viewBox="0 0 16 14" class="distant-heart-svg" shape-rendering="crispEdges">
-                <path fill="rgba(246, 184, 204, 0.35)"
-                  d="M2,1 h3 v1 h1 v1 h1 v1 h2 v-1 h1 v-1 h1 v-1 h3 v1 h1 v3 h-1 v2 h-1 v1 h-1 v1 h-1 v1 h-1 v1 h-1 v1 h-2 v-1 h-1 v-1 h-1 v-1 h-1 v-1 h-1 v-1 h-1 v-2 h-1 v-3 h1 z" />
-              </svg>
-            </div>
-
-            <!-- Colinas cúbicas oscuras -->
-            <div class="mc-art-terrain" aria-hidden="true">
-              <div class="mc-block-hill h1"></div>
-              <div class="mc-block-hill h2"></div>
-              <div class="mc-block-hill h3"></div>
-            </div>
-
-            <div class="mc-cover-caption">
-              <span class="mc-cover-tag">UN REGALO HECHO BLOQUE A BLOQUE</span>
-              <p class="mc-cover-sub">Un corazón bajo las estrellas</p>
-            </div>
-          </div>
-
-          <!-- Aviso si el archivo de video no está disponible aún -->
-          <div class="mc-video-unavailable" id="video-unavailable-notice" hidden>
-            <span class="mc-unavailable-icon" aria-hidden="true">✨</span>
-            <p class="mc-unavailable-text">Este pequeño mundo estará disponible muy pronto ♡</p>
-          </div>
-        </div>
-
-        <button type="button" class="mc-btn-primary mc-btn-reveal" id="btn-reveal-video">
-          <span>Ver lo que preparé para ti ♡</span>
-        </button>
-      </section>
-
-      <!-- Escenario 2: Reproductor HTML5 del video original de Minecraft -->
-      <section class="mc-video-stage" id="video-stage" hidden aria-label="Reproductor del video de Minecraft">
+      <!-- Reproductor HTML5 del video original de Minecraft (listo para darle Play) -->
+      <section class="mc-video-stage" id="video-stage" aria-label="Reproductor del video de Minecraft">
         <div class="mc-player-frame" id="player-frame">
           <div class="mc-video-viewport">
-            <video id="mc-video" class="mc-video" playsinline preload="metadata"
-              aria-label="Video de Minecraft para Danny">
-              <source src="assets/videos/video-dia-11.mp4" type="video/mp4">
+            <video id="mc-video" class="mc-video" playsinline preload="none"
+              poster="assets/images/portada-dia-11.jpg" aria-label="Video de Minecraft para Danny">
             </video>
+
+            <!-- Indicador discreto de carga -->
+            <div class="mc-loading-indicator" id="video-loading-indicator" hidden aria-live="polite">
+              <span class="mc-loading-spinner" aria-hidden="true"></span>
+              <span class="mc-loading-text">Cargando este pequeño mundo...</span>
+            </div>
 
             <!-- Botón central de play (desaparece al reproducir) -->
             <button type="button" class="mc-center-play" id="btn-center-play" aria-label="Reproducir video">
@@ -198,9 +148,8 @@
         </div>
       </section>
 
-      <!-- Escenario 3: Dedicatoria final que aparece debajo del reproductor al terminar el video -->
-      <section class="mc-final-dedication" id="final-dedication-card" hidden aria-live="polite"
-        aria-label="Dedicatoria final">
+      <!-- Escenario 3: Dedicatoria final siempre visible debajo del reproductor -->
+      <section class="mc-final-dedication" id="final-dedication-card" aria-label="Dedicatoria final">
         <div class="mc-dedication-divider" aria-hidden="true">
           <svg viewBox="0 0 16 14" class="pixel-heart-small" shape-rendering="crispEdges">
             <path fill="#e48ba8"
@@ -208,21 +157,23 @@
           </svg>
         </div>
 
-        <h3 class="mc-final-title">Un corazón hecho para ti ♡</h3>
+        <h3 class="mc-final-title">Un corazón iluminado para ti ♡</h3>
 
         <div class="mc-final-body">
           <p>
-            Danny, este pequeño corazón puede estar hecho de bloques, pero detrás de él hay tiempo, dedicación y muchas
-            ganas de regalarte algo bonito. Quise crear este momento para ti porque, aunque sea dentro de un mundo
-            virtual, quería que tuvieras un detalle que naciera de mí y que pudiera sacarte una sonrisa.
+            Danny, hoy quise regalarte un momento diferente, algo que pudiera hacer con mis propias manos y que tuviera un significado especial para mí. Construí este corazón bloque por bloque y preparé cada fuego artificial imaginando lo bonito que sería iluminar el cielo con algo hecho especialmente para ti.
           </p>
           <p>
-            Cada fuego artificial representa un poquito de la ilusión con la que preparé esto, y ese corazón iluminado
-            es una pequeña forma de mostrarte cuánto cariño quiero compartir contigo.
+            Quizás sean solamente bloques y luces dentro de Minecraft, pero para mí hay algo muy especial en haber dedicado tiempo a crear este pequeño espectáculo pensando en ti. Cada detalle fue preparado con la ilusión de sorprenderte y regalarte un momento que pudiera sacarte una sonrisa.
           </p>
           <p>
-            Quizás Minecraft sea solamente un mundo de bloques para muchos, pero hoy quería convertirlo en un lugar
-            donde pudiera dejarte un pedacito de lo que siento. Espero que este pequeño regalo te haya gustado, Danny♡
+            Me encanta imaginar cómo el cielo se ilumina con cada explosión de colores y cómo, poco a poco, todas esas luces terminan formando parte de este pequeño regalo. Quería que vieras algo bonito, pero sobre todo que supieras que detrás de cada detalle hay alguien que pensó en ti mientras lo preparaba.
+          </p>
+          <p>
+            Y aunque los fuegos artificiales solo duren unos instantes antes de desaparecer en el cielo, la ilusión con la que preparé este momento para ti es algo que quisiera que pudieras sentir en cada segundo.
+          </p>
+          <p>
+            Danny, este corazón se iluminó con fuegos artificiales, pero lo verdaderamente especial fue tener a alguien como tú en quien pensar mientras lo preparaba. Todo este pequeño espectáculo fue para ti, preciosa, porque mereces detalles tan bonitos como la sonrisa que espero que te provoquen. ♡
           </p>
         </div>
 
