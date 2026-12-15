@@ -17,6 +17,10 @@
   var mainWrapper = document.getElementById('bday-main-wrapper');
   var revealSections = document.querySelectorAll('.bday-reveal');
 
+  var btnSecret = document.getElementById('btn-secret-dedication');
+  var secretBtnLabel = document.getElementById('secret-btn-label');
+  var secretPanel = document.getElementById('secret-dedication-panel');
+
   var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ======================================================================
@@ -280,6 +284,17 @@
           revealSections[0].classList.add('is-visible');
         }
       }, prefersReducedMotion ? 20 : 620);
+    });
+  }
+
+  if (btnSecret && secretPanel) {
+    btnSecret.addEventListener('click', function () {
+      var isOpen = secretPanel.classList.toggle('is-open');
+      btnSecret.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      secretPanel.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+      if (secretBtnLabel) {
+        secretBtnLabel.textContent = isOpen ? 'Ocultar dedicatoria' : 'Presione aquí';
+      }
     });
   }
 

@@ -334,6 +334,116 @@
 }
 
 /* --------------------------------------------------------------------------
+   DEDICATORIA INTERACTIVA DEBAJO DE LA PRIMERA ILUSTRACIÓN
+   -------------------------------------------------------------------------- */
+.bday-secret-trigger-wrap {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-top: 0.35rem;
+}
+
+.bday-secret-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 46px;
+  padding: 0.78rem 1.8rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(255, 252, 253, 0.96) 0%, rgba(251, 212, 226, 0.88) 100%);
+  border: 1.5px solid rgba(227, 121, 161, 0.58);
+  color: var(--bday-pink-deep);
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(156, 56, 96, 0.16), 0 0 14px rgba(251, 212, 226, 0.45);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.bday-secret-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(156, 56, 96, 0.24), 0 0 18px rgba(227, 121, 161, 0.35);
+}
+
+.secret-btn-heart {
+  color: var(--bday-pink-rose);
+  font-size: 0.95rem;
+}
+
+/* Expansión suave sin saltos bruscos */
+.bday-secret-collapse {
+  width: 100%;
+  max-width: 720px;
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.55s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.45s ease;
+}
+
+.bday-secret-collapse.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.bday-secret-collapse-inner {
+  overflow: hidden;
+}
+
+.bday-secret-card {
+  margin-top: 0.35rem;
+  background: linear-gradient(155deg, rgba(255, 253, 252, 0.96) 0%, rgba(254, 241, 246, 0.96) 100%);
+  border: 1.5px solid rgba(227, 121, 161, 0.42);
+  border-radius: 24px;
+  padding: clamp(1.6rem, 4.2vw, 2.5rem) clamp(1.25rem, 4.2vw, 2.4rem);
+  box-shadow: 0 18px 42px -12px rgba(156, 56, 96, 0.18), inset 0 0 0 1px rgba(255, 255, 255, 0.85);
+  text-align: center;
+}
+
+.bday-secret-heart {
+  font-size: 1.2rem;
+  color: var(--bday-pink-rose);
+  margin-bottom: 0.4rem;
+}
+
+.bday-secret-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.55rem, 3.8vw, 2.05rem);
+  font-weight: 700;
+  font-style: italic;
+  color: var(--bday-pink-deep);
+  margin: 0 0 1.25rem;
+  line-height: 1.2;
+}
+
+.bday-secret-body {
+  max-width: 610px;
+  margin: 0 auto;
+  text-align: left;
+  font-size: clamp(0.95rem, 2.2vw, 1.03rem);
+  line-height: 1.82;
+  color: #4f2c3d;
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+}
+
+.bday-secret-body p {
+  margin: 0;
+}
+
+.bday-secret-closing {
+  text-align: center;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.22rem, 3vw, 1.45rem);
+  font-style: italic;
+  font-weight: 600;
+  color: var(--bday-pink-deep);
+  margin-top: 0.35rem !important;
+}
+
+/* --------------------------------------------------------------------------
    SECCIÓN 4: CARTA DE CUMPLEAÑOS
    -------------------------------------------------------------------------- */
 .bday-letter-card {
