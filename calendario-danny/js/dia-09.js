@@ -59,10 +59,10 @@
      1. MENSAJES DE LAS OLAS
      ====================================================================== */
   const WAVE_MESSAGES = [
-    '«Si pudiera elegir dónde comenzar cada mañana, elegiría un lugar donde pudiera contemplar el amanecer contigo. ♡»',
-    '«No importa cuántos amaneceres existan, siempre encontraría uno más bonito si pudiera compartirlo contigo. ♡»',
-    '«Hay momentos que no necesitan palabras, solamente una compañía que los haga especiales. ♡»',
-    '«Ojalá algún día podamos contemplar un amanecer así, sin prisa, disfrutando simplemente de estar juntos. ♡»'
+    'Si pudiera elegir dónde comenzar cada mañana, elegiría un lugar donde pudiera contemplar el amanecer contigo. ♡',
+    'No importa cuántos amaneceres existan, siempre encontraría uno más bonito si pudiera compartirlo contigo. ♡',
+    'Hay momentos que no necesitan palabras, solamente una compañía que los haga especiales. ♡',
+    'Ojalá algún día podamos contemplar un amanecer así, sin prisa, disfrutando simplemente de estar juntos. ♡'
   ];
   let currentWaveMessageIndex = 0;
   let waveCardTimer = null;

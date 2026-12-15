@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Día 15 — El día de alguien muy especial ♡</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+
+  <!-- Hojas de estilo -->
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/dia-15.css">
+
+  <!-- Protección automática por fecha (15 de diciembre de 2026 - America/Managua) -->
+  <script src="js/calendar-config.js" data-protect-day="15"></script>
+</head>
+
+<body class="bday-body">
+
+  <!-- Lienzo festivo romántico: confeti delicado, globos, corazones, pétalos y destellos -->
+  <canvas id="bday-celebration-canvas" aria-hidden="true"></canvas>
+
+  <!-- Halos de luz suaves en tonos rosa, violeta y dorado -->
+  <div class="bday-ambient-glow glow-a" aria-hidden="true"></div>
+  <div class="bday-ambient-glow glow-b" aria-hidden="true"></div>
+
+  <!-- SECCIÓN 1: Bienvenida de cumpleaños -->
+  <section class="bday-intro-screen" id="bday-intro-screen" aria-label="Bienvenida de cumpleaños para Danny">
+    <div class="bday-intro-card">
+      <div class="bday-crown-badge" aria-hidden="true">🎂 ✨ ♡</div>
+      <span class="bday-day-pill">Día 15 · 21 Años</span>
+      <h1 class="bday-intro-title">¡Feliz cumpleaños, Danny! ♡</h1>
+
+      <p class="bday-intro-text">
+        Hoy es un día muy especial, porque celebramos la llegada al mundo de una persona maravillosa. Preparé este
+        pequeño rincón con muchísimo cariño, pensando en ti y en lo bonito que es poder dedicarte un día entero. Espero
+        que cada detalle consiga regalarte una sonrisa, porque hoy la protagonista eres tú, preciosa. ♡
+      </p>
+
+      <button type="button" class="bday-btn-primary" id="btn-start-celebration">
+        <span>Comenzar tu celebración ♡</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- CONTENIDO PRINCIPAL DE LA CELEBRACIÓN -->
+  <main class="bday-main-wrapper" id="bday-main-wrapper" hidden>
+
+    <!-- Navegación superior discreta -->
+    <div class="bday-top-nav">
+      <a href="calendario.html" class="bday-back-link">
+        <span aria-hidden="true">←</span>
+        <span>Volver al calendario</span>
+      </a>
+      <span class="bday-header-tag">Día 15 — El día de alguien muy especial tu preciosa ♡</span>
+    </div>
+
+    <!-- SECCIÓN 2: Su cumpleaños número 21 -->
+    <section class="bday-section bday-reveal" id="section-21" aria-label="Celebración de tus 21 años">
+      <header class="bday-section-header">
+        <span class="bday-day-pill">Tus 21 años ✨</span>
+        <h2 class="bday-section-title">Hoy celebramos tus 21 años ♡</h2>
+        <p class="bday-section-lead">
+          Veintiún años de historias, momentos, sueños y nuevas experiencias. Hoy comienza una nueva etapa para ti,
+          Danny, y deseo de corazón que esté llena de cosas bonitas, oportunidades, sonrisas y motivos para sentirte
+          orgullosa de la persona que eres.
+        </p>
+      </header>
+
+      <div class="bday-art-frame">
+        <span class="art-sparkle s-tl" aria-hidden="true">✦</span>
+        <span class="art-sparkle s-tr" aria-hidden="true">♡</span>
+        <span class="art-sparkle s-bl" aria-hidden="true">✧</span>
+        <span class="art-sparkle s-br" aria-hidden="true">✦</span>
+
+        <!-- Copia ampliada y desenfocada de fondo para respetar proporciones -->
+        <img src="assets/images/dia-15-cumple-21.png" alt="" class="bday-art-blur" aria-hidden="true">
+        <div class="bday-art-overlay" aria-hidden="true"></div>
+
+        <!-- Ilustración original completa sin recortes -->
+        <img src="assets/images/dia-15-cumple-21.png"
+          alt="Ilustración de Danny celebrando su cumpleaños número 21 con su pastel y globos de corazones"
+          class="bday-art-main">
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: Un pequeño regalo para ti -->
+    <section class="bday-section bday-reveal" id="section-gift" aria-label="El regalo de la flor">
+      <header class="bday-section-header">
+        <span class="bday-day-pill">Un regalo para ti 🌹</span>
+        <h2 class="bday-section-title">Un pequeño detalle, hecho con mucho cariño ♡</h2>
+        <p class="bday-section-lead">
+          Y entre todos los regalos que podrías recibir hoy, quería dedicarte uno que tuviera un significado especial
+          para mí. Imagina que estoy frente a ti, entregándote esta flor, deseando que su belleza consiga recordarte lo
+          especial que eres.
+        </p>
+      </header>
+
+      <div class="bday-art-frame bday-art-frame-rose">
+        <span class="art-sparkle s-tl" aria-hidden="true">🌹</span>
+        <span class="art-sparkle s-br" aria-hidden="true">♡</span>
+
+        <img src="assets/images/dia-15-regalo-rosa.png" alt="" class="bday-art-blur" aria-hidden="true">
+        <div class="bday-art-overlay" aria-hidden="true"></div>
+
+        <img src="assets/images/dia-15-regalo-rosa.png"
+          alt="Ilustración entregando una rosa roja a Danny por su cumpleaños número 21" class="bday-art-main">
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4: Carta de cumpleaños -->
+    <section class="bday-section bday-reveal" id="section-letter" aria-label="Carta de cumpleaños para Danny">
+      <article class="bday-letter-card">
+        <div class="bday-letter-ornament" aria-hidden="true">✦ ♡ ✦</div>
+        <span class="bday-letter-tag">Carta de cumpleaños</span>
+        <h2 class="bday-letter-title">Unas palabras para ti, Danny ♡</h2>
+
+        <div class="bday-letter-body">
+          <p>
+            Danny, hoy es un día muy especial, porque hace 21 años llegó al mundo una persona que, sin imaginarlo,
+            terminaría convirtiéndose en alguien tan importante para mí.
+          </p>
+          <p>
+            Hoy quiero desearte un cumpleaños lleno de sonrisas, momentos bonitos y mucho cariño. Deseo que esta nueva
+            etapa de tu vida te traiga oportunidades maravillosas, sueños cumplidos y muchísimas razones para sentirte
+            feliz.
+          </p>
+          <p>
+            Quiero que nunca olvides lo hermosa, valiosa y especial que eres. Ojalá pudieras verte por un instante a
+            través de mis ojos, porque comprenderías lo mucho que admiro cada detalle de ti. Tu sonrisa, tu mirada, tu
+            cabello y esa manera tan tuya de hacer que incluso los momentos más sencillos se vuelvan especiales.
+          </p>
+          <p>
+            Me habría encantado poder entregarte esta flor personalmente, mirarte a los ojos y desearte un feliz
+            cumpleaños mientras veo esa sonrisa tan bonita que tanto me gusta. Por eso preparé estas pequeñas
+            ilustraciones y cada detalle de esta página: quería regalarte algo que no fuera solamente una felicitación,
+            sino un recuerdo hecho con mucho cariño.
+          </p>
+          <p>
+            Espero que nunca te falten motivos para sonreír, personas que te valoren y sueños que te emocionen. Que
+            tengas la valentía de perseguir todo aquello que deseas y que esta nueva vuelta al sol te permita descubrir
+            muchas cosas maravillosas.
+          </p>
+          <p>
+            No sé cuántos cumpleaños nos permitirá compartir la vida, pero me hace mucha ilusión poder dedicarte este
+            pequeño espacio y celebrar contigo, aunque sea de esta manera, un día tan importante.
+          </p>
+          <p>
+            Gracias por ser tú, Danny. Gracias por existir y por ser esa chica tan especial a la que hoy quiero
+            dedicarle estas palabras.
+          </p>
+          <p class="bday-letter-highlight">
+            ¡Felices 21 años, preciosa!
+          </p>
+          <p class="bday-letter-sign">
+            Con todo mi cariño. ♡
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <!-- SECCIÓN 5: Cierre de los 15 días -->
+    <section class="bday-section bday-reveal" id="section-closing" aria-label="Cierre del calendario">
+      <div class="bday-closing-card">
+        <div class="bday-closing-icons" aria-hidden="true">🎈 ✨ ♡</div>
+        <h2 class="bday-closing-title">Y así termina esta pequeña aventura... ♡</h2>
+
+        <p class="bday-closing-text">
+          Quince días, quince pequeños detalles y una sola intención: encontrar nuevas maneras de hacerte sonreír. Cada
+          página fue preparada pensando en ti, y aunque esta aventura llega a su último día, espero que el cariño detrás
+          de cada detalle permanezca contigo mucho tiempo.
+        </p>
+
+        <p class="bday-closing-quote">
+          De todos los días del calendario, hoy celebramos uno de los más bonitos: el día en que llegaste al mundo. ♡
+        </p>
+
+        <div class="bday-closing-actions">
+          <a href="calendario.html" class="bday-btn-primary">
+            <span>Volver al calendario ♡</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Reproductor musical discreto y romántico -->
+  <aside class="bday-music-player" id="bday-music-player" aria-label="Música instrumental de feliz cumpleaños">
+    <button type="button" class="bday-music-toggle" id="btn-bday-music" aria-pressed="false"
+      aria-label="Reproducir o pausar Feliz cumpleaños">
+      <span class="bday-music-icon" id="bday-music-icon" aria-hidden="true">🎵</span>
+      <span class="bday-music-label" id="bday-music-label">Feliz cumpleaños ♡</span>
+    </button>
+    <div class="bday-music-vol-wrap">
+      <input type="range" id="bday-music-volume" class="bday-music-volume" min="0" max="1" step="0.05" value="0.32"
+        aria-label="Volumen de la música">
+    </div>
+  </aside>
+
+  <script src="js/dia-15.js"></script>
+</body>
+
+</html>

@@ -49,16 +49,16 @@
      1. MENSAJES DE ESTRELLAS FUGACES
      ====================================================================== */
   const SHOOTING_MESSAGES = [
-    '«Si pudiera pedirle un deseo al universo, sería seguir encontrando motivos para verte sonreír. ♡»',
-    '«Ni la estrella más brillante podría competir con la luz que hay en tus ojos. ♡»',
-    '«Entre tantos destinos posibles, qué bonito es que exista uno en el que pude conocerte. ♡»',
-    '«Si las estrellas pudieran hablar, seguramente pasarían la noche intentando describir tu belleza. ♡»',
-    '«No necesitas iluminar el cielo entero; con tu existencia ya haces más bonito mi pequeño universo. ♡»',
-    '«Hay luces que se observan desde lejos y otras que se sienten en el corazón. Tú eres ambas cosas para mí. ♡»',
-    '«Si pudiera guardar un instante para siempre, elegiría uno en el que estuvieras sonriendo. ♡»',
-    '«El universo puede ser infinito, pero mi admiración por ti siempre encuentra una forma de crecer. ♡»',
-    '«Algunas estrellas tardan millones de años en llegar hasta nosotros; tú solo necesitaste existir para dejar una luz en mis pensamientos. ♡»',
-    '«Ojalá cada vez que mires el cielo recuerdes que, en algún lugar, hay alguien que piensa que eres extraordinaria. ♡»'
+    'Si pudiera pedirle un deseo al universo, sería seguir encontrando motivos para verte sonreír. ♡',
+    'Ni la estrella más brillante podría competir con la luz que hay en tus ojos. ♡',
+    'Entre tantos destinos posibles, qué bonito es que exista uno en el que pude conocerte. ♡',
+    'Si las estrellas pudieran hablar, seguramente pasarían la noche intentando describir tu belleza. ♡',
+    'No necesitas iluminar el cielo entero; con tu existencia ya haces más bonito mi pequeño universo. ♡',
+    'Hay luces que se observan desde lejos y otras que se sienten en el corazón. Tú eres ambas cosas para mí. ♡',
+    'Si pudiera guardar un instante para siempre, elegiría uno en el que estuvieras sonriendo. ♡',
+    'El universo puede ser infinito, pero mi admiración por ti siempre encuentra una forma de crecer. ♡',
+    'Algunas estrellas tardan millones de años en llegar hasta nosotros; tú solo necesitaste existir para dejar una luz en mis pensamientos. ♡',
+    'Ojalá cada vez que mires el cielo recuerdes que, en algún lugar, hay alguien que piensa que eres extraordinaria. ♡'
   ];
   let messageIndex = 0;
   let cardDismissTimer = null;
