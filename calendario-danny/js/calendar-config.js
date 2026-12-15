@@ -33,7 +33,7 @@
     { day: 12, unlockDate: '2026-12-12', title: 'Un cariño que crece con cada día', url: 'dia-12.html', implemented: true },
     { day: 13, unlockDate: '2026-12-13', title: 'Construyendo una vida para ti', url: 'dia-13.html', implemented: true },
     { day: 14, unlockDate: '2026-12-14', title: 'Un anochecer contigo', url: 'dia-14.html', implemented: true },
-    { day: 15, unlockDate: '2026-12-15', title: 'El día de alguien muy especial', url: 'dia-15.html', implemented: true, previewUnlocked: true }
+    { day: 15, unlockDate: '2026-12-15', title: 'El día de alguien muy especial', url: 'dia-15.html', implemented: true }
   ];
 
   /**
@@ -85,9 +85,6 @@
    */
   function getDayStatus(dayConfig, nowMs) {
     if (!dayConfig) return 'locked';
-    if (dayConfig.previewUnlocked) {
-      return dayConfig.implemented ? 'available' : 'preparing';
-    }
     var currentMs = typeof nowMs === 'number' ? nowMs : Date.now();
     var unlockMs = getUnlockTimestamp(dayConfig.unlockDate);
 
