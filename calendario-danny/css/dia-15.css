@@ -22,6 +22,12 @@
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
   position: relative;
+  transition: opacity 0.45s ease, background-color 0.45s ease;
+}
+
+.bday-body.is-leaving-to-final {
+  opacity: 0;
+  background: #04050d;
 }
 
 #bday-celebration-canvas {

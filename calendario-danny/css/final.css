@@ -1,0 +1,176 @@
+/* ==========================================================================
+   PROYECTO: 15 DÍAS PARA DANNY ♡ — PÁGINA FINAL
+   Ruta: css/final.css
+   Estética: Minimalista, íntima, oscura (negro, azul noche, matices rojizos).
+   ========================================================================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  background: radial-gradient(circle at 50% 48%, #150919 0%, #090b1b 48%, #03040a 100%);
+  color: #fceff4;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+#final-bg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.heart-ambient-aura {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(85vw, 480px);
+  height: min(85vw, 480px);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(215, 38, 72, 0.28) 0%, rgba(160, 28, 66, 0.12) 48%, transparent 74%);
+  filter: blur(36px);
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.55;
+  transition: opacity 0.12s ease-out;
+}
+
+.final-stage {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: clamp(1.5rem, 5vw, 3rem) clamp(1.1rem, 4vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.25rem, 4vh, 2.5rem);
+  text-align: center;
+}
+
+.final-phrase {
+  max-width: 680px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 500;
+  font-style: italic;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+  color: #fbeff4;
+  text-shadow: 0 2px 18px rgba(235, 95, 130, 0.32);
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.final-phrase-top {
+  font-size: clamp(1.45rem, 4vw, 2.25rem);
+  animation: phraseReveal 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.25s forwards;
+}
+
+.final-phrase-bottom {
+  font-size: clamp(1.55rem, 4.2vw, 2.35rem);
+  color: #f9d4df;
+  animation: phraseReveal 1.4s cubic-bezier(0.16, 1, 0.3, 1) 1.35s forwards;
+}
+
+@keyframes phraseReveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ihu-composition {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: clamp(0.85rem, 4vw, 2.75rem);
+  max-width: 100%;
+}
+
+.ihu-letter {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(3.4rem, 13vw, 7.6rem);
+  line-height: 1;
+  color: #fff6fa;
+  text-shadow:
+    0 0 18px rgba(255, 225, 236, 0.42),
+    0 0 34px rgba(235, 95, 130, 0.22);
+  user-select: none;
+  opacity: 0;
+  transform: translateY(10px) scale(0.96);
+}
+
+.ihu-letter-i {
+  animation: letterReveal 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.55s forwards;
+}
+
+.ihu-letter-u {
+  animation: letterReveal 1.1s cubic-bezier(0.16, 1, 0.3, 1) 1.05s forwards;
+}
+
+@keyframes letterReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.heart-center-wrap {
+  width: clamp(135px, 34vw, 290px);
+  height: clamp(128px, 32vw, 275px);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  animation: heartFadeIn 1.2s ease 0.8s forwards;
+}
+
+@keyframes heartFadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+#heart-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   ACCESIBILIDAD (PREFERS-REDUCED-MOTION)
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .final-phrase-top,
+  .final-phrase-bottom,
+  .ihu-letter-i,
+  .ihu-letter-u,
+  .heart-center-wrap {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

@@ -476,4 +476,21 @@
   for (var b = 0; b < backLinks.length; b++) {
     backLinks[b].addEventListener('click', stopBirthdayMusic);
   }
+
+  // Transición suave hacia la página final
+  var btnGoFinal = document.getElementById('btn-go-final');
+  if (btnGoFinal) {
+    btnGoFinal.addEventListener('click', function (e) {
+      e.preventDefault();
+      stopBirthdayMusic();
+      if (prefersReducedMotion) {
+        window.location.href = 'final.html';
+        return;
+      }
+      document.body.classList.add('is-leaving-to-final');
+      setTimeout(function () {
+        window.location.href = 'final.html';
+      }, 420);
+    });
+  }
 })();
