@@ -75,22 +75,12 @@
   }
 
   /**
-   * Determina el estado de un día:
-   * - 'locked': aún no llega su fecha (00:00 America/Managua)
-   * - 'available': ya llegó su fecha y está implementado
-   * - 'preparing': ya llegó su fecha pero su contenido aún está en preparación
+   * Todos los días del calendario están desbloqueados de forma permanente.
    * @param {object} dayConfig
-   * @param {number} [nowMs]
    * @returns {'locked' | 'available' | 'preparing'}
    */
-  function getDayStatus(dayConfig, nowMs) {
+  function getDayStatus(dayConfig) {
     if (!dayConfig) return 'locked';
-    var currentMs = typeof nowMs === 'number' ? nowMs : Date.now();
-    var unlockMs = getUnlockTimestamp(dayConfig.unlockDate);
-
-    if (currentMs < unlockMs) {
-      return 'locked';
-    }
     return dayConfig.implemented ? 'available' : 'preparing';
   }
 
